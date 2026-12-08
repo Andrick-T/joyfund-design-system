@@ -1,9 +1,9 @@
-# Screen Inventory
+# Screen and Experience Inventory
 
 **Document ID:** JF-IA-004  
 **Repository Path:** `02-information-architecture/screen-inventory.md`  
 **Status:** Proposed  
-**Version:** 1.0.0  
+**Version:** 2.0.0  
 **Last Updated:** December 2026  
 **Scope:** Web Application, Native Mobile Application
 
@@ -11,130 +11,114 @@
 
 ## 1. Purpose
 
-This document defines the screen inventory for JoyFund across its web and native mobile applications.
+This document defines the functional experience inventory for JoyFund across its web and native mobile applications.
 
-It translates the product sitemap into an actionable list of user-facing screens and interface states.
+It translates the approved sitemap, navigation model, product requirements, and UX decisions into a structured reference for the experiences that need to be designed and validated.
 
-For every identified screen, this document establishes:
+Its primary purpose is to distinguish actual user-facing destinations from the smaller interactions and interface elements that support them.
 
-- A unique screen identifier.
-- Its name and functional purpose.
-- Its target user or role.
-- Its supported platform.
-- Its authentication and authorization requirements.
-- Its relationship with other screens.
-- Its implementation and validation status.
-- Its relevant UX, security, and accessibility considerations.
+The inventory establishes:
 
-The screen inventory provides a shared reference for product design, UX research, UI specifications, frontend implementation, and quality assurance.
+- The major user-facing experiences across platforms.
+- Their functional purpose and intended audience.
+- Their classification as pages, workspaces, workflows, or other interface elements.
+- Their relationship with other experiences.
+- Their authentication and authorization requirements.
+- Their validation status.
+- Their relationship with detailed screen specifications.
+- The lifecycle of existing identifiers.
 
-It is intended to prevent missing screens, duplicated experiences, inconsistent access requirements, and premature implementation of unvalidated functionality.
+This document is a functional design reference. It is not a direct representation of frontend routes, React components, backend modules, or implementation tasks.
 
 ## 2. Scope
 
 This inventory covers:
 
-1. Public web screens.
-2. Guest donation screens.
-3. Authenticated donor screens.
-4. Frontline Social Worker screens.
-5. Receptionist screens.
-6. Hospital Administrator screens.
-7. Platform Administrator screens.
-8. Public and guest mobile screens.
-9. Authenticated donor mobile screens.
-10. Authenticated frontline mobile screens.
-11. Shared authentication, account, and system states.
+1. Public web experience.
+2. Guest donation workflow.
+3. Authenticated donor workspace.
+4. Social Worker workspace.
+5. Receptionist workspace.
+6. Hospital Administrator workspace.
+7. System Administrator workspace.
+8. Public and guest native mobile experience.
+9. Authenticated donor mobile experience.
+10. Authenticated frontline mobile experience.
+11. Shared authentication workflows.
+12. Shared interface states and recovery patterns.
 
 It does not define:
 
 - Final visual designs.
+- Exact route paths or URL structures.
 - Detailed component specifications.
-- Exact frontend route paths.
 - Backend API contracts.
 - Database schemas.
-- Complete permission definitions.
+- Complete role and permission definitions.
+- Final content for institutional or legal pages.
 - Pixel-level responsive behavior.
-- Final content and copy for every screen.
+- Implementation progress or release commitments.
 
-Those concerns are covered by their respective documentation areas.
+These concerns are addressed in their respective documentation areas.
 
-## 3. Screen Inventory Principles
+## 3. Experience Classification
 
-### 3.1 One Screen, One Primary Purpose
+Not every functional element requires an independent screen or navigation destination.
 
-Each screen must have a clearly defined primary objective.
+The following classification must be used when documenting JoyFund experiences.
 
-A screen may contain several related actions, but its structure must support one understandable user task or information need.
+| Classification | Meaning                                                               | Typical examples                                   |
+| -------------- | --------------------------------------------------------------------- | -------------------------------------------------- |
+| `APP_SHELL`    | Structural application environment that hosts navigation and content  | Web application shell, native mobile shell         |
+| `PAGE`         | Independent user-facing destination with its own navigational context | Campaign Listing, Donor Overview                   |
+| `WORKSPACE`    | Functional environment grouping related destinations and activities   | Donor Workspace, Frontline Workspace               |
+| `SUBVIEW`      | Contextual view within a page or workspace                            | Donation Details, Beneficiary Information          |
+| `WORKFLOW`     | Multi-step or coordinated sequence of actions                         | Donation, Password Recovery                        |
+| `MODAL`        | Temporary interaction presented above the current context             | Cancellation confirmation, account creation prompt |
+| `DRAWER`       | Contextual panel used for secondary information or actions            | Filters, contextual record details                 |
+| `COMPONENT`    | Reusable interface element or control                                 | Language selector, role switcher                   |
+| `UI_STATE`     | A state that changes how an existing experience is presented          | Loading, Payment Pending, Access Denied            |
+| `DOCUMENT`     | Standalone informational or legal content                             | Privacy Policy, Terms of Use                       |
 
-### 3.2 User and Role Awareness
+### 3.1 Classification Rules
 
-Every protected screen must identify its intended user context.
+1. A functional destination should not become a separate page merely because it has a unique title or content section.
+2. A workflow step does not automatically require its own route or independent page.
+3. A modal, drawer, confirmation, or form state must not be counted as an independent destination unless its complexity and user context justify it.
+4. A workspace groups related experiences; it does not necessarily correspond to a single screen.
+5. A web page and a native mobile page may represent the same product capability while requiring different layouts and navigation.
+6. Shared product functionality must not be duplicated as independent backend capabilities for each platform.
+7. Classification describes the intended UX structure, not a mandatory technical implementation.
 
-The presence of a screen in this inventory does not grant access to every authenticated user.
-
-### 3.3 Platform-Specific Design
-
-A web screen and its mobile equivalent may serve the same product purpose while having different layouts, navigation structures, interaction patterns, and information density.
-
-They should therefore be identified separately when their UX requirements materially differ.
-
-### 3.4 Explicit System States
-
-Loading, empty, error, success, pending, unavailable, and access-denied states must be considered part of the screen design.
-
-They must not be treated as implementation details to be addressed after the main interface is completed.
-
-### 3.5 Financial Integrity
-
-Donation and payment screens must communicate financial commitments and transaction states accurately.
-
-The design must distinguish between:
-
-- Payment initiation.
-- Payment processing.
-- Pending confirmation.
-- Successful payment.
-- Failed payment.
-- Uncertain transaction outcome.
-- Cancellation of future recurring contributions.
-- Refund of an executed transaction.
-
-### 3.6 Privacy and Data Protection
-
-Screens containing beneficiary or operational information must be designed according to the user's actual permissions.
-
-Sensitive information must not appear in public interfaces, unauthorized previews, or unnecessary navigation contexts.
-
-### 3.7 Validation Before Implementation
-
-Screens marked as proposed or requiring validation must not be interpreted as confirmed backend capabilities.
-
-Implementation must follow product approval and technical verification.
+A contextual view may be implemented as a route on one platform and as an embedded view, modal, or native navigation destination on another when justified by the platform's conventions.
 
 ## 4. Inventory Status Definitions
 
-The following statuses are used throughout this document.
+The following statuses describe product and design maturity.
 
-| Status                | Meaning                                                                        |
-| --------------------- | ------------------------------------------------------------------------------ |
-| Confirmed requirement | The underlying product requirement has been explicitly established             |
-| Proposed              | The screen is part of the intended experience but requires formal validation   |
-| Requires validation   | Its existence, scope, or behavior depends on product or technical verification |
-| Conditional           | It is required only if a related capability is approved                        |
-| Future                | Not included in the confirmed initial scope                                    |
+| Status                | Meaning                                                                         |
+| --------------------- | ------------------------------------------------------------------------------- |
+| Confirmed requirement | The underlying product requirement has been explicitly established              |
+| Proposed              | The experience is part of the intended structure but requires formal validation |
+| Requires validation   | Its existence, scope, or behavior depends on product or technical verification  |
+| Conditional           | It is required only if a related capability or content scope is approved        |
+| Future                | It is not included in the confirmed initial scope                               |
 
-These statuses describe product and design maturity, not software implementation progress.
+These statuses do not represent software implementation progress.
 
-A screen may be a confirmed requirement while remaining unimplemented.
+A confirmed requirement may still be unimplemented.
 
-## 5. Screen Identification Convention
+A proposed or conditional experience must not be treated as proof that a corresponding backend capability exists.
 
-Each screen receives a stable identifier using the following structure:
+## 5. Identifier Governance
+
+### 5.1 Identifier Convention
+
+Stable identifiers follow this structure:
 
 `JF-[AREA]-[NUMBER]`
 
-Area codes:
+Existing area codes are retained:
 
 | Code | Area                               |
 | ---- | ---------------------------------- |
@@ -151,536 +135,731 @@ Area codes:
 | AUT  | Authentication                     |
 | SYS  | Shared system states               |
 
-Screen identifiers must remain stable when labels or route paths change.
+### 5.2 Identifier Rules
 
-If a screen is removed, its identifier must not be silently reassigned to another screen.
+- Existing identifiers are retained when their associated functional experience remains meaningful.
+- Identifiers are not assigned automatically to every subview, modal, drawer, workflow step, or UI state.
+- When an existing entry is consolidated into another experience, its former identifier is marked as `Retired / Consolidated`.
+- Retired identifiers must never be reassigned to unrelated experiences.
+- New identifiers are introduced only when a genuine functional experience requires independent identification.
+- Detailed screen specifications must reference an active identifier from this inventory.
 
-## 6. Web Application Screen Inventory
+### 5.3 Relationship With Existing Specifications
+
+The existing specifications for the following experiences remain valid:
+
+- `JF-PUB-002` — Campaign Listing.
+- `JF-PUB-003` — Campaign Details.
+
+Their consolidation or identifier changes are not part of this revision.
+
+## 6. Web Application Experience Inventory
+
+The web application is JoyFund's content-rich, multipage experience.
+
+It supports public discovery, guest donations, donor account management, frontline operations, institutional administration, and platform administration.
 
 ### 6.1 Public Experience
 
-**Area:** `PUBLIC`  
+**Access:** Public  
 **Authentication:** Not required  
 **Platform:** Web
 
-| ID         | Screen                    | Primary purpose                                                                           | Target user    | Status                |
-| ---------- | ------------------------- | ----------------------------------------------------------------------------------------- | -------------- | --------------------- |
-| JF-PUB-001 | Home                      | Introduce JoyFund and provide access to public campaigns and relevant product information | Public visitor | Proposed              |
-| JF-PUB-002 | Campaign Listing          | Allow visitors to discover and browse available campaigns                                 | Public visitor | Confirmed requirement |
-| JF-PUB-003 | Campaign Details          | Present campaign information, progress, context, and donation entry points                | Public visitor | Confirmed requirement |
-| JF-PUB-004 | Campaign Unavailable      | Explain that a requested campaign cannot currently be accessed                            | Public visitor | Proposed              |
-| JF-PUB-005 | About JoyFund             | Present approved information about the organization or platform                           | Public visitor | Conditional           |
-| JF-PUB-006 | Help and Information      | Provide public assistance and relevant guidance                                           | Public visitor | Conditional           |
-| JF-PUB-007 | Contact Information       | Provide approved contact channels                                                         | Public visitor | Conditional           |
-| JF-PUB-008 | Privacy and Terms         | Present approved privacy and legal information                                            | Public visitor | Requires validation   |
-| JF-PUB-009 | Public Language Selection | Allow users to select French or English                                                   | Public visitor | Confirmed requirement |
+| ID         | Experience        | Classification | Purpose                                                                           | Status                |
+| ---------- | ----------------- | -------------- | --------------------------------------------------------------------------------- | --------------------- |
+| JF-PUB-001 | Home              | PAGE           | Introduce JoyFund and provide access to public campaigns and relevant information | Proposed              |
+| JF-PUB-002 | Campaign Listing  | PAGE           | Allow visitors to discover and browse public campaigns                            | Confirmed requirement |
+| JF-PUB-003 | Campaign Details  | PAGE           | Present campaign information, progress, context, and donation entry points        | Confirmed requirement |
+| JF-PUB-005 | About JoyFund     | PAGE           | Present approved institutional and organizational information                     | Conditional           |
+| JF-PUB-006 | Help Center       | PAGE           | Provide FAQs, assistance information, and available contact channels              | Conditional           |
+| JF-PUB-008 | Legal Information | DOCUMENT GROUP | Provide access to Privacy Policy and Terms of Use                                 | Requires validation   |
 
-**Design requirements:**
+**Additional public interactions:**
 
-- Campaign discovery must not require authentication.
-- Campaign details must provide a clear path to donation.
-- Campaign information must distinguish verified information from content that is unavailable or untranslated.
-- Campaign progress and financial information must reflect trustworthy data.
-- Campaign unavailable states must provide an understandable recovery path.
+| Element              | Classification            | Behavior                                                                                     |
+| -------------------- | ------------------------- | -------------------------------------------------------------------------------------------- |
+| Campaign Unavailable | UI_STATE                  | Explain why a campaign cannot currently be accessed and provide an appropriate recovery path |
+| Language Selection   | COMPONENT / MODAL         | Allow users to switch between French and English                                             |
+| Contact Information  | SUBVIEW / CONTENT SECTION | Present approved contact channels within the Help Center                                     |
+
+**Navigation requirements:**
+
+- Campaign discovery and campaign details remain publicly accessible.
+- Campaign URLs must work independently of authentication.
+- Public visitors must be able to initiate donations without creating an account.
+- About JoyFund, Help Center, Privacy Policy, and Terms of Use must remain accessible through the footer.
+- Institutional and legal destinations must not unnecessarily expand primary navigation.
 - Language selection must remain accessible throughout the public experience.
+- The public navigation must prioritize campaign discovery and donation access.
+
+**Institutional content organization:**
+
+The approved structure is hybrid:
+
+- About JoyFund is a standalone institutional page, subject to approved content.
+- Help Center is a standalone assistance destination.
+- Contact information belongs within the Help Center rather than requiring an independent top-level page.
+- Privacy Policy and Terms of Use are distinct legal documents accessible from the footer.
+
+The existence of these destinations does not imply that their final content or official contact channels have already been approved.
 
 ### 6.2 Guest Donation Experience
 
-**Area:** `DONATION`  
+**ID:** `JF-DON-001`  
+**Classification:** WORKFLOW  
+**Access:** Public / Guest  
 **Authentication:** Not required  
-**Platform:** Web
+**Platform:** Web and Native Mobile
 
-| ID         | Screen                    | Primary purpose                                                       | Target user | Status                |
-| ---------- | ------------------------- | --------------------------------------------------------------------- | ----------- | --------------------- |
-| JF-DON-001 | Donation Entry            | Begin a contribution from a campaign or approved entry point          | Guest donor | Confirmed requirement |
-| JF-DON-002 | Contribution Selection    | Select donation type and amount                                       | Guest donor | Confirmed requirement |
-| JF-DON-003 | Donor Information         | Collect the minimum required donor information                        | Guest donor | Confirmed requirement |
-| JF-DON-004 | Payment Method Selection  | Present the payment methods actually available for the transaction    | Guest donor | Confirmed requirement |
-| JF-DON-005 | Payment Processing        | Communicate that a payment operation is being processed               | Guest donor | Confirmed requirement |
-| JF-DON-006 | Payment Pending           | Communicate that the payment outcome has not yet been confirmed       | Guest donor | Confirmed requirement |
-| JF-DON-007 | Payment Success           | Confirm successful payment processing                                 | Guest donor | Confirmed requirement |
-| JF-DON-008 | Payment Failure           | Explain a confirmed payment failure and provide safe recovery options | Guest donor | Confirmed requirement |
-| JF-DON-009 | Payment Outcome Uncertain | Explain that the transaction outcome cannot yet be determined         | Guest donor | Proposed              |
-| JF-DON-010 | Donation Confirmation     | Present the completed donation summary                                | Guest donor | Confirmed requirement |
-| JF-DON-011 | Receipt Access            | Provide access to the donation receipt where supported                | Guest donor | Requires validation   |
-| JF-DON-012 | Optional Account Creation | Offer account creation after donation without making it mandatory     | Guest donor | Confirmed requirement |
+The donation journey is one functional experience with four principal stages.
 
-**Design requirements:**
+| Stage                | Functional purpose                                               | Classification |
+| -------------------- | ---------------------------------------------------------------- | -------------- |
+| 1. Contribution      | Select donation type and amount                                  | WORKFLOW STEP  |
+| 2. Donor Information | Collect the minimum required donor information                   | WORKFLOW STEP  |
+| 3. Payment           | Present available payment methods and process the transaction    | WORKFLOW STEP  |
+| 4. Confirmation      | Present the donation result, summary, and available next actions | WORKFLOW STEP  |
 
-The guest donation journey must contain no more than four principal stages:
+**Workflow requirements:**
 
-1. Contribution selection.
-2. Donor information.
-3. Payment.
-4. Confirmation.
+- One-time and recurring contributions must be supported in the intended product scope.
+- Weekly frequency is the intended recurring contribution frequency.
+- The amount and frequency must be clearly communicated before payment confirmation.
+- Donors must understand the financial commitment associated with recurring contributions.
+- Donor information collection must remain limited to legitimate requirements.
+- Payment methods must be displayed dynamically according to actual provider support and configuration.
+- Users must be able to navigate backward where safe without unnecessarily losing valid input.
+- Account creation must remain optional.
+- The receipt must not depend on the donor creating an account.
 
-The payment method selection and processing states belong within the payment stage. They must not unnecessarily expand the journey into additional mandatory steps.
+**Payment states**
 
-The interface must:
+The following states belong to the payment stage and are not additional mandatory workflow steps.
 
-- Clearly distinguish one-time and weekly recurring contributions.
-- Display the amount and frequency before payment confirmation.
-- Explain recurring financial commitments.
-- Collect only information required for the transaction or legitimate operational purposes.
-- Present available payment methods dynamically.
-- Avoid requesting payment again while an earlier transaction remains unresolved.
-- Preserve safe form progress when navigating backward.
-- Confirm successful donations before presenting optional account creation.
+| State                     | Classification | Purpose                                                         |
+| ------------------------- | -------------- | --------------------------------------------------------------- |
+| Payment Processing        | UI_STATE       | Communicate that a payment operation is in progress             |
+| Payment Pending           | UI_STATE       | Communicate that the provider has not yet confirmed the outcome |
+| Payment Success           | UI_STATE       | Confirm a successful payment                                    |
+| Payment Failure           | UI_STATE       | Explain a confirmed failure and provide safe recovery options   |
+| Payment Outcome Uncertain | UI_STATE       | Explain that the transaction outcome cannot yet be determined   |
 
-**Payment provider considerations:**
+An uncertain or pending transaction must not trigger an unsafe request to pay again.
+
+**Confirmation elements**
+
+- Donation summary.
+- Receipt access, subject to validated delivery and retrieval capabilities.
+- Optional account creation after successful donation.
+
+These elements belong to the confirmation experience. They are not independent top-level destinations.
+
+**Payment provider considerations**
 
 CamPay is the intended payment provider.
 
-MTN Mobile Money, Orange Money, and card payments are target payment methods, subject to actual provider support and configuration.
+MTN Mobile Money, Orange Money, and card payments are target methods, subject to actual provider support and configuration.
 
-The inventory must not be interpreted as confirmation that every method is currently operational.
+Automated weekly recurring payments and card payment capabilities must be validated before they are presented as operational guarantees.
 
 ### 6.3 Authenticated Donor Workspace
 
-**Area:** `DONOR ACCOUNT`  
+**Workspace:** Donor Workspace  
 **Authentication:** Required  
 **Role:** `DONOR`  
 **Platform:** Web
 
-| ID         | Screen                           | Primary purpose                                                 | Target user         | Status                |
-| ---------- | -------------------------------- | --------------------------------------------------------------- | ------------------- | --------------------- |
-| JF-DAC-001 | Donor Overview                   | Present a useful summary of the donor's giving activity         | Authenticated donor | Proposed              |
-| JF-DAC-002 | Donation History                 | Display the donor's accessible donation records                 | Authenticated donor | Confirmed requirement |
-| JF-DAC-003 | Donation Details                 | Present details of an individual donation                       | Authenticated donor | Proposed              |
-| JF-DAC-004 | Recurring Contributions Overview | Display active and relevant recurring commitments               | Authenticated donor | Confirmed requirement |
-| JF-DAC-005 | Recurring Contribution Details   | Present the terms and current state of a recurring contribution | Authenticated donor | Confirmed requirement |
-| JF-DAC-006 | Modify Recurring Contribution    | Allow an eligible recurring contribution to be modified         | Authenticated donor | Confirmed requirement |
-| JF-DAC-007 | Cancel Recurring Contribution    | Allow the donor to cancel future recurring contributions        | Authenticated donor | Confirmed requirement |
-| JF-DAC-008 | Cancellation Confirmation        | Confirm the cancellation outcome and its effective scope        | Authenticated donor | Confirmed requirement |
-| JF-DAC-009 | Donor Profile                    | View and manage supported profile information                   | Authenticated donor | Requires validation   |
-| JF-DAC-010 | Notification Preferences         | Manage available communication preferences                      | Authenticated donor | Requires validation   |
-| JF-DAC-011 | Donor Language Preference        | Change the preferred interface language                         | Authenticated donor | Confirmed requirement |
-| JF-DAC-012 | Account Security                 | Manage supported account security settings                      | Authenticated donor | Requires validation   |
+The donor workspace is organized around four principal destinations.
 
-**Design requirements:**
+| ID         | Experience              | Classification | Included views and interactions                                   | Status                |
+| ---------- | ----------------------- | -------------- | ----------------------------------------------------------------- | --------------------- |
+| JF-DAC-001 | Donor Overview          | PAGE           | Summary of giving activity and relevant entry points              | Proposed              |
+| JF-DAC-002 | My Donations            | PAGE           | Donation history and individual donation details                  | Confirmed requirement |
+| JF-DAC-004 | Recurring Contributions | PAGE           | Recurring contribution list and individual contribution details   | Confirmed requirement |
+| JF-DAC-009 | Account Settings        | PAGE           | Profile, language, notification preferences, and account security | Requires validation   |
 
-The donor workspace must distinguish between donation records and recurring commitments.
+**My Donations**
 
-A recurring contribution must communicate:
+Donation Details is a contextual subview of My Donations.
 
-- Amount.
-- Frequency.
-- Current status.
-- Relevant payment information.
-- Available modification actions.
-- Cancellation behavior.
+It must present authoritative information about the selected donation without requiring an independent primary navigation destination.
 
-Cancellation must be clear and accessible.
+**Recurring Contributions**
 
-It must apply immediately to future scheduled contributions according to the confirmed product requirement.
+The experience includes:
 
-The interface must not imply that cancellation automatically refunds payments already executed.
+- Recurring contribution overview.
+- Individual contribution details.
+- Modification of an eligible commitment.
+- Cancellation of future scheduled contributions.
+- Cancellation outcome confirmation.
 
-Donation history and details must reflect authoritative backend transaction data.
+Modification and cancellation are contextual workflows.
 
-### 6.4 Frontline Workspace — Social Worker
+They may use a modal, drawer, dedicated form view, or another suitable interaction depending on complexity and platform conventions.
 
-**Area:** `FRONTLINE`  
+Cancellation must communicate its effective scope clearly.
+
+It applies immediately to future scheduled contributions according to the confirmed product requirement. It does not automatically refund a transaction that has already been executed.
+
+**Account Settings**
+
+Account Settings groups the following subsections:
+
+- Profile.
+- Language preference.
+- Notification preferences.
+- Account security.
+
+The existence and scope of profile, notification, and security controls remain subject to validation against available capabilities.
+
+### 6.4 Social Worker Workspace
+
+**Workspace:** Frontline Workspace  
 **Authentication:** Required  
 **Role:** `SOCIAL_WORKER`  
 **Platform:** Web
 
-| ID         | Screen                         | Primary purpose                                              | Target user   | Status              |
-| ---------- | ------------------------------ | ------------------------------------------------------------ | ------------- | ------------------- |
-| JF-FRO-001 | Frontline Overview             | Provide a contextual overview of authorized operational work | Social Worker | Proposed            |
-| JF-FRO-002 | Assigned Work List             | Present operational records assigned to the user             | Social Worker | Requires validation |
-| JF-FRO-003 | Operational Record Details     | Present information about an authorized operational record   | Social Worker | Requires validation |
-| JF-FRO-004 | Beneficiary Record             | Present authorized beneficiary-related information           | Social Worker | Requires validation |
-| JF-FRO-005 | Beneficiary Record Details     | Present additional authorized beneficiary information        | Social Worker | Requires validation |
-| JF-FRO-006 | Operational Activity History   | Present relevant historical activity where supported         | Social Worker | Conditional         |
-| JF-FRO-007 | Frontline Profile              | Present supported user profile information                   | Social Worker | Requires validation |
-| JF-FRO-008 | Frontline Session and Security | Provide access to relevant session and security controls     | Social Worker | Proposed            |
+The Social Worker experience is centered on assigned operational work.
 
-**Design requirements:**
+It does not introduce an independent Beneficiaries workspace.
 
-The frontline interface must prioritize operational tasks and relevant records.
+| ID         | Experience         | Classification | Included views                                                                                    | Status              |
+| ---------- | ------------------ | -------------- | ------------------------------------------------------------------------------------------------- | ------------------- |
+| JF-FRO-001 | Frontline Overview | PAGE           | Summary of authorized work and relevant attention items                                           | Proposed            |
+| JF-FRO-002 | Assigned Work      | PAGE           | List of operational records assigned to the user                                                  | Requires validation |
+| JF-FRO-003 | Operational Record | PAGE           | Authorized operational record information, beneficiary information, and relevant activity history | Requires validation |
+| JF-FRO-007 | Frontline Account  | PAGE           | Profile and session/security settings                                                             | Requires validation |
 
-Beneficiary-related screens must:
+**Operational Record**
 
-- Display only information necessary for the authorized task.
-- Respect institutional and assignment boundaries.
-- Avoid exposing unnecessary personal or sensitive details.
-- Provide clear identification of the current record context.
-- Prevent accidental disclosure through navigation, previews, or notifications.
-- Communicate access restrictions without revealing protected information.
+The record experience may contain contextual sections or subviews for:
 
-The exact scope of operational screens must be reconciled with actual backend models, API endpoints, and permissions.
+- Operational information.
+- Authorized beneficiary information.
+- Relevant activity history.
+
+These sections do not automatically require separate destinations.
+
+**Privacy and authorization requirements:**
+
+- Information must be limited to the user's actual permissions.
+- Institutional and assignment boundaries must be enforced.
+- Only information necessary for the authorized task should be displayed.
+- Sensitive information must not appear in unauthorized previews or notifications.
+- Access must be validated by the backend.
+- The client-side role selection or navigation structure must never be treated as an authorization mechanism.
+
+The exact operational scope must be reconciled with actual backend models, APIs, and permission rules.
 
 ### 6.5 Receptionist Workspace
 
-**Area:** `RECEPTIONIST`  
 **Authentication:** Required  
 **Role:** `RECEPTIONIST`  
 **Platform:** Web
 
-| ID         | Screen                            | Primary purpose                                           | Target user  | Status              |
-| ---------- | --------------------------------- | --------------------------------------------------------- | ------------ | ------------------- |
-| JF-REC-001 | Receptionist Overview             | Present the receptionist's authorized operational context | Receptionist | Requires validation |
-| JF-REC-002 | Authorized Operational List       | Present records or tasks available to the receptionist    | Receptionist | Requires validation |
-| JF-REC-003 | Operational Record Details        | Present the details necessary for an authorized task      | Receptionist | Requires validation |
-| JF-REC-004 | Receptionist Profile              | Present supported account information                     | Receptionist | Proposed            |
-| JF-REC-005 | Receptionist Session and Security | Provide relevant session and security controls            | Receptionist | Proposed            |
+The Receptionist workspace is organized around three experiences.
 
-The final screen list must reflect the actual receptionist responsibilities.
+| ID         | Experience            | Classification | Included views                                            | Status              |
+| ---------- | --------------------- | -------------- | --------------------------------------------------------- | ------------------- |
+| JF-REC-001 | Receptionist Overview | PAGE           | Summary of authorized operational activity                | Requires validation |
+| JF-REC-002 | Authorized Operations | PAGE           | Authorized operational list and contextual record details | Requires validation |
+| JF-REC-004 | Receptionist Account  | PAGE           | Profile and session/security settings                     | Proposed            |
 
-The inventory does not assume that receptionists can access the complete beneficiary record, modify sensitive information, or perform Social Worker operations.
+The Authorized Operations experience must reflect the receptionist's actual responsibilities.
+
+It must not imply access to complete beneficiary records, sensitive information, or Social Worker capabilities unless explicitly authorized.
 
 ### 6.6 Hospital Administrator Workspace
 
-**Area:** `HOSPITAL ADMINISTRATION`  
 **Authentication:** Required  
 **Role:** `HOSPITAL_ADMIN`  
 **Platform:** Web
 
-| ID         | Screen                             | Primary purpose                                              | Target user            | Status              |
-| ---------- | ---------------------------------- | ------------------------------------------------------------ | ---------------------- | ------------------- |
-| JF-HAD-001 | Institutional Overview             | Present an overview of authorized institutional information  | Hospital Administrator | Proposed            |
-| JF-HAD-002 | Institutional Operational View     | Present authorized institutional operational information     | Hospital Administrator | Requires validation |
-| JF-HAD-003 | Institutional Record List          | Present records available within the administrator's scope   | Hospital Administrator | Requires validation |
-| JF-HAD-004 | Institutional Record Details       | Present an individual authorized institutional record        | Hospital Administrator | Requires validation |
-| JF-HAD-005 | Institutional Profile              | Present supported institutional or administrator information | Hospital Administrator | Conditional         |
-| JF-HAD-006 | Administrator Session and Security | Provide access to relevant session and security controls     | Hospital Administrator | Proposed            |
+The Hospital Administrator workspace is organized around three experiences.
 
-**Design requirements:**
+| ID         | Experience               | Classification | Included views                                               | Status              |
+| ---------- | ------------------------ | -------------- | ------------------------------------------------------------ | ------------------- |
+| JF-HAD-001 | Institutional Overview   | PAGE           | Summary of authorized institutional information              | Proposed            |
+| JF-HAD-002 | Institutional Operations | PAGE           | Institutional operational list and contextual record details | Requires validation |
+| JF-HAD-005 | Institutional Account    | PAGE           | Administrator profile and session/security settings          | Conditional         |
 
-All screens must respect the administrator's authorized institutional scope.
+**Access requirements:**
 
-The interface must not imply that the Hospital Administrator can access records from other institutions unless explicitly authorized.
+- The administrator's visibility must remain limited to the authorized institution.
+- Access to individual records must follow the user's permissions.
+- Institutional administration must not imply global platform access.
+- Sensitive operations must follow least-privilege and auditability requirements.
 
-Administrative operations involving sensitive information must follow least-privilege and auditability requirements.
+The actual operational and administrative capabilities must be validated before detailed specifications are approved.
 
-### 6.7 Platform Administrator Workspace
+### 6.7 System Administrator Workspace
 
-**Area:** `SYSTEM ADMINISTRATION`  
 **Authentication:** Required  
 **Role:** `SYSTEM_ADMIN`  
 **Platform:** Web
 
-| ID         | Screen                             | Primary purpose                                              | Target user          | Status              |
-| ---------- | ---------------------------------- | ------------------------------------------------------------ | -------------------- | ------------------- |
-| JF-SAD-001 | Platform Overview                  | Present an overview of authorized platform-level information | System Administrator | Proposed            |
-| JF-SAD-002 | Platform Management                | Provide access to validated platform management capabilities | System Administrator | Requires validation |
-| JF-SAD-003 | Administrative Records             | Present authorized administrative records                    | System Administrator | Requires validation |
-| JF-SAD-004 | Platform Configuration             | Manage approved platform configuration where supported       | System Administrator | Conditional         |
-| JF-SAD-005 | Audit and Oversight                | Access authorized audit or oversight information             | System Administrator | Conditional         |
-| JF-SAD-006 | Administrator Profile              | Present supported administrator account information          | System Administrator | Proposed            |
-| JF-SAD-007 | Administrator Session and Security | Provide relevant session and security controls               | System Administrator | Proposed            |
+The System Administrator experience remains provisional because its full scope has not been confirmed.
+
+| ID         | Experience              | Classification    | Included views                                                                                         | Status              |
+| ---------- | ----------------------- | ----------------- | ------------------------------------------------------------------------------------------------------ | ------------------- |
+| JF-SAD-001 | Platform Overview       | PAGE              | Overview of authorized platform-level information                                                      | Requires validation |
+| JF-SAD-002 | Platform Administration | PAGE              | Validated platform management capabilities, including eligible configuration or administrative records | Requires validation |
+| JF-SAD-005 | Audit and Oversight     | PAGE, conditional | Authorized audit and oversight information                                                             | Requires validation |
+| JF-SAD-006 | Administrator Account   | PAGE              | Profile and session/security settings                                                                  | Proposed            |
+
+`Platform Configuration` and `Administrative Records` are not independent destinations by default.
+
+They may become contextual sections or subviews of Platform Administration if their capabilities are confirmed.
+
+Audit and Oversight remains conditional on the existence of approved audit capabilities and explicit access requirements.
 
 This inventory does not establish a complete platform administration module.
 
-The final screen list must be validated against actual system administration requirements and backend capabilities.
+## 7. Native Mobile Experience Inventory
 
-Privileged access to sensitive information must remain subject to explicit authorization policies.
+The native mobile application shares JoyFund's backend and business rules with the web application.
 
-## 7. Native Mobile Screen Inventory
+Its navigation and presentation must be adapted to native interaction conventions.
 
-Mobile screens must be designed according to native interaction conventions.
-
-Where a mobile screen serves the same product purpose as a web screen, its identifier should remain associated with the relevant product domain while retaining a distinct mobile identifier.
+The primary mobile audience is Donors, followed by Frontline personnel.
 
 ### 7.1 Public and Guest Mobile Experience
 
-**Area:** `MOBILE PUBLIC`  
-**Authentication:** Not required  
+**Authentication:** Not required for public discovery and guest donation  
 **Platform:** Native Mobile
 
-| ID         | Screen                       | Primary purpose                                        | Target user    | Status                |
-| ---------- | ---------------------------- | ------------------------------------------------------ | -------------- | --------------------- |
-| JF-MOB-001 | Mobile Public Entry          | Provide a direct entry point to the public experience  | Public visitor | Proposed              |
-| JF-MOB-002 | Campaign Discovery           | Allow visitors to browse available campaigns           | Public visitor | Confirmed requirement |
-| JF-MOB-003 | Campaign Details             | Present campaign information and donation entry points | Public visitor | Confirmed requirement |
-| JF-MOB-004 | Guest Contribution Selection | Select contribution type and amount                    | Guest donor    | Confirmed requirement |
-| JF-MOB-005 | Guest Donor Information      | Collect minimum required donor information             | Guest donor    | Confirmed requirement |
-| JF-MOB-006 | Guest Payment                | Present available payment options and initiate payment | Guest donor    | Confirmed requirement |
-| JF-MOB-007 | Guest Payment Processing     | Communicate payment processing status                  | Guest donor    | Confirmed requirement |
-| JF-MOB-008 | Guest Payment Pending        | Communicate an unresolved payment state                | Guest donor    | Confirmed requirement |
-| JF-MOB-009 | Guest Payment Success        | Confirm successful payment                             | Guest donor    | Confirmed requirement |
-| JF-MOB-010 | Guest Payment Failure        | Explain payment failure and recovery options           | Guest donor    | Confirmed requirement |
-| JF-MOB-011 | Guest Donation Confirmation  | Present the donation confirmation                      | Guest donor    | Confirmed requirement |
-| JF-MOB-012 | Mobile Language Selection    | Select French or English                               | Public visitor | Confirmed requirement |
-| JF-MOB-013 | Mobile Sign In               | Authenticate an existing user                          | Public visitor | Proposed              |
-| JF-MOB-014 | Mobile Registration          | Create an optional account                             | Public visitor | Proposed              |
+| ID         | Experience               | Classification | Purpose                                                     | Status                |
+| ---------- | ------------------------ | -------------- | ----------------------------------------------------------- | --------------------- |
+| JF-MOB-001 | Mobile Application Shell | APP_SHELL      | Provide the public mobile environment and navigation        | Proposed              |
+| JF-MOB-002 | Campaign Discovery       | PAGE           | Browse and discover public campaigns                        | Confirmed requirement |
+| JF-MOB-003 | Campaign Details         | PAGE           | Present campaign information and donation entry points      | Confirmed requirement |
+| JF-DON-001 | Guest Donation Workflow  | WORKFLOW       | Complete a guest donation through the four principal stages | Confirmed requirement |
 
-The mobile guest donation journey must preserve the same financial and authentication requirements as the web experience.
+**Shared native interactions:**
 
-A native implementation must not introduce mandatory registration or additional financial confirmation stages.
+- Language Selection is a native control or contextual modal.
+- Sign In and Registration use the shared authentication experiences with native layouts.
+- Payment states remain part of the donation workflow.
+- Optional account creation remains separate from the mandatory donation journey.
+
+The application shell is not an independent content page.
+
+Public campaign discovery and guest donation must remain accessible without mandatory registration.
 
 ### 7.2 Authenticated Donor Mobile Experience
 
-**Area:** `MOBILE DONOR`  
 **Authentication:** Required  
 **Role:** `DONOR`  
 **Platform:** Native Mobile
 
-| ID         | Screen                         | Primary purpose                              | Target user         | Status                |
-| ---------- | ------------------------------ | -------------------------------------------- | ------------------- | --------------------- |
-| JF-MDO-001 | Donor Mobile Home              | Provide an actionable donor entry point      | Authenticated donor | Proposed              |
-| JF-MDO-002 | Campaign Discovery             | Browse public campaigns                      | Authenticated donor | Confirmed requirement |
-| JF-MDO-003 | Campaign Details               | Present a selected campaign                  | Authenticated donor | Confirmed requirement |
-| JF-MDO-004 | Donation History               | Access personal donation records             | Authenticated donor | Confirmed requirement |
-| JF-MDO-005 | Donation Details               | View an individual donation                  | Authenticated donor | Proposed              |
-| JF-MDO-006 | Recurring Contributions        | View recurring contribution commitments      | Authenticated donor | Confirmed requirement |
-| JF-MDO-007 | Recurring Contribution Details | View the details of a recurring contribution | Authenticated donor | Confirmed requirement |
-| JF-MDO-008 | Modify Recurring Contribution  | Modify an eligible recurring contribution    | Authenticated donor | Confirmed requirement |
-| JF-MDO-009 | Cancel Recurring Contribution  | Cancel future recurring contributions        | Authenticated donor | Confirmed requirement |
-| JF-MDO-010 | Account and Profile            | Access supported account information         | Authenticated donor | Proposed              |
-| JF-MDO-011 | Language Preference            | Change the preferred language                | Authenticated donor | Confirmed requirement |
-| JF-MDO-012 | Notification Preferences       | Manage supported communication preferences   | Authenticated donor | Requires validation   |
-| JF-MDO-013 | Account Security               | Access supported security settings           | Authenticated donor | Requires validation   |
+| ID         | Experience              | Classification | Included views and interactions                           | Status                |
+| ---------- | ----------------------- | -------------- | --------------------------------------------------------- | --------------------- |
+| JF-MDO-001 | Donor Home              | PAGE           | Action-oriented donor overview and primary entry points   | Proposed              |
+| JF-MDO-002 | Campaign Discovery      | PAGE           | Native campaign discovery experience                      | Confirmed requirement |
+| JF-MDO-003 | Campaign Details        | PAGE           | Native campaign details experience                        | Confirmed requirement |
+| JF-MDO-004 | My Donations            | PAGE           | Donation history and individual donation details          | Confirmed requirement |
+| JF-MDO-006 | Recurring Contributions | PAGE           | Recurring contribution overview and details               | Confirmed requirement |
+| JF-MDO-010 | Account Settings        | PAGE           | Profile, language, notification preferences, and security | Proposed              |
 
-The final primary navigation arrangement must be determined after validating the frequency and importance of donor tasks.
+**Recurring contribution interactions**
 
-Not every screen in this inventory must appear in the mobile bottom navigation.
+Modification, cancellation, and cancellation confirmation are contextual workflows or states.
+
+They do not automatically require separate top-level screens.
+
+**Account Settings**
+
+The mobile settings experience contains the same functional subsections as the web experience, presented using native navigation and interaction patterns.
+
+**Navigation requirements:**
+
+- The bottom navigation must contain only the most relevant recurring destinations.
+- Not every page or subview must appear in primary mobile navigation.
+- Campaign discovery and details remain accessible without authentication.
+- Mobile navigation must prioritize frequent donor tasks.
+- The mobile experience must not introduce different business rules from the web application.
 
 ### 7.3 Authenticated Frontline Mobile Experience
 
-**Area:** `MOBILE FRONTLINE`  
 **Authentication:** Required  
 **Role:** `SOCIAL_WORKER`  
 **Platform:** Native Mobile
 
-| ID         | Screen                             | Primary purpose                                    | Target user   | Status                |
-| ---------- | ---------------------------------- | -------------------------------------------------- | ------------- | --------------------- |
-| JF-MFR-001 | Frontline Mobile Home              | Present an operational entry point                 | Social Worker | Proposed              |
-| JF-MFR-002 | Assigned Work                      | Access authorized assigned records                 | Social Worker | Requires validation   |
-| JF-MFR-003 | Operational Record Details         | View an authorized operational record              | Social Worker | Requires validation   |
-| JF-MFR-004 | Authorized Beneficiary Information | Access information required for an authorized task | Social Worker | Requires validation   |
-| JF-MFR-005 | Beneficiary Record Details         | View additional authorized record information      | Social Worker | Requires validation   |
-| JF-MFR-006 | Frontline Profile                  | Access supported profile information               | Social Worker | Proposed              |
-| JF-MFR-007 | Frontline Language Preference      | Change the preferred interface language            | Social Worker | Confirmed requirement |
-| JF-MFR-008 | Frontline Session and Security     | Access relevant session and security controls      | Social Worker | Proposed              |
+| ID         | Experience         | Classification | Included views                                             | Status              |
+| ---------- | ------------------ | -------------- | ---------------------------------------------------------- | ------------------- |
+| JF-MFR-001 | Frontline Home     | PAGE           | Summary of operational work and relevant attention items   | Proposed            |
+| JF-MFR-002 | Assigned Work      | PAGE           | List of authorized assigned records                        | Requires validation |
+| JF-MFR-003 | Operational Record | PAGE           | Operational details and authorized beneficiary information | Requires validation |
+| JF-MFR-006 | Frontline Account  | PAGE           | Profile and session/security settings                      | Proposed            |
 
-The mobile frontline application must not expose operational capabilities merely because they are available in the web interface.
+Beneficiary information and activity history remain contextual sections within Operational Record.
 
-Every screen must be evaluated against actual mobile workflows, privacy constraints, connectivity conditions, and backend permissions.
+The mobile experience must prioritize:
 
-## 8. Shared Authentication and Account Screens
+- Quick access to assigned work.
+- Readable information in field conditions.
+- Clear record context.
+- Privacy and protection of sensitive information.
+- Appropriate handling of network interruptions.
+- Backend-enforced authorization.
 
-Authentication is a shared product capability, but its screens may require separate implementations or layouts for web and mobile.
+The native application must not expose operational capabilities merely because equivalent functionality exists on the web.
 
-| ID         | Screen                                   | Primary purpose                                           | Target user                    | Platform     | Status                |
-| ---------- | ---------------------------------------- | --------------------------------------------------------- | ------------------------------ | ------------ | --------------------- |
-| JF-AUT-001 | Sign In                                  | Authenticate an existing account                          | All applicable account holders | Web / Mobile | Proposed              |
-| JF-AUT-002 | Registration                             | Create an account where registration is supported         | Prospective account holder     | Web / Mobile | Proposed              |
-| JF-AUT-003 | Password Recovery                        | Initiate account recovery                                 | Existing account holder        | Web / Mobile | Requires validation   |
-| JF-AUT-004 | Password Reset                           | Complete an approved password recovery process            | Existing account holder        | Web / Mobile | Requires validation   |
-| JF-AUT-005 | Authentication Confirmation              | Communicate successful or unsuccessful authentication     | Account holder                 | Web / Mobile | Proposed              |
-| JF-AUT-006 | Session Expired                          | Explain that the authenticated session is no longer valid | Authenticated user             | Web / Mobile | Confirmed requirement |
-| JF-AUT-007 | Optional Account Creation After Donation | Offer account creation after a completed guest donation   | Guest donor                    | Web / Mobile | Confirmed requirement |
+## 8. Shared Authentication Workflows
 
-Authentication screens must not obstruct public campaign access or guest donation.
+Authentication is a shared product capability across web and native mobile.
 
-### 8.1 Guest Recurring Contribution Access
+The business logic and authorization rules must remain consistent, while presentation may follow platform-specific conventions.
 
-A guest donor must have a secure method to access and manage recurring contributions without necessarily creating an account.
+| ID         | Experience or interaction                | Classification    | Purpose                                                  | Status                |
+| ---------- | ---------------------------------------- | ----------------- | -------------------------------------------------------- | --------------------- |
+| JF-AUT-001 | Sign In                                  | WORKFLOW / PAGE   | Authenticate an existing account                         | Proposed              |
+| JF-AUT-002 | Registration                             | WORKFLOW / PAGE   | Create an account where registration is supported        | Proposed              |
+| JF-AUT-003 | Password Recovery                        | WORKFLOW          | Initiate an approved account recovery process            | Requires validation   |
+| JF-AUT-004 | Password Reset                           | WORKFLOW STEP     | Complete an approved password recovery process           | Requires validation   |
+| JF-AUT-007 | Optional Account Creation After Donation | OPTIONAL WORKFLOW | Offer account creation after a completed guest donation  | Confirmed requirement |
+| JF-AUT-008 | Guest Contribution Access                | WORKFLOW          | Initiate secure access to a guest recurring contribution | Requires validation   |
 
-The exact interaction may involve:
+**Contextual authentication states:**
+
+- Authentication confirmation.
+- Invalid credentials.
+- Recovery request submitted.
+- Password reset completed.
+- Session expired.
+
+These are states or steps within authentication and shared system behavior. They are not automatically independent navigation destinations.
+
+### 8.1 Guest Recurring Contribution Management
+
+Guest donors must have a secure way to access and manage eligible recurring contributions without necessarily creating an account.
+
+The access experience may involve:
 
 - OTP verification.
 - A time-limited secure management link.
 - Another approved secure verification mechanism.
 
-The following screens may be required depending on the final mechanism:
-
-| ID         | Screen                        | Primary purpose                                              | Target user           | Status              |
-| ---------- | ----------------------------- | ------------------------------------------------------------ | --------------------- | ------------------- |
-| JF-AUT-008 | Guest Contribution Access     | Initiate secure access to a guest recurring contribution     | Guest recurring donor | Requires validation |
-| JF-AUT-009 | Guest Verification            | Verify the donor's authority to access the contribution      | Guest recurring donor | Requires validation |
-| JF-AUT-010 | Guest Contribution Management | Manage an eligible recurring contribution without an account | Guest recurring donor | Requires validation |
-
 The exact mechanism must be validated before implementation.
 
-## 9. Shared System and Recovery States
+Guest verification and guest contribution management are workflow steps or contextual experiences, not independent top-level pages.
 
-System states are part of the screen inventory because they affect user understanding and task completion.
+The implementation must protect against unauthorized access to recurring contribution details and modification actions.
 
-They may appear as full screens, inline states, overlays, or contextual messages depending on their purpose.
+## 9. Shared System and Interface State Registry
 
-| ID         | State                   | Primary purpose                                                       | Applicable areas       | Status                |
-| ---------- | ----------------------- | --------------------------------------------------------------------- | ---------------------- | --------------------- |
-| JF-SYS-001 | Loading                 | Communicate that content or an operation is loading                   | All                    | Confirmed requirement |
-| JF-SYS-002 | Empty State             | Explain that no relevant content or records are currently available   | All applicable areas   | Confirmed requirement |
-| JF-SYS-003 | General Error           | Communicate an unexpected application error                           | All                    | Confirmed requirement |
-| JF-SYS-004 | Network Unavailable     | Explain that the application cannot currently reach required services | Mobile / Web           | Confirmed requirement |
-| JF-SYS-005 | Not Found               | Communicate that a requested destination or record cannot be found    | Public / Authenticated | Confirmed requirement |
-| JF-SYS-006 | Access Denied           | Explain that the current user cannot access a destination             | Authenticated          | Confirmed requirement |
-| JF-SYS-007 | Temporarily Unavailable | Communicate temporary service unavailability                          | All                    | Confirmed requirement |
-| JF-SYS-008 | Session Expired         | Communicate an expired authentication session                         | Authenticated          | Confirmed requirement |
-| JF-SYS-009 | Unsaved Changes         | Warn users before discarding meaningful unsaved input                 | Forms / Workflows      | Confirmed requirement |
-| JF-SYS-010 | Operation Successful    | Confirm completion of a non-financial operation                       | Applicable areas       | Confirmed requirement |
-| JF-SYS-011 | Operation Failed        | Explain that an operation could not be completed                      | Applicable areas       | Confirmed requirement |
-| JF-SYS-012 | Permission Changed      | Communicate that previously available access is no longer valid       | Authenticated          | Proposed              |
+System states are reusable interface conditions.
 
-These states must use clear language and provide appropriate recovery actions.
+They may appear as:
 
-Financial states must follow the payment-specific requirements defined in the donation experience.
+- Inline content.
+- A page-level presentation.
+- A modal or dialog.
+- A contextual message.
+- A component state.
+- A workflow transition.
 
-## 10. Screen State Requirements
+They are not independent navigation destinations by default.
 
-Every screen must be evaluated for the states applicable to its function.
+| ID         | State                   | Purpose                                                            | Applicable areas       | Status                |
+| ---------- | ----------------------- | ------------------------------------------------------------------ | ---------------------- | --------------------- |
+| JF-SYS-001 | Loading                 | Communicate that content or an operation is loading                | All                    | Confirmed requirement |
+| JF-SYS-002 | Empty State             | Explain that no relevant content or records are available          | Applicable areas       | Confirmed requirement |
+| JF-SYS-003 | General Error           | Communicate an unexpected application error                        | All                    | Confirmed requirement |
+| JF-SYS-004 | Network Unavailable     | Explain that required services cannot currently be reached         | Web / Mobile           | Confirmed requirement |
+| JF-SYS-005 | Not Found               | Communicate that a requested destination or record cannot be found | Public / Authenticated | Confirmed requirement |
+| JF-SYS-006 | Access Denied           | Explain that the user cannot access a destination or resource      | Authenticated          | Confirmed requirement |
+| JF-SYS-007 | Temporarily Unavailable | Communicate temporary service unavailability                       | All                    | Confirmed requirement |
+| JF-SYS-008 | Session Expired         | Communicate an expired authentication session                      | Authenticated          | Confirmed requirement |
+| JF-SYS-009 | Unsaved Changes         | Warn users before discarding meaningful unsaved input              | Forms / Workflows      | Confirmed requirement |
+| JF-SYS-010 | Operation Successful    | Confirm completion of a non-financial operation                    | Applicable areas       | Confirmed requirement |
+| JF-SYS-011 | Operation Failed        | Explain that an operation could not be completed                   | Applicable areas       | Confirmed requirement |
+| JF-SYS-012 | Permission Changed      | Communicate that previously available access is no longer valid    | Authenticated          | Proposed              |
 
-The following state categories form the baseline.
+### 9.1 State Design Requirements
 
-| State        | Description                                                          | Design consideration                                                |
-| ------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Default      | Normal screen presentation                                           | Clear hierarchy and primary action                                  |
-| Loading      | Data or operation in progress                                        | Communicate progress without creating false completion expectations |
-| Empty        | No relevant data exists                                              | Explain the state and provide a useful next step                    |
-| Error        | Operation or content retrieval failed                                | Explain the problem and support recovery                            |
-| Success      | An operation completed successfully                                  | Confirm the outcome and relevant next action                        |
-| Pending      | Outcome is not yet confirmed                                         | Avoid implying success or failure prematurely                       |
-| Unavailable  | Destination or service cannot currently be used                      | Explain the limitation and available alternatives                   |
-| Unauthorized | User lacks required access                                           | Protect private information and provide safe navigation             |
-| Offline      | Network connectivity is unavailable                                  | Preserve safe local context where supported                         |
-| Partial      | Some information is available while other information is unavailable | Clearly identify incomplete information                             |
+- Each state must provide information appropriate to the current user and context.
+- Recovery actions must be relevant and safe.
+- Protected information must not be disclosed through error messages.
+- Offline behavior must not imply that an operation has been completed when server confirmation is unavailable.
+- Permission changes must invalidate access where required.
+- Financial transaction states must follow the payment-specific requirements of the donation workflow.
 
-Not every state requires a separate full-page screen.
+### 9.2 Financial State Integrity
 
-The design specification must determine whether a state is represented inline, through a dedicated page, a dialog, or another appropriate interaction pattern.
+Payment states must distinguish clearly between:
 
-## 11. Screen-Level Metadata Requirements
+- Initiation.
+- Processing.
+- Pending confirmation.
+- Successful payment.
+- Confirmed failure.
+- Uncertain transaction outcome.
 
-Every screen specification created from this inventory must include the following metadata.
+A successful visual transition must not be displayed before authoritative payment confirmation.
+
+An unresolved transaction must not be treated as a confirmed failure or successful donation.
+
+Cancellation of future recurring contributions must remain distinct from refunds of executed transactions.
+
+## 10. Retired and Consolidated Identifier Register
+
+The following identifiers belonged to entries that are no longer treated as independent pages or primary experiences.
+
+They are retained here for traceability.
+
+Their retirement from the page inventory does not imply that the underlying functionality or information has been removed.
+
+### 10.1 Public Experience
+
+| Retired ID | Previous entry            | Consolidated into          |
+| ---------- | ------------------------- | -------------------------- |
+| JF-PUB-004 | Campaign Unavailable      | Shared contextual UI state |
+| JF-PUB-007 | Contact Information       | JF-PUB-006 Help Center     |
+| JF-PUB-009 | Public Language Selection | Shared language control    |
+
+`JF-PUB-005`, `JF-PUB-006`, and `JF-PUB-008` remain active functional references.
+
+### 10.2 Donation Experience
+
+| Retired ID | Previous entry            | Consolidated into               |
+| ---------- | ------------------------- | ------------------------------- |
+| JF-DON-002 | Contribution Selection    | JF-DON-001 Donation Workflow    |
+| JF-DON-003 | Donor Information         | JF-DON-001 Donation Workflow    |
+| JF-DON-004 | Payment Method Selection  | JF-DON-001 Donation Workflow    |
+| JF-DON-005 | Payment Processing        | Payment UI state                |
+| JF-DON-006 | Payment Pending           | Payment UI state                |
+| JF-DON-007 | Payment Success           | Payment UI state                |
+| JF-DON-008 | Payment Failure           | Payment UI state                |
+| JF-DON-009 | Payment Outcome Uncertain | Payment UI state                |
+| JF-DON-010 | Donation Confirmation     | JF-DON-001 Donation Workflow    |
+| JF-DON-011 | Receipt Access            | Confirmation experience         |
+| JF-DON-012 | Optional Account Creation | Optional post-donation workflow |
+
+`JF-DON-001` remains the active identifier for the donation workflow.
+
+### 10.3 Donor Workspace
+
+| Retired ID | Previous entry                 | Consolidated into                  |
+| ---------- | ------------------------------ | ---------------------------------- |
+| JF-DAC-003 | Donation Details               | JF-DAC-002 My Donations            |
+| JF-DAC-005 | Recurring Contribution Details | JF-DAC-004 Recurring Contributions |
+| JF-DAC-006 | Modify Recurring Contribution  | JF-DAC-004 contextual workflow     |
+| JF-DAC-007 | Cancel Recurring Contribution  | JF-DAC-004 contextual workflow     |
+| JF-DAC-008 | Cancellation Confirmation      | JF-DAC-004 confirmation state      |
+| JF-DAC-010 | Notification Preferences       | JF-DAC-009 Account Settings        |
+| JF-DAC-011 | Donor Language Preference      | JF-DAC-009 Account Settings        |
+| JF-DAC-012 | Account Security               | JF-DAC-009 Account Settings        |
+
+### 10.4 Social Worker Workspace
+
+| Retired ID | Previous entry                 | Consolidated into             |
+| ---------- | ------------------------------ | ----------------------------- |
+| JF-FRO-004 | Beneficiary Record             | JF-FRO-003 Operational Record |
+| JF-FRO-005 | Beneficiary Record Details     | JF-FRO-003 Operational Record |
+| JF-FRO-006 | Operational Activity History   | JF-FRO-003 Operational Record |
+| JF-FRO-008 | Frontline Session and Security | JF-FRO-007 Frontline Account  |
+
+### 10.5 Receptionist Workspace
+
+| Retired ID | Previous entry                    | Consolidated into                |
+| ---------- | --------------------------------- | -------------------------------- |
+| JF-REC-003 | Operational Record Details        | JF-REC-002 Authorized Operations |
+| JF-REC-005 | Receptionist Session and Security | JF-REC-004 Receptionist Account  |
+
+### 10.6 Hospital Administrator Workspace
+
+| Retired ID | Previous entry                     | Consolidated into                   |
+| ---------- | ---------------------------------- | ----------------------------------- |
+| JF-HAD-003 | Institutional Record List          | JF-HAD-002 Institutional Operations |
+| JF-HAD-004 | Institutional Record Details       | JF-HAD-002 Institutional Operations |
+| JF-HAD-006 | Administrator Session and Security | JF-HAD-005 Institutional Account    |
+
+### 10.7 System Administrator Workspace
+
+| Retired ID | Previous entry                     | Consolidated into                                         |
+| ---------- | ---------------------------------- | --------------------------------------------------------- |
+| JF-SAD-003 | Administrative Records             | JF-SAD-002 Platform Administration, subject to validation |
+| JF-SAD-004 | Platform Configuration             | JF-SAD-002 Platform Administration, subject to validation |
+| JF-SAD-007 | Administrator Session and Security | JF-SAD-006 Administrator Account                          |
+
+`JF-SAD-005` remains a conditional independent experience for Audit and Oversight.
+
+### 10.8 Public and Guest Mobile Experience
+
+| Retired ID | Previous entry               | Consolidated into            |
+| ---------- | ---------------------------- | ---------------------------- |
+| JF-MOB-004 | Guest Contribution Selection | JF-DON-001 Donation Workflow |
+| JF-MOB-005 | Guest Donor Information      | JF-DON-001 Donation Workflow |
+| JF-MOB-006 | Guest Payment                | JF-DON-001 Donation Workflow |
+| JF-MOB-007 | Guest Payment Processing     | Payment UI state             |
+| JF-MOB-008 | Guest Payment Pending        | Payment UI state             |
+| JF-MOB-009 | Guest Payment Success        | Payment UI state             |
+| JF-MOB-010 | Guest Payment Failure        | Payment UI state             |
+| JF-MOB-011 | Guest Donation Confirmation  | JF-DON-001 Donation Workflow |
+| JF-MOB-012 | Mobile Language Selection    | Shared language control      |
+| JF-MOB-013 | Mobile Sign In               | JF-AUT-001 Sign In           |
+| JF-MOB-014 | Mobile Registration          | JF-AUT-002 Registration      |
+
+`JF-MOB-001` remains active as the native application shell.
+
+`JF-MOB-002` and `JF-MOB-003` remain active as native campaign experiences.
+
+### 10.9 Authenticated Donor Mobile Experience
+
+| Retired ID | Previous entry                 | Consolidated into                  |
+| ---------- | ------------------------------ | ---------------------------------- |
+| JF-MDO-005 | Donation Details               | JF-MDO-004 My Donations            |
+| JF-MDO-007 | Recurring Contribution Details | JF-MDO-006 Recurring Contributions |
+| JF-MDO-008 | Modify Recurring Contribution  | JF-MDO-006 contextual workflow     |
+| JF-MDO-009 | Cancel Recurring Contribution  | JF-MDO-006 contextual workflow     |
+| JF-MDO-011 | Language Preference            | JF-MDO-010 Account Settings        |
+| JF-MDO-012 | Notification Preferences       | JF-MDO-010 Account Settings        |
+| JF-MDO-013 | Account Security               | JF-MDO-010 Account Settings        |
+
+### 10.10 Authenticated Frontline Mobile Experience
+
+| Retired ID | Previous entry                     | Consolidated into             |
+| ---------- | ---------------------------------- | ----------------------------- |
+| JF-MFR-004 | Authorized Beneficiary Information | JF-MFR-003 Operational Record |
+| JF-MFR-005 | Beneficiary Record Details         | JF-MFR-003 Operational Record |
+| JF-MFR-007 | Frontline Language Preference      | JF-MFR-006 Frontline Account  |
+| JF-MFR-008 | Frontline Session and Security     | JF-MFR-006 Frontline Account  |
+
+### 10.11 Authentication and Shared States
+
+| Retired ID | Previous entry                | Consolidated into                             |
+| ---------- | ----------------------------- | --------------------------------------------- |
+| JF-AUT-005 | Authentication Confirmation   | Contextual authentication state               |
+| JF-AUT-006 | Session Expired               | JF-SYS-008 Session Expired                    |
+| JF-AUT-009 | Guest Verification            | JF-AUT-008 Guest Contribution Access workflow |
+| JF-AUT-010 | Guest Contribution Management | JF-AUT-008 Guest Contribution Access workflow |
+
+`JF-AUT-001`, `JF-AUT-002`, `JF-AUT-003`, `JF-AUT-004`, `JF-AUT-007`, and `JF-AUT-008` remain active workflow references.
+
+The `JF-SYS` identifiers remain active because they belong to the shared state registry, not the page inventory.
+
+## 11. Screen Specification Metadata
+
+Every detailed screen specification must include the metadata relevant to its classification.
 
 | Field                  | Description                                                  |
 | ---------------------- | ------------------------------------------------------------ |
-| Screen ID              | Stable identifier from this inventory                        |
-| Screen name            | Approved screen title                                        |
-| Product area           | Public, Donation, Donor, Frontline, or Administrative        |
+| Experience ID          | Active identifier from this inventory                        |
+| Experience name        | Approved functional name                                     |
+| Classification         | PAGE, WORKSPACE, WORKFLOW, SUBVIEW, or another approved type |
+| Product area           | Public, Donation, Donor, Frontline, or Administration        |
 | Platform               | Web, Native Mobile, or Both                                  |
 | Primary user           | Main intended user                                           |
 | Role requirement       | Required authenticated role, if applicable                   |
 | Access level           | Public, Guest, Authenticated, or Role-Restricted             |
-| Primary objective      | Main task or information need                                |
-| Entry points           | How users arrive at the screen                               |
+| Primary objective      | Main user task or information need                           |
+| Entry points           | How users reach the experience                               |
 | Exit destinations      | Expected next destinations                                   |
-| Primary action         | Main action available                                        |
-| Secondary actions      | Additional relevant actions                                  |
-| Required information   | Information needed to render the screen                      |
-| States                 | Applicable loading, empty, error, success, or pending states |
+| Primary action         | Main action supported                                        |
+| Secondary actions      | Other relevant actions                                       |
+| Required information   | Data needed to present the experience                        |
+| Applicable states      | Relevant loading, empty, error, success, or pending states   |
 | Localization           | French and English requirements                              |
 | Accessibility          | Relevant accessibility requirements                          |
 | Privacy classification | Public, Personal, Confidential, or Sensitive                 |
 | Dependencies           | Related components, workflows, and backend capabilities      |
 | Acceptance criteria    | Conditions required for approval                             |
 
-This metadata ensures that screen design remains traceable to product and engineering requirements.
+For subviews, modals, drawers, and workflow steps, the specification should reference the parent experience instead of inventing an independent page identifier.
 
-## 12. Screen Priority and Implementation Planning
+## 12. Screen and Experience Quality Requirements
 
-The inventory identifies screens by product scope and validation status.
+An experience must not be considered design-complete merely because its default visual presentation has been designed.
 
-Implementation priority must be established separately through the product roadmap and backlog.
+The relevant experience must be reviewed for:
 
-The following priority groups provide an initial planning framework.
+- Correct user and role context.
+- Correct platform behavior.
+- Clear navigation entry and exit points.
+- Understandable primary and secondary actions.
+- French and English content.
+- Responsive or native layout behavior.
+- Accessibility.
+- Applicable loading and empty states.
+- Error handling and recovery.
+- Privacy and authorization boundaries.
+- Backend dependencies.
+- Consistency with approved design tokens and components.
 
-### 12.1 Priority Group A — Core Public and Donation Experience
+Donation and recurring contribution experiences require additional financial integrity checks.
 
-The initial design and validation effort should prioritize:
+Frontline and administrative experiences require additional permission and sensitive-information checks.
 
-- Public home and campaign discovery.
-- Campaign details.
-- Guest donation entry.
-- Contribution selection.
-- Donor information.
-- Payment.
+## 13. Experience Prioritization
+
+The following groups provide a proposed sequence for design and validation.
+
+They do not represent release commitments or implementation milestones.
+
+### 13.1 Group A — Public and Donation Experience
+
+- Home.
+- Campaign Listing.
+- Campaign Details.
+- Guest Donation Workflow.
 - Payment states.
 - Donation confirmation.
 - Receipt access validation.
 - Public bilingual experience.
+- Institutional information and legal content validation.
 
-These screens support the fundamental public and financial purpose of JoyFund.
+### 13.2 Group B — Donor Experience
 
-### 12.2 Priority Group B — Donor Experience
+- Donor Overview.
+- My Donations.
+- Recurring Contributions.
+- Account Settings.
+- Guest recurring contribution access validation.
 
-The next design focus should include:
+### 13.3 Group C — Frontline Experience
 
-- Donor overview.
-- Donation history.
-- Donation details.
-- Recurring contribution overview.
-- Recurring contribution details.
-- Modification and cancellation.
-- Account settings.
+- Frontline Overview.
+- Assigned Work.
+- Operational Record.
+- Relevant native frontline experiences.
+- Authorization and privacy validation.
 
-These screens support returning donors and recurring contribution management.
-
-### 12.3 Priority Group C — Frontline Experience
-
-The design focus should include:
-
-- Frontline overview.
-- Assigned work.
-- Authorized operational records.
-- Beneficiary-related information.
-- Relevant mobile frontline screens.
-
-The final scope depends on validating actual operational workflows and permissions.
-
-### 12.4 Priority Group D — Institutional and Platform Administration
-
-The design focus should include:
+### 13.4 Group D — Institutional and Platform Administration
 
 - Receptionist workspace.
 - Hospital Administrator workspace.
 - System Administrator workspace.
+- Audit and oversight validation.
 
-These areas require closer alignment with the actual backend and operational requirements before detailed screen specifications are approved.
-
-Priority groups represent a proposed design planning sequence, not a commitment to a specific release schedule.
-
-## 13. Screen Coverage and Quality Assurance
-
-A screen must not be considered design-complete merely because its default visual state has been designed.
-
-Before approval, the relevant screen must be reviewed for:
-
-- Correct user and role context.
-- Correct platform behavior.
-- Valid navigation entry and exit points.
-- Clear primary and secondary actions.
-- French and English content.
-- Responsive or native layout behavior.
-- Accessibility requirements.
-- Loading and empty states.
-- Error and recovery states.
-- Privacy and authorization boundaries.
-- Relevant backend dependencies.
-- Consistency with the approved design system.
-
-Donation and recurring contribution screens require additional financial integrity checks.
-
-Frontline and administrative screens require additional permission and sensitive-information checks.
+Administrative and frontline experiences must be reconciled with actual backend capabilities before detailed specifications are approved.
 
 ## 14. Open Validation Register
 
-The following items require further confirmation before the complete screen inventory can be finalized.
+The following items remain open.
 
-| ID      | Validation item                  | Required outcome                                    |
-| ------- | -------------------------------- | --------------------------------------------------- |
-| SCR-001 | Public informational pages       | Confirm approved public content and screens         |
-| SCR-002 | Campaign data and details        | Validate available campaign information             |
-| SCR-003 | Donation receipt behavior        | Confirm receipt generation, delivery, and retrieval |
-| SCR-004 | CamPay payment methods           | Confirm supported and enabled methods               |
-| SCR-005 | Weekly recurring payments        | Validate automated recurring payment capability     |
-| SCR-006 | Guest recurring access           | Approve the secure management mechanism             |
-| SCR-007 | Donor account capabilities       | Confirm available profile and account operations    |
-| SCR-008 | Social Worker workflows          | Validate actual operational screens and permissions |
-| SCR-009 | Receptionist workflows           | Validate actual receptionist responsibilities       |
-| SCR-010 | Hospital Administrator workflows | Validate institutional administration capabilities  |
-| SCR-011 | System Administrator modules     | Confirm platform management scope                   |
-| SCR-012 | Mobile frontline requirements    | Validate mobile operational capabilities            |
-| SCR-013 | Authentication behavior          | Confirm registration, recovery, and session flows   |
-| SCR-014 | Multiple-role support            | Confirm whether accounts can hold multiple roles    |
-| SCR-015 | Notification preferences         | Confirm available notification controls             |
-| SCR-016 | Audit and oversight screens      | Confirm administrative access requirements          |
+| ID      | Validation item                  | Required outcome                                   |
+| ------- | -------------------------------- | -------------------------------------------------- |
+| SCR-001 | Public institutional content     | Approve About JoyFund and Help Center content      |
+| SCR-002 | Legal information                | Approve Privacy Policy and Terms of Use            |
+| SCR-003 | Campaign data                    | Validate campaign information and available fields |
+| SCR-004 | Donation receipt behavior        | Confirm generation, delivery, and retrieval        |
+| SCR-005 | CamPay payment methods           | Confirm supported and enabled payment methods      |
+| SCR-006 | Weekly recurring payments        | Validate automated recurring payment capability    |
+| SCR-007 | Guest recurring access           | Approve the secure management mechanism            |
+| SCR-008 | Donor account capabilities       | Confirm profile and account operations             |
+| SCR-009 | Social Worker workflows          | Validate operational tasks, data, and permissions  |
+| SCR-010 | Receptionist workflows           | Validate actual responsibilities and access        |
+| SCR-011 | Hospital Administrator workflows | Validate institutional capabilities and scope      |
+| SCR-012 | System Administrator modules     | Confirm platform administration requirements       |
+| SCR-013 | Mobile frontline requirements    | Validate native operational capabilities           |
+| SCR-014 | Authentication behavior          | Confirm registration, recovery, and session flows  |
+| SCR-015 | Multiple-role support            | Confirm whether accounts may hold multiple roles   |
+| SCR-016 | Notification preferences         | Confirm available notification controls            |
+| SCR-017 | Audit and oversight              | Confirm audit capabilities and access requirements |
 
-Open items must be resolved through product validation, backend inspection, and the design system decision process.
+Open validation items must be resolved through product approval, backend inspection, and the design system decision process.
 
 ## 15. Relationship With Other Documents
 
@@ -705,30 +884,35 @@ It also depends on:
 - `platform-strategy.md`
 - `localization-strategy.md`
 
-The screen inventory is the foundation for detailed screen specifications, UI design, interaction design, and implementation planning.
+Detailed UI specifications must use active experience identifiers from this inventory.
+
+The inventory must remain consistent with the approved sitemap, navigation model, and relevant component and workflow patterns.
 
 ## 16. Maintenance
 
 This document must be updated whenever:
 
-- A screen is introduced, removed, or materially changed.
+- A functional experience is introduced, removed, or materially changed.
 - A user role or permission changes.
-- A workflow introduces new screens or states.
-- A platform gains or loses product capabilities.
-- A backend change materially affects the information available to a screen.
-- A usability or accessibility review identifies missing states or destinations.
+- A workflow introduces a genuinely new destination.
+- A platform gains or loses a product capability.
+- A backend change materially affects the information available to an experience.
+- A usability or accessibility review identifies a missing destination or state.
 - Product validation changes the approved scope.
+- An identifier is retired or consolidated.
 
-Screen identifiers must remain stable.
+Identifier changes must follow the governance rules in Section 5.
 
-All significant changes must be recorded in the decision log and follow the design system's governance and versioning procedures.
+Retired identifiers must remain traceable and must never be silently reassigned.
+
+Significant changes must be recorded in the decision log and follow the design system's governance and versioning procedures.
 
 ---
 
 ## Final Statement
 
-The JoyFund screen inventory provides a traceable reference for every major user-facing destination and system state required by the product experience.
+The JoyFund experience inventory defines the product's major user-facing destinations without treating every workflow step, contextual view, modal, or interface state as an independent screen.
 
-It ensures that public access, guest donations, donor account management, frontline operations, and administrative environments are represented explicitly across web and native mobile platforms.
+It preserves the distinction between public discovery, guest donations, donor account management, frontline operations, and administrative environments across web and native mobile.
 
-By defining screen purpose, access requirements, platform scope, and validation status before detailed UI design begins, JoyFund can develop a consistent and maintainable experience without confusing proposed capabilities with confirmed product functionality.
+By maintaining stable identifiers, documenting consolidated entries, and separating functional experiences from reusable interactions and states, this inventory provides a more maintainable foundation for detailed UX specifications, visual design, implementation planning, and quality assurance.
