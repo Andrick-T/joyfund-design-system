@@ -1,0 +1,1 @@
+No font binaries or upstream font license files are bundled. Inter and Source Serif 4 are specified in the Proposed typography foundation; acquire the official font files and OFL license texts before bundling.

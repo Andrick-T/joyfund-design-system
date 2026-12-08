@@ -1,0 +1,1 @@
+No stock photographs are bundled. No source files were downloaded, and no creator, source URL or license is claimed. Photography acquisition remains outstanding.
