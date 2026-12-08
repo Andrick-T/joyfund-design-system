@@ -1,0 +1,50 @@
+{
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "instant": {
+        "$value": "0ms",
+        "$description": "No animation. Used when motion is disabled or an immediate state change is required."
+      },
+      "fast": {
+        "$value": "120ms",
+        "$description": "Short transitions for minor interface feedback."
+      },
+      "standard": {
+        "$value": "180ms",
+        "$description": "Default duration for ordinary interface transitions."
+      },
+      "moderate": {
+        "$value": "240ms",
+        "$description": "Transitions requiring slightly more time to communicate a meaningful change."
+      },
+      "slow": {
+        "$value": "320ms",
+        "$description": "Longer transitions for larger interface elements or spatial changes."
+      },
+      "emphasis": {
+        "$value": "400ms",
+        "$description": "Reserved for deliberate emphasis where motion adds meaningful context."
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": [0.2, 0, 0, 1],
+        "$description": "Default easing for general interface transitions."
+      },
+      "enter": {
+        "$value": [0, 0, 0.2, 1],
+        "$description": "Easing for elements entering the visible interface."
+      },
+      "exit": {
+        "$value": [0.4, 0, 1, 1],
+        "$description": "Easing for elements leaving the visible interface."
+      },
+      "linear": {
+        "$value": [0, 0, 1, 1],
+        "$description": "Constant-speed motion, reserved for cases where linear movement is appropriate."
+      }
+    }
+  }
+}

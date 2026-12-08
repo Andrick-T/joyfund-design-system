@@ -1,0 +1,122 @@
+{
+  "spacing": {
+    "inline": {
+      "xs": {
+        "$value": "{spacing.1}",
+        "$description": "Minimal spacing between tightly related inline elements."
+      },
+      "sm": {
+        "$value": "{spacing.2}",
+        "$description": "Compact spacing between icons, labels, and related inline content."
+      },
+      "md": {
+        "$value": "{spacing.3}",
+        "$description": "Standard spacing between inline elements."
+      },
+      "lg": {
+        "$value": "{spacing.4}",
+        "$description": "Generous spacing between distinct inline groups."
+      }
+    },
+    "component": {
+      "xs": {
+        "$value": "{spacing.1}",
+        "$description": "Tight internal spacing within compact components."
+      },
+      "sm": {
+        "$value": "{spacing.2}",
+        "$description": "Compact spacing between related component elements."
+      },
+      "md": {
+        "$value": "{spacing.3}",
+        "$description": "Standard spacing between closely related component elements."
+      },
+      "lg": {
+        "$value": "{spacing.4}",
+        "$description": "Default spacing within standard component groups."
+      },
+      "xl": {
+        "$value": "{spacing.6}",
+        "$description": "Generous spacing within larger or more complex components."
+      }
+    },
+    "group": {
+      "sm": {
+        "$value": "{spacing.3}",
+        "$description": "Spacing between tightly related content groups."
+      },
+      "md": {
+        "$value": "{spacing.4}",
+        "$description": "Standard spacing between related groups."
+      },
+      "lg": {
+        "$value": "{spacing.6}",
+        "$description": "Spacing between distinct content groups."
+      },
+      "xl": {
+        "$value": "{spacing.8}",
+        "$description": "Generous separation between major content groups."
+      }
+    },
+    "section": {
+      "sm": {
+        "$value": "{spacing.8}",
+        "$description": "Compact vertical separation between sections."
+      },
+      "md": {
+        "$value": "{spacing.12}",
+        "$description": "Standard vertical separation between page sections."
+      },
+      "lg": {
+        "$value": "{spacing.16}",
+        "$description": "Generous separation between major page sections."
+      },
+      "xl": {
+        "$value": "{spacing.20}",
+        "$description": "Large editorial or landing-page section separation."
+      },
+      "2xl": {
+        "$value": "{spacing.24}",
+        "$description": "Maximum standard section separation for spacious layouts."
+      }
+    },
+    "layout": {
+      "web": {
+        "gutter": {
+          "mobile": {
+            "$value": "{spacing.4}",
+            "$description": "Default horizontal page gutter on small mobile web viewports."
+          },
+          "mobile-lg": {
+            "$value": "{spacing.5}",
+            "$description": "Horizontal page gutter on larger mobile web viewports."
+          },
+          "tablet": {
+            "$value": "{spacing.6}",
+            "$description": "Horizontal page gutter on tablet web viewports."
+          },
+          "desktop": {
+            "$value": "{spacing.8}",
+            "$description": "Horizontal page gutter on desktop web viewports."
+          },
+          "wide": {
+            "$value": "{spacing.10}",
+            "$description": "Horizontal page gutter on large desktop web viewports."
+          }
+        }
+      },
+      "mobile": {
+        "gutter": {
+          "default": {
+            "$value": "{spacing.4}",
+            "$description": "Default horizontal content gutter for native mobile layouts."
+          },
+          "wide": {
+            "$value": "{spacing.5}",
+            "$description": "Horizontal content gutter for wider native mobile layouts when appropriate."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "size": {
+    "$type": "dimension",
+    "icon": {
+      "xs": {
+        "$value": "12px"
+      },
+      "sm": {
+        "$value": "16px"
+      },
+      "md": {
+        "$value": "20px"
+      },
+      "lg": {
+        "$value": "24px"
+      },
+      "xl": {
+        "$value": "32px"
+      },
+      "2xl": {
+        "$value": "48px"
+      }
+    },
+    "interaction": {
+      "minimum-target": {
+        "$value": "44px",
+        "$description": "Minimum preferred width and height for interactive touch targets. Apply to both dimensions unless the component specification defines an accessible alternative."
+      }
+    },
+    "content": {
+      "reading": {
+        "$value": "720px",
+        "$description": "Maximum width for long-form reading content."
+      },
+      "form": {
+        "$value": "560px",
+        "$description": "Maximum width for standard form content."
+      },
+      "standard": {
+        "$value": "1200px",
+        "$description": "Maximum width for standard web content layouts."
+      },
+      "wide": {
+        "$value": "1440px",
+        "$description": "Maximum width for wide web content layouts."
+      }
+    }
+  }
+}

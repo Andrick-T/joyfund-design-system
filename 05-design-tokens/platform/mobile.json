@@ -1,0 +1,189 @@
+{
+  "platform": {
+    "mobile": {
+      "layout": {
+        "orientation": {
+          "primary": {
+            "$type": "string",
+            "$value": "portrait",
+            "$description": "Portrait is the primary orientation for donor and frontline workflows."
+          },
+          "secondary": {
+            "$type": "string",
+            "$value": "adaptive",
+            "$description": "Landscape layouts may be supported where they provide a meaningful benefit, but core workflows must remain usable in portrait."
+          }
+        },
+        "content": {
+          "width": {
+            "$type": "string",
+            "$value": "fluid",
+            "$description": "Content uses the available device width while respecting safe areas and platform insets."
+          },
+          "horizontal-gutter": {
+            "$value": "16px",
+            "$description": "Default horizontal content gutter on mobile screens."
+          },
+          "wide-horizontal-gutter": {
+            "$value": "20px",
+            "$description": "Horizontal content gutter for wider mobile devices when additional breathing room is appropriate."
+          },
+          "safe-area": {
+            "$type": "string",
+            "$value": "required",
+            "$description": "Respect operating system safe areas, including status bars, camera cutouts, home indicators, and system gesture regions."
+          }
+        },
+        "navigation": {
+          "primary": {
+            "$type": "string",
+            "$value": "native",
+            "$description": "Use navigation patterns appropriate to the operating system and application structure."
+          },
+          "back-navigation": {
+            "$type": "string",
+            "$value": "native",
+            "$description": "Preserve platform-standard back navigation, including system gestures and hardware or software back controls where available."
+          },
+          "tab-navigation": {
+            "$type": "string",
+            "$value": "contextual",
+            "$description": "Use bottom tab navigation only for a small set of stable top-level destinations. Do not turn every workflow step into a tab."
+          }
+        }
+      },
+      "interaction": {
+        "touch": {
+          "minimum-target": {
+            "$value": "{size.interaction.minimum-target}",
+            "$description": "Use the shared minimum target dimension as the baseline. Prefer platform-recommended target sizes where they are larger."
+          },
+          "spacing": {
+            "$type": "string",
+            "$value": "sufficient",
+            "$description": "Maintain enough separation between adjacent interactive targets to prevent accidental activation."
+          },
+          "feedback": {
+            "$type": "string",
+            "$value": "immediate",
+            "$description": "Provide clear and timely feedback after touch interactions, including loading, success, failure, and disabled states."
+          }
+        },
+        "gestures": {
+          "standard": {
+            "$type": "string",
+            "$value": "platform-native",
+            "$description": "Use familiar platform gestures and preserve expected operating system behaviors."
+          },
+          "custom": {
+            "$type": "string",
+            "$value": "non-essential",
+            "$description": "Custom gestures must never be the only way to access an essential action or information."
+          }
+        },
+        "keyboard": {
+          "input": {
+            "$type": "string",
+            "$value": "contextual",
+            "$description": "Use appropriate native keyboard types, input modes, and autofill capabilities for each field."
+          },
+          "visibility": {
+            "$type": "string",
+            "$value": "managed",
+            "$description": "Ensure the focused field and its relevant context remain visible when the keyboard opens. Allow users to dismiss the keyboard without losing entered data."
+          }
+        }
+      },
+      "navigation-behavior": {
+        "donor": {
+          "$type": "string",
+          "$value": "action-oriented",
+          "$description": "Prioritize campaign discovery, donation, recurring engagement, and access to donation history and account settings."
+        },
+        "frontline": {
+          "$type": "string",
+          "$value": "task-oriented",
+          "$description": "Prioritize assigned work, beneficiary-related operations, status updates, and authorized operational actions."
+        },
+        "role-adaptation": {
+          "$type": "string",
+          "$value": "shared-application",
+          "$description": "Donor and frontline experiences belong to the same native application. Navigation and available actions adapt to the authenticated role and server-authorized permissions."
+        }
+      },
+      "density": {
+        "default": {
+          "$type": "string",
+          "$value": "comfortable",
+          "$description": "Use readable spacing and clear hierarchy for touch-first interactions."
+        },
+        "operational": {
+          "$type": "string",
+          "$value": "balanced",
+          "$description": "Frontline interfaces may present more operational information while preserving legibility, touch accuracy, and task clarity."
+        }
+      },
+      "scrolling": {
+        "primary": {
+          "$type": "string",
+          "$value": "native",
+          "$description": "Use native scrolling behavior and expected platform momentum."
+        },
+        "nested-regions": {
+          "$type": "string",
+          "$value": "limited",
+          "$description": "Avoid nested scroll containers unless required by a specific interaction."
+        },
+        "persistent-actions": {
+          "$type": "string",
+          "$value": "contextual",
+          "$description": "Persistent bottom actions may be used for important workflow actions when they do not obscure content, keyboard input, or system navigation areas."
+        }
+      },
+      "system-integration": {
+        "safe-area-insets": {
+          "$type": "string",
+          "$value": "respected",
+          "$description": "Apply operating system insets to screen content and persistent interface elements."
+        },
+        "status-bar": {
+          "$type": "string",
+          "$value": "platform-aware",
+          "$description": "Maintain sufficient contrast and visual compatibility with the operating system status bar."
+        },
+        "system-permissions": {
+          "$type": "string",
+          "$value": "contextual",
+          "$description": "Request device permissions only when a feature requires them, with a clear explanation of their purpose."
+        },
+        "haptics": {
+          "$type": "string",
+          "$value": "purposeful",
+          "$description": "Use haptic feedback selectively for meaningful confirmations or interactions. Never rely on haptics as the only feedback channel."
+        }
+      },
+      "accessibility": {
+        "screen-readers": {
+          "$type": "string",
+          "$value": "native",
+          "$description": "Expose meaningful labels, roles, values, and interaction states through VoiceOver and TalkBack."
+        },
+        "dynamic-text": {
+          "$type": "string",
+          "$value": "supported",
+          "$description": "Support system text scaling without clipping, overlapping, or hiding essential content."
+        },
+        "reduced-motion": {
+          "$type": "string",
+          "$value": "respected",
+          "$description": "Respect system accessibility preferences for reduced motion."
+        },
+        "color-contrast": {
+          "$type": "string",
+          "$value": "semantic-accessibility",
+          "$description": "Apply the shared semantic accessibility contrast requirements to native interface elements."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "surface": {
+    "page": {
+      "$value": "{color.surface.page}",
+      "$description": "Default application page background."
+    },
+    "primary": {
+      "$value": "{color.surface.primary}",
+      "$description": "Default background for content areas, forms, and standard interface surfaces."
+    },
+    "secondary": {
+      "$value": "{color.surface.secondary}",
+      "$description": "Subtle neutral background for grouped content and secondary sections."
+    },
+    "brand": {
+      "green": {
+        "$value": "{color.surface.brand-green}",
+        "$description": "Subtle green surface for primary brand-related content."
+      },
+      "blue": {
+        "$value": "{color.surface.brand-blue}",
+        "$description": "Subtle blue surface for supporting brand-related content."
+      }
+    },
+    "accent": {
+      "$value": "{color.surface.accent}",
+      "$description": "Warm highlight surface for limited emphasis and contextual information."
+    },
+    "inverse": {
+      "$value": "{color.surface.inverse}",
+      "$description": "Dark surface for inverse sections and high-contrast interface areas."
+    },
+    "semantic": {
+      "success": {
+        "$value": "{color.semantic.success.background}",
+        "$description": "Background for successful operations and positive feedback."
+      },
+      "warning": {
+        "$value": "{color.semantic.warning.background}",
+        "$description": "Background for warnings and cautionary information."
+      },
+      "error": {
+        "$value": "{color.semantic.error.background}",
+        "$description": "Background for errors and failed operations."
+      },
+      "information": {
+        "$value": "{color.semantic.information.background}",
+        "$description": "Background for informational messages and neutral guidance."
+      }
+    },
+    "overlay": {
+      "backdrop": {
+        "$value": "{overlay.backdrop}",
+        "$description": "Backdrop behind modal dialogs and other blocking overlays."
+      }
+    }
+  }
+}

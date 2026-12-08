@@ -1,0 +1,29 @@
+{
+  "breakpoint": {
+    "$type": "dimension",
+    "mobile": {
+      "$value": "0px",
+      "$description": "Default layout range starting point for mobile viewports."
+    },
+    "mobile-lg": {
+      "$value": "480px",
+      "$description": "Large mobile viewport breakpoint."
+    },
+    "tablet": {
+      "$value": "768px",
+      "$description": "Tablet layout breakpoint."
+    },
+    "desktop": {
+      "$value": "1024px",
+      "$description": "Desktop layout breakpoint."
+    },
+    "desktop-lg": {
+      "$value": "1280px",
+      "$description": "Large desktop layout breakpoint."
+    },
+    "wide": {
+      "$value": "1536px",
+      "$description": "Wide desktop layout breakpoint."
+    }
+  }
+}

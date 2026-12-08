@@ -1,0 +1,77 @@
+{
+  "border": {
+    "width": {
+      "default": {
+        "$value": "{border-width.default}",
+        "$description": "Standard border width for inputs, dividers, and component boundaries."
+      },
+      "emphasis": {
+        "$value": "{border-width.emphasis}",
+        "$description": "Emphasized border width for selected or visually important component states."
+      },
+      "focus": {
+        "$value": "{border-width.focus}",
+        "$description": "Visible focus indicator width for keyboard and accessible interaction states."
+      }
+    },
+    "style": {
+      "default": {
+        "$value": "{border-style.solid}",
+        "$description": "Default border style for interface components."
+      },
+      "upload": {
+        "$value": "{border-style.dashed}",
+        "$description": "Dashed border reserved for designated upload areas."
+      },
+      "pending": {
+        "$value": "{border-style.dashed}",
+        "$description": "Dashed border for specific pending states where a boundary helps communicate the state."
+      }
+    },
+    "color": {
+      "default": {
+        "$value": "{color.border.default}",
+        "$description": "Standard boundary color."
+      },
+      "strong": {
+        "$value": "{color.border.strong}",
+        "$description": "More prominent boundary color for stronger visual separation."
+      },
+      "focus": {
+        "$value": "{color.border.focus}",
+        "$description": "Focus indicator color."
+      },
+      "error": {
+        "$value": "{color.border.error}",
+        "$description": "Boundary color for invalid or failed states."
+      },
+      "success": {
+        "$value": "{color.border.success}",
+        "$description": "Boundary color for validated or successful states."
+      }
+    },
+    "radius": {
+      "none": {
+        "$value": "{radius.none}"
+      },
+      "small": {
+        "$value": "{radius.sm}"
+      },
+      "medium": {
+        "$value": "{radius.md}",
+        "$description": "Default radius for buttons, inputs, and selects."
+      },
+      "large": {
+        "$value": "{radius.lg}",
+        "$description": "Standard radius for panels, dialogs, and campaign feature surfaces."
+      },
+      "extra-large": {
+        "$value": "{radius.xl}"
+      },
+      "full": {
+        "$value": "{radius.full}",
+        "$description": "Fully rounded geometry for circular and pill-shaped elements."
+      }
+    }
+  }
+}

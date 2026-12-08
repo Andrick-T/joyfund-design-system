@@ -1,0 +1,107 @@
+{
+  "state": {
+    "interaction": {
+      "default": {
+        "$description": "Normal interactive state. Uses the component's default semantic colors."
+      },
+      "hover": {
+        "$description": "Pointer hover state. Use the component's hover color tokens where available."
+      },
+      "pressed": {
+        "$description": "Active press state while an interaction is being triggered."
+      },
+      "focused": {
+        "border": {
+          "$value": "{color.border.focus}"
+        },
+        "width": {
+          "$value": "{border-width.focus}"
+        },
+        "$description": "Keyboard or programmatic focus state. Must remain clearly visible."
+      },
+      "selected": {
+        "$description": "State indicating an explicitly selected option or active item. Use the component-specific selected styling."
+      },
+      "disabled": {
+        "text": {
+          "$value": "{color.text.disabled}"
+        },
+        "$description": "Non-interactive state. Must not rely on opacity alone to communicate unavailability."
+      },
+      "loading": {
+        "$description": "Temporary state while an operation is processing. Preserve context and prevent duplicate submissions where appropriate."
+      }
+    },
+    "feedback": {
+      "success": {
+        "foreground": {
+          "$value": "{color.semantic.success.foreground}"
+        },
+        "background": {
+          "$value": "{color.semantic.success.background}"
+        },
+        "border": {
+          "$value": "{color.semantic.success.border}"
+        }
+      },
+      "warning": {
+        "foreground": {
+          "$value": "{color.semantic.warning.foreground}"
+        },
+        "background": {
+          "$value": "{color.semantic.warning.background}"
+        },
+        "border": {
+          "$value": "{color.semantic.warning.border}"
+        }
+      },
+      "error": {
+        "foreground": {
+          "$value": "{color.semantic.error.foreground}"
+        },
+        "background": {
+          "$value": "{color.semantic.error.background}"
+        },
+        "border": {
+          "$value": "{color.semantic.error.border}"
+        }
+      },
+      "information": {
+        "foreground": {
+          "$value": "{color.semantic.information.foreground}"
+        },
+        "background": {
+          "$value": "{color.semantic.information.background}"
+        },
+        "border": {
+          "$value": "{color.semantic.information.border}"
+        }
+      }
+    },
+    "payment": {
+      "pending": {
+        "$description": "Payment has been initiated or is awaiting provider or backend confirmation. Must never be presented as successful."
+      },
+      "success": {
+        "$description": "Payment has been confirmed by the backend using verified payment-provider information."
+      },
+      "failed": {
+        "$description": "Payment has been confirmed as unsuccessful or failed."
+      }
+    },
+    "campaign": {
+      "active": {
+        "$description": "Campaign is currently accepting contributions according to its verified backend status."
+      },
+      "completed": {
+        "$description": "Campaign has reached its verified completion condition."
+      },
+      "paused": {
+        "$description": "Campaign contributions are temporarily suspended."
+      },
+      "closed": {
+        "$description": "Campaign is no longer accepting contributions."
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "none": {
+      "$value": "0px",
+      "$description": "Square corners with no rounding."
+    },
+    "xs": {
+      "$value": "2px"
+    },
+    "sm": {
+      "$value": "4px"
+    },
+    "md": {
+      "$value": "8px",
+      "$description": "Default radius for buttons, inputs, and selects."
+    },
+    "lg": {
+      "$value": "12px",
+      "$description": "Standard radius for panels, dialogs, and campaign feature surfaces."
+    },
+    "xl": {
+      "$value": "16px"
+    },
+    "full": {
+      "$value": "9999px",
+      "$description": "Fully rounded shapes, primarily for avatars and pill-shaped elements."
+    }
+  }
+}

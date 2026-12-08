@@ -1,0 +1,62 @@
+{
+  "elevation": {
+    "$type": "shadow",
+    "0": {
+      "$value": {
+        "color": "rgba(31, 41, 38, 0)",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "0px",
+        "spread": "0px"
+      },
+      "$description": "No elevation. Default level for ordinary page content and surfaces."
+    },
+    "1": {
+      "$value": {
+        "color": "rgba(31, 41, 38, 0.06)",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px"
+      },
+      "$description": "Subtle elevation for restrained surface separation."
+    },
+    "2": {
+      "$value": {
+        "color": "rgba(31, 41, 38, 0.08)",
+        "offsetX": "0px",
+        "offsetY": "4px",
+        "blur": "12px",
+        "spread": "0px"
+      },
+      "$description": "Standard overlay elevation for menus and popovers."
+    },
+    "3": {
+      "$value": {
+        "color": "rgba(31, 41, 38, 0.12)",
+        "offsetX": "0px",
+        "offsetY": "8px",
+        "blur": "24px",
+        "spread": "0px"
+      },
+      "$description": "Prominent overlay elevation for dialogs."
+    },
+    "4": {
+      "$value": {
+        "color": "rgba(31, 41, 38, 0.16)",
+        "offsetX": "0px",
+        "offsetY": "16px",
+        "blur": "40px",
+        "spread": "0px"
+      },
+      "$description": "Highest elevation for critical overlays requiring strong visual separation."
+    }
+  },
+  "overlay": {
+    "$type": "color",
+    "backdrop": {
+      "$value": "rgba(31, 41, 38, 0.48)",
+      "$description": "Standard backdrop color behind modal and critical overlay surfaces."
+    }
+  }
+}

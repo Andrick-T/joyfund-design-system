@@ -1,0 +1,430 @@
+{
+  "typography": {
+    "font-family": {
+      "$type": "fontFamily",
+      "interface": {
+        "$value": "{font-family.inter}",
+        "$description": "Default typeface for functional interface content."
+      },
+      "editorial": {
+        "$value": "{font-family.source-serif-4}",
+        "$description": "Typeface reserved for prominent campaign headings and selected editorial communication titles."
+      }
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": "{font-weight.regular}"
+      },
+      "medium": {
+        "$value": "{font-weight.medium}"
+      },
+      "semibold": {
+        "$value": "{font-weight.semibold}"
+      },
+      "bold": {
+        "$value": "{font-weight.bold}"
+      }
+    },
+    "web": {
+      "display-xl": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.web.display-xl}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.semibold}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.web.display-xl}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "display-lg": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.web.display-lg}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.semibold}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.web.display-lg}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "h1": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.web.h1}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.semibold}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.web.h1}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "h2": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.web.h2}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.semibold}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.web.h2}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "h3": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.web.h3}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.semibold}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.web.h3}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "h4": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.web.h4}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.semibold}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.web.h4}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "body-lg": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.web.body-lg}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.regular}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.web.body-lg}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "body": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.web.body}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.regular}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.web.body}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "body-sm": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.web.body-sm}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.regular}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.web.body-sm}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "label": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.web.label}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.medium}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.web.label}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "caption": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.web.caption}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.regular}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.web.caption}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "overline": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.web.overline}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.semibold}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.web.overline}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      }
+    },
+    "mobile": {
+      "display": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.mobile.display}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.semibold}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.mobile.display}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "h1": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.mobile.h1}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.semibold}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.mobile.h1}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "h2": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.mobile.h2}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.semibold}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.mobile.h2}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "h3": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.mobile.h3}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.semibold}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.mobile.h3}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "h4": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.mobile.h4}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.semibold}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.mobile.h4}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "body-lg": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.mobile.body-lg}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.regular}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.mobile.body-lg}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "body": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.mobile.body}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.regular}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.mobile.body}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "body-sm": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.mobile.body-sm}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.regular}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.mobile.body-sm}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "label": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.mobile.label}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.medium}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.mobile.label}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      },
+      "caption": {
+        "fontFamily": {
+          "$value": "{typography.font-family.interface}"
+        },
+        "fontSize": {
+          "$value": "{font-size.mobile.caption}"
+        },
+        "fontWeight": {
+          "$value": "{typography.font-weight.regular}"
+        },
+        "lineHeight": {
+          "$value": "{line-height.mobile.caption}"
+        },
+        "letterSpacing": {
+          "$value": "{letter-spacing.default}"
+        }
+      }
+    },
+    "editorial": {
+      "campaign-heading": {
+        "fontFamily": {
+          "$value": "{typography.font-family.editorial}",
+          "$description": "Editorial typeface for prominent campaign headings. Size and layout are inherited from the relevant display or heading role."
+        }
+      },
+      "communication-heading": {
+        "fontFamily": {
+          "$value": "{typography.font-family.editorial}",
+          "$description": "Editorial typeface for selected prominent communication titles."
+        }
+      }
+    },
+    "numeric": {
+      "financial": {
+        "fontFeatureSettings": {
+          "$value": "\"tnum\""
+        },
+        "$description": "Use tabular numerals for monetary amounts, financial summaries, and other numeric values requiring stable alignment."
+      }
+    }
+  }
+}

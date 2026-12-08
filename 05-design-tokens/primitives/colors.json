@@ -1,0 +1,240 @@
+{
+  "color": {
+    "green": {
+      "50": {
+        "$type": "color",
+        "$value": "#EFF8F2"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#DCEFE2"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#B9DEC7"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#8FC7A5"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#5BAA7C"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#237A50"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#1E6843"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#195638"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#14532D"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#0D3B20"
+      }
+    },
+    "blue": {
+      "50": {
+        "$type": "color",
+        "$value": "#EFF6FB"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#DCEAF5"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#B9D5EA"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#8CB9D9"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#5899C3"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#236FA6"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#1D5F90"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#194F78"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#153F61"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#102F49"
+      }
+    },
+    "neutral": {
+      "0": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#F0F1EC"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#DCE2DC"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#AEBBB2"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#8A948E"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#68736D"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#5D6964"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#3D4943"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#1F2926"
+      },
+      "warm-page": {
+        "$type": "color",
+        "$value": "#F7F6F1",
+        "$description": "Warm ivory main application page background."
+      }
+    },
+    "status": {
+      "success": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.green.500}",
+          "$description": "Foreground color for confirmed positive outcomes."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "#EAF5EE",
+          "$description": "Background color for confirmed positive outcomes."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#B8DCC4",
+          "$description": "Border color for confirmed positive outcomes."
+        }
+      },
+      "warning": {
+        "foreground": {
+          "$type": "color",
+          "$value": "#98600C",
+          "$description": "Foreground color for conditions requiring attention."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{color.brand.accent-subtle}",
+          "$description": "Background color for conditions requiring attention."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#EBD29B",
+          "$description": "Border color for conditions requiring attention."
+        }
+      },
+      "error": {
+        "foreground": {
+          "$type": "color",
+          "$value": "#B33A3A",
+          "$description": "Foreground color for unsuccessful operations or important problems."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "#FCEEEE",
+          "$description": "Background color for unsuccessful operations or important problems."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#E8BDBD",
+          "$description": "Border color for unsuccessful operations or important problems."
+        }
+      },
+      "information": {
+        "foreground": {
+          "$type": "color",
+          "$value": "#28658A",
+          "$description": "Foreground color for neutral guidance or updates."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "#EAF2F8",
+          "$description": "Background color for neutral guidance or updates."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#B9D0E2",
+          "$description": "Border color for neutral guidance or updates."
+        }
+      }
+    },
+    "brand": {
+      "warm-highlight": {
+        "$type": "color",
+        "$value": "#E8B85C"
+      },
+      "warm-surface": {
+        "$type": "color",
+        "$value": "#FBF7EF"
+      },
+      "neutral-dark": {
+        "$type": "color",
+        "$value": "#24332C"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "#E5A93D"
+      },
+      "accent-subtle": {
+        "$type": "color",
+        "$value": "#FFF4DD"
+      }
+    },
+    "legacy": {
+      "evergreen": {
+        "$type": "color",
+        "$value": "#176B5B",
+        "$description": "Historical JoyFund primary color retained for migration reference only. Must not be used for new interface implementation."
+      },
+      "ivory": {
+        "$type": "color",
+        "$value": "#F7F6F1",
+        "$description": "Historical base surface value retained for migration reference; the active page surface uses color.neutral.warm-page."
+      },
+      "amber": {
+        "$type": "color",
+        "$value": "#E5A93D",
+        "$description": "Historical accent value retained for migration reference. The current brand accent uses the same color."
+      }
+    }
+  }
+}

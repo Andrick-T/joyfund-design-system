@@ -1,0 +1,220 @@
+{
+  "color": {
+    "text": {
+      "$type": "color",
+      "primary": {
+        "$value": "{color.neutral.950}",
+        "$description": "Default text color for headings, body content, and important interface information."
+      },
+      "secondary": {
+        "$value": "{color.neutral.700}",
+        "$description": "Supporting text, descriptions, and secondary information."
+      },
+      "muted": {
+        "$value": "{color.neutral.600}",
+        "$description": "Low-emphasis supporting text where sufficient contrast is maintained."
+      },
+      "disabled": {
+        "$value": "{color.neutral.500}",
+        "$description": "Text for disabled interface elements."
+      },
+      "inverse": {
+        "$value": "{color.neutral.0}",
+        "$description": "Text displayed on sufficiently dark backgrounds."
+      },
+      "brand-green": {
+        "$value": "{color.green.500}",
+        "$description": "Text and interface emphasis using the primary green brand color."
+      },
+      "brand-blue": {
+        "$value": "{color.blue.500}",
+        "$description": "Text and interface emphasis using the primary blue brand color."
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "page": {
+        "$value": "{color.neutral.warm-page}",
+        "$description": "Default application page background."
+      },
+      "primary": {
+        "$value": "{color.neutral.0}",
+        "$description": "Default background for content surfaces, forms, and interface elements."
+      },
+      "secondary": {
+        "$value": "{color.neutral.100}",
+        "$description": "Subtle neutral background for grouped content and secondary sections."
+      },
+      "brand-green": {
+        "$value": "{color.green.50}",
+        "$description": "Subtle green-tinted background for brand-related content."
+      },
+      "brand-blue": {
+        "$value": "{color.blue.50}",
+        "$description": "Subtle blue-tinted background for supporting brand content."
+      },
+      "accent": {
+        "$value": "{color.brand.accent-subtle}",
+        "$description": "Warm highlight background for limited emphasis and contextual information."
+      },
+      "inverse": {
+        "$value": "{color.neutral.950}",
+        "$description": "Dark surface for inverse interface sections."
+      }
+    },
+    "border": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.neutral.300}",
+        "$description": "Standard boundaries between interface elements."
+      },
+      "strong": {
+        "$value": "{color.neutral.400}",
+        "$description": "More prominent boundaries for emphasized component separation."
+      },
+      "focus": {
+        "$value": "{color.blue.500}",
+        "$description": "Visible keyboard and interaction focus indicator."
+      },
+      "error": {
+        "$value": "{color.semantic.error.foreground}",
+        "$description": "Border color for invalid fields and error states."
+      },
+      "success": {
+        "$value": "{color.green.500}",
+        "$description": "Border color for successful or validated states."
+      }
+    },
+    "action": {
+      "$type": "color",
+      "primary-green": {
+        "background": {
+          "$value": "{color.green.500}"
+        },
+        "foreground": {
+          "$value": "{color.neutral.0}"
+        },
+        "hover": {
+          "$value": "{color.green.600}"
+        },
+        "pressed": {
+          "$value": "{color.green.700}"
+        }
+      },
+      "primary-blue": {
+        "background": {
+          "$value": "{color.blue.500}"
+        },
+        "foreground": {
+          "$value": "{color.neutral.0}"
+        },
+        "hover": {
+          "$value": "{color.blue.600}"
+        },
+        "pressed": {
+          "$value": "{color.blue.700}"
+        }
+      },
+      "secondary-green": {
+        "background": {
+          "$value": "{color.neutral.0}"
+        },
+        "foreground": {
+          "$value": "{color.green.500}"
+        },
+        "border": {
+          "$value": "{color.neutral.400}"
+        }
+      },
+      "secondary-blue": {
+        "background": {
+          "$value": "{color.neutral.0}"
+        },
+        "foreground": {
+          "$value": "{color.blue.500}"
+        },
+        "border": {
+          "$value": "{color.blue.300}"
+        }
+      },
+      "accent": {
+        "background": {
+          "$value": "{color.brand.accent}"
+        },
+        "foreground": {
+          "$value": "{color.neutral.950}"
+        }
+      },
+      "destructive": {
+        "background": {
+          "$value": "{color.semantic.error.foreground}"
+        },
+        "foreground": {
+          "$value": "{color.neutral.0}"
+        }
+      }
+    },
+    "semantic": {
+      "$type": "color",
+      "success": {
+        "foreground": {
+          "$value": "{color.status.success.foreground}"
+        },
+        "background": {
+          "$value": "{color.status.success.background}"
+        },
+        "border": {
+          "$value": "{color.status.success.border}"
+        }
+      },
+      "warning": {
+        "foreground": {
+          "$value": "{color.status.warning.foreground}"
+        },
+        "background": {
+          "$value": "{color.status.warning.background}"
+        },
+        "border": {
+          "$value": "{color.status.warning.border}"
+        }
+      },
+      "error": {
+        "foreground": {
+          "$value": "{color.status.error.foreground}"
+        },
+        "background": {
+          "$value": "{color.status.error.background}"
+        },
+        "border": {
+          "$value": "{color.status.error.border}"
+        }
+      },
+      "information": {
+        "foreground": {
+          "$value": "{color.status.information.foreground}"
+        },
+        "background": {
+          "$value": "{color.status.information.background}"
+        },
+        "border": {
+          "$value": "{color.status.information.border}"
+        }
+      }
+    },
+    "data-visualization": {
+      "$type": "color",
+      "primary-series": {
+        "$value": "{color.green.500}",
+        "$description": "Primary data series, including verified campaign progress."
+      },
+      "secondary-series": {
+        "$value": "{color.blue.500}",
+        "$description": "Supporting data series and comparisons."
+      },
+      "neutral-track": {
+        "$value": "{color.neutral.300}",
+        "$description": "Unfilled progress tracks and neutral chart references."
+      }
+    }
+  }
+}

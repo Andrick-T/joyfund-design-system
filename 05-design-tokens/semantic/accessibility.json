@@ -1,0 +1,114 @@
+{
+  "accessibility": {
+    "contrast": {
+      "minimum": {
+        "normal-text": {
+          "$type": "number",
+          "$value": 4.5,
+          "$description": "Minimum WCAG contrast ratio for normal text."
+        },
+        "large-text": {
+          "$type": "number",
+          "$value": 3,
+          "$description": "Minimum WCAG contrast ratio for large text."
+        },
+        "ui-components": {
+          "$type": "number",
+          "$value": 3,
+          "$description": "Minimum contrast ratio for essential interface components and visual indicators against adjacent colors, where WCAG requires it."
+        }
+      },
+      "requirements": {
+        "$description": "Contrast requirements must be verified against actual rendered foreground and background combinations, including opacity, overlays, borders, and interaction states. Target WCAG 2.2 Level AA."
+      }
+    },
+    "focus": {
+      "color": {
+        "$value": "{color.border.focus}",
+        "$description": "Default accessible focus indicator color."
+      },
+      "width": {
+        "$value": "{border-width.focus}",
+        "$description": "Default focus indicator border width."
+      },
+      "style": {
+        "$value": "{border-style.solid}",
+        "$description": "Default focus indicator border style."
+      },
+      "visibility": {
+        "$type": "boolean",
+        "$value": true,
+        "$description": "Keyboard focus must remain visibly identifiable on interactive elements."
+      }
+    },
+    "interaction": {
+      "minimum-target": {
+        "$value": "{size.interaction.minimum-target}",
+        "$description": "Preferred minimum interactive target dimension for touch interfaces."
+      },
+      "requirements": {
+        "$description": "Interactive controls must provide sufficient target size and spacing. Smaller targets require an explicitly justified accessible alternative and must comply with applicable platform and WCAG requirements."
+      }
+    },
+    "typography": {
+      "minimum-body-size": {
+        "$value": "{font-size.mobile.body}",
+        "$description": "Default body text reference. Smaller text roles must be reserved for secondary information and remain readable."
+      },
+      "financial-numerals": {
+        "$value": "{typography.numeric.financial.fontFeatureSettings}",
+        "$description": "Use tabular numerals for financial amounts and aligned numeric information."
+      },
+      "requirements": {
+        "$description": "Text must support resizing, browser zoom, localization, and content reflow without clipping or loss of information."
+      }
+    },
+    "motion": {
+      "reduced-motion": {
+        "$type": "boolean",
+        "$value": true,
+        "$description": "Respect operating system and browser reduced-motion preferences. Reduce or remove non-essential animation when requested."
+      },
+      "instant-duration": {
+        "$value": "{motion.duration.instant}",
+        "$description": "Duration reference when motion is disabled."
+      }
+    },
+    "communication": {
+      "color-independent": {
+        "$type": "boolean",
+        "$value": true,
+        "$description": "Never use color as the only means of communicating status, validation, selection, or other important information."
+      },
+      "accessible-names": {
+        "$type": "boolean",
+        "$value": true,
+        "$description": "Interactive controls, including icon-only controls, must expose meaningful accessible names."
+      },
+      "semantic-structure": {
+        "$type": "boolean",
+        "$value": true,
+        "$description": "Use appropriate semantic elements, labels, headings, and accessible relationships."
+      }
+    },
+    "responsive-content": {
+      "minimum-viewport-width": {
+        "$type": "dimension",
+        "$value": "320px",
+        "$description": "Support content reflow at a viewport width of 320 CSS pixels without loss of information or functionality, except where two-dimensional layout is essential."
+      },
+      "zoom": {
+        "text-resize": {
+          "$type": "number",
+          "$value": 2,
+          "$description": "Support text resizing up to 200% without loss of content or functionality."
+        },
+        "page-zoom": {
+          "$type": "number",
+          "$value": 4,
+          "$description": "Support browser zoom up to 400% where applicable, with responsive reflow."
+        }
+      }
+    }
+  }
+}

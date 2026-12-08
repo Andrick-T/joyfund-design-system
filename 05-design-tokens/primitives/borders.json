@@ -1,0 +1,32 @@
+{
+  "border-width": {
+    "$type": "dimension",
+    "none": {
+      "$value": "0px",
+      "$description": "No visible border."
+    },
+    "default": {
+      "$value": "1px",
+      "$description": "Standard border width for inputs, dividers, and component boundaries."
+    },
+    "emphasis": {
+      "$value": "2px",
+      "$description": "Emphasized border width for selected, active, or important visual states."
+    },
+    "focus": {
+      "$value": "2px",
+      "$description": "Focus indicator width for keyboard and accessible interaction states."
+    }
+  },
+  "border-style": {
+    "$type": "strokeStyle",
+    "solid": {
+      "$value": "solid",
+      "$description": "Default border style."
+    },
+    "dashed": {
+      "$value": "dashed",
+      "$description": "Reserved for specific upload areas and pending states where a dashed boundary communicates purpose."
+    }
+  }
+}

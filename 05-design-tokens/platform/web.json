@@ -1,0 +1,102 @@
+{
+  "platform": {
+    "web": {
+      "layout": {
+        "content": {
+          "reading": {
+            "$type": "dimension",
+            "$value": "720px",
+            "$description": "Maximum width for long-form reading content, explanatory text, and editorial sections."
+          },
+          "form": {
+            "$type": "dimension",
+            "$value": "560px",
+            "$description": "Maximum width for focused forms and transactional workflows."
+          },
+          "standard": {
+            "$type": "dimension",
+            "$value": "1200px",
+            "$description": "Maximum width for standard application content areas."
+          },
+          "wide": {
+            "$type": "dimension",
+            "$value": "1440px",
+            "$description": "Maximum width for wide dashboards, administrative workspaces, and data-intensive layouts."
+          }
+        },
+        "responsive": {
+          "minimum-supported-width": {
+            "$type": "dimension",
+            "$value": "320px",
+            "$description": "Minimum supported CSS viewport width. Content must reflow without horizontal scrolling except where two-dimensional presentation is essential."
+          },
+          "default-layout": {
+            "$type": "string",
+            "$value": "fluid",
+            "$description": "Application layouts use fluid widths within defined maximum content widths."
+          },
+          "horizontal-overflow": {
+            "$type": "string",
+            "$value": "restricted",
+            "$description": "Horizontal overflow must not occur at page level. Restrict it to intentionally scrollable regions such as data tables when necessary."
+          }
+        }
+      },
+      "interaction": {
+        "pointer": {
+          "hover-feedback": {
+            "$type": "string",
+            "$value": "enabled",
+            "$description": "Provide hover feedback for interactive elements when a pointing device supports hover. Hover must never be the only indication of interactivity or state."
+          },
+          "cursor": {
+            "$type": "string",
+            "$value": "contextual",
+            "$description": "Use appropriate pointer cursors for clickable controls and text cursors for selectable content."
+          }
+        },
+        "keyboard": {
+          "focus-visible": {
+            "$type": "string",
+            "$value": "required",
+            "$description": "Interactive elements must expose a visible focus indicator during keyboard navigation."
+          },
+          "navigation": {
+            "$type": "string",
+            "$value": "native",
+            "$description": "Preserve predictable keyboard navigation and standard browser interaction behavior. Custom interactions must not introduce keyboard traps."
+          }
+        }
+      },
+      "density": {
+        "default": {
+          "$type": "string",
+          "$value": "comfortable",
+          "$description": "Default information density for donor-facing pages and general application workflows."
+        },
+        "data-intensive": {
+          "$type": "string",
+          "$value": "compact",
+          "$description": "Compact density may be used in administrative dashboards, tables, and operational interfaces when readability and accessibility are preserved."
+        }
+      },
+      "scrolling": {
+        "page": {
+          "$type": "string",
+          "$value": "document",
+          "$description": "Prefer normal document scrolling for primary page content."
+        },
+        "nested-regions": {
+          "$type": "string",
+          "$value": "limited",
+          "$description": "Use independently scrollable regions only when they provide a clear functional benefit. Avoid unnecessary nested scrolling."
+        },
+        "sticky-elements": {
+          "$type": "string",
+          "$value": "purposeful",
+          "$description": "Sticky headers, navigation, and action areas may be used when they improve orientation or task completion without obscuring content or focus indicators."
+        }
+      }
+    }
+  }
+}
