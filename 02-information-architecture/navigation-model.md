@@ -3,7 +3,7 @@
 **Document ID:** JF-IA-002  
 **Repository Path:** `02-information-architecture/navigation-model.md`  
 **Status:** Proposed  
-**Version:** 1.0.0  
+**Version:** 2.0.0  
 **Last Updated:** December 2026  
 **Scope:** Web Application, Native Mobile Application
 
@@ -11,274 +11,412 @@
 
 ## 1. Purpose
 
-This document defines the navigation model for JoyFund across its web and native mobile applications.
+This document defines how users navigate JoyFund across its web and native mobile applications.
 
-It establishes how users move between public experiences, donation workflows, authenticated account areas, frontline operational interfaces, and administrative environments.
+It translates the approved information architecture and sitemap into practical navigation rules. It establishes how users enter public experiences, discover campaigns, complete donations, access their personal giving information, and work within authorized operational or administrative environments.
 
-The navigation model provides a consistent structural foundation while respecting the different interaction conventions, capabilities, and usage contexts of each platform.
-
-It defines:
+The navigation model defines:
 
 - Navigation principles and hierarchy.
 - Public and guest navigation.
-- Authenticated donor navigation.
-- Frontline and institutional navigation.
-- Platform administration navigation.
-- Web and mobile navigation structures.
+- Donor navigation on web and native mobile.
+- Frontline and administrative navigation.
+- Platform-specific navigation patterns.
 - Role-aware navigation behavior.
-- Cross-platform navigation continuity.
-- Deep linking and direct access.
-- Navigation states, transitions, and recovery.
-- Localization and accessibility requirements.
+- Cross-platform continuity and deep linking.
+- Authentication and session-aware transitions.
+- Navigation states, accessibility, and recovery.
+- Navigation governance and validation requirements.
 
-This document establishes navigation rules rather than a final list of every screen or route. Detailed destinations will be defined in the sitemap, screen inventory, and route structure.
+The sitemap defines the destinations and their relationships. The screen inventory defines their classifications and identifiers. This document defines how users move between them.
 
-## 2. Navigation Philosophy
+It does not establish new product capabilities or replace backend authorization rules.
 
-JoyFund navigation must make the product understandable, predictable, and easy to use.
+## 2. Navigation Principles
 
-Users should be able to identify where they are, understand which sections are available to them, and reach their intended destination without unnecessary navigation steps.
+JoyFund navigation must make the product understandable, predictable, and efficient without exposing unnecessary complexity.
 
-Navigation must support the following principles:
+The following principles apply across platforms.
 
-1. **Clarity:** Navigation labels must communicate the destination or task clearly.
-2. **Predictability:** Similar navigation structures must behave consistently.
-3. **Role awareness:** Authenticated users must see navigation relevant to their authorized responsibilities.
-4. **Public accessibility:** Public campaigns and guest donation workflows must remain accessible without authentication.
-5. **Platform appropriateness:** Web and native mobile applications must use navigation patterns appropriate to their respective environments.
-6. **Context preservation:** Navigation should preserve relevant user progress, filters, and workflow context whenever practical.
-7. **Minimal complexity:** Navigation must not expose unnecessary destinations or duplicate access paths without a clear purpose.
-8. **Accessibility:** Navigation must be usable through keyboards, assistive technologies, and touch interactions.
-9. **Localization:** All navigation labels and supporting descriptions must be available in French and English.
-10. **Security:** Navigation visibility must never be treated as an authorization mechanism.
+### 2.1 User-Centered Navigation
 
-Navigation should help users accomplish their objectives rather than force them to understand the internal organization of the software.
+Navigation must reflect user objectives and tasks rather than internal technical modules.
+
+Users should be able to understand where they are, what they can do next, and how to return to a relevant previous context.
+
+### 2.2 Public Access First
+
+Public campaign discovery, campaign details, and guest donation must remain accessible without mandatory registration.
+
+Authentication must not become a prerequisite for browsing public campaigns or initiating a donation.
+
+### 2.3 Clear Experience Boundaries
+
+Public, donor, frontline, institutional administration, and platform administration experiences must remain logically distinct.
+
+A user's active navigation environment must reflect their authenticated identity and authorized context.
+
+### 2.4 Platform Appropriateness
+
+Web and native mobile share product concepts and business rules, but they do not need identical navigation structures.
+
+- Web navigation supports content-rich pages, deeper information structures, and complex operational environments.
+- Native mobile navigation prioritizes frequent tasks, concise navigation, native interaction conventions, and immediate context.
+
+### 2.5 Shared Experiences Without Duplication
+
+An experience must not be duplicated merely because it is accessible to both unauthenticated and authenticated users.
+
+In particular, native Campaign Discovery and Campaign Details are shared between public visitors and authenticated donors. Authentication may change available actions or contextual information, but it does not create separate campaign destinations.
+
+### 2.6 Progressive Disclosure
+
+Navigation must expose information and actions at the level where they are relevant.
+
+Workflow steps, subviews, tabs, modal interactions, and interface states must not automatically become primary navigation destinations.
+
+### 2.7 Role and Permission Awareness
+
+Navigation must reflect the responsibilities and permissions of the current user.
+
+However, navigation visibility is not an authorization mechanism. Every protected resource and operation must be authorized independently by the backend.
+
+### 2.8 Minimal Complexity
+
+Primary navigation must remain limited to meaningful destinations.
+
+Secondary navigation and contextual actions should be used when they provide useful structure without creating unnecessary levels or duplicate entry points.
+
+### 2.9 Localization and Accessibility
+
+Navigation labels, hierarchy indicators, accessible names, and navigation feedback must support French and English.
+
+Navigation must remain usable with keyboards, assistive technologies, touch interactions, and supported platform accessibility settings.
 
 ## 3. Navigation Architecture
 
-JoyFund uses a layered navigation architecture.
+JoyFund uses four complementary navigation layers.
 
-### 3.1 Navigation Layers
+| Layer                        | Purpose                                                   | Examples                                                        |
+| ---------------------------- | --------------------------------------------------------- | --------------------------------------------------------------- |
+| Primary navigation           | Access major product areas or frequent destinations       | Public campaign discovery, Donor Overview, Assigned Work        |
+| Secondary navigation         | Organize related destinations within a workspace          | My Donations, Recurring Contributions, Account Settings         |
+| Contextual navigation        | Move between related information within a destination     | Campaign Details, Donation Details, Operational Record sections |
+| Local navigation and actions | Support immediate interactions within the current context | Tabs, filters, pagination, workflow progression, back actions   |
 
-The navigation system is organized into four complementary layers.
+These layers must remain distinct.
 
-| Layer                        | Purpose                                                           | Examples                                                           |
-| ---------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Primary navigation           | Provides access to major product areas                            | Campaign discovery, donor workspace, frontline workspace           |
-| Secondary navigation         | Organizes destinations within a major area                        | Donation history, recurring contributions, operational records     |
-| Contextual navigation        | Provides access to related information within a specific workflow | Campaign details, transaction details, beneficiary record sections |
-| Local navigation and actions | Supports immediate interactions within a screen                   | Tabs, filters, pagination, back actions, form progression          |
+A prominent action is not automatically a navigation destination. A workflow step is not a permanent application section. A subview may have its own route where technically appropriate, but it does not automatically require a primary navigation item or a new experience identifier.
 
-These layers must remain conceptually distinct.
+### 3.1 Navigation Hierarchy
 
-A local action should not become a primary navigation destination simply because it is visually prominent.
-
-Similarly, a temporary workflow step should not be represented as a permanent application section.
-
-### 3.2 Navigation Hierarchy
-
-The general hierarchy is:
+The high-level navigation structure follows the sitemap:
 
 ```text
-Application
+JOYFUND
 │
-├── Public Experience
-│   ├── Campaign Discovery
-│   ├── Campaign Details
-│   └── Donation Workflow
+├── WEB APPLICATION
+│   │
+│   ├── Public Experience
+│   │   ├── Home
+│   │   ├── Campaign Listing
+│   │   ├── Campaign Details
+│   │   ├── [CONDITIONAL] About JoyFund
+│   │   ├── [CONDITIONAL] Help Center
+│   │   └── Legal Documents
+│   │
+│   ├── Donation Workflow
+│   │
+│   ├── Donor Workspace
+│   │   ├── Donor Overview
+│   │   ├── My Donations
+│   │   ├── Recurring Contributions
+│   │   └── Account Settings
+│   │
+│   ├── Frontline Workspace
+│   │   ├── Frontline Overview
+│   │   ├── Assigned Work
+│   │   ├── Operational Record
+│   │   └── Frontline Account
+│   │
+│   ├── Receptionist Workspace
+│   │   ├── Receptionist Overview
+│   │   ├── Authorized Operations
+│   │   └── Receptionist Account
+│   │
+│   ├── Hospital Administration
+│   │   ├── Institutional Overview
+│   │   ├── Institutional Operations
+│   │   └── Institutional Account
+│   │
+│   └── Platform Administration
+│       ├── Platform Overview
+│       ├── Platform Administration
+│       ├── [CONDITIONAL] Audit and Oversight
+│       └── Administrator Account
 │
-├── Donor Experience
-│   ├── Donor Overview
-│   ├── Donation Activity
-│   ├── Recurring Contributions
-│   └── Account Settings
-│
-├── Frontline Experience
-│   ├── Operational Overview
-│   ├── Assigned Work
-│   └── Authorized Operational Records
-│
-├── Institutional Administration
-│   └── Authorized Institutional Operations
-│
-└── Platform Administration
-    └── Authorized Platform Management
+└── NATIVE MOBILE APPLICATION
+    │
+    ├── Public and Guest Experience
+    │   ├── Campaign Discovery
+    │   ├── Campaign Details
+    │   └── Donation Workflow
+    │
+    ├── Donor Experience
+    │   ├── Donor Home
+    │   ├── Shared Campaign Discovery
+    │   ├── Shared Campaign Details
+    │   ├── My Donations
+    │   ├── Recurring Contributions
+    │   └── Account Settings
+    │
+    └── Frontline Experience
+        ├── Frontline Home
+        ├── Assigned Work
+        ├── Operational Record
+        └── Frontline Account
 ```
 
-This diagram represents logical navigation domains, not a finalized sitemap or confirmation that every listed subsection already exists in the backend.
+The diagram represents logical navigation environments. It does not imply that every listed destination must appear in primary navigation or that every proposed capability is already implemented.
 
-The final destinations and their relationships must be validated against actual product requirements and backend capabilities.
+The authoritative destination classification and identifiers are maintained in `screen-inventory.md`.
 
 ## 4. Web Application Navigation
 
-The web application is a content-rich, multipage experience intended to support public discovery, donation, account management, frontline operations, and administrative workflows.
+The web application is JoyFund's content-rich, multipage experience.
 
-Its navigation must accommodate different user groups without exposing an unnecessarily complex interface to everyone.
+It supports public visitors, donors, frontline personnel, institutional administrators, and platform administrators.
+
+The web navigation must adapt to the user's current context without unnecessarily mixing public and protected areas.
 
 ### 4.1 Public Web Navigation
 
-Public navigation must be accessible without requiring an account or authenticated session.
+**Access:** Public  
+**Authentication:** Not required
 
-Its primary responsibilities are:
+Public navigation must prioritize campaign discovery and donation access.
 
-- Providing access to public campaign discovery.
-- Allowing visitors to open campaign details.
-- Supporting direct access to individual campaigns.
-- Providing access to the donation workflow.
-- Making the interface language selectable.
-- Providing access to relevant public information and support destinations when available.
+Its main responsibilities are:
 
-The public navigation should remain relatively lightweight.
+- Providing access to Home.
+- Providing access to Campaign Listing.
+- Supporting navigation to Campaign Details.
+- Making the donation action easy to identify.
+- Providing access to language selection.
+- Providing access to approved institutional, help, and legal information.
 
-The donation action must be easy to identify without overwhelming campaign content or creating unnecessary visual competition.
+The primary public navigation must remain lightweight.
+
+About JoyFund, Help Center, Privacy Policy, and Terms of Use must remain accessible through the footer rather than unnecessarily expanding the primary navigation.
+
+The institutional and legal content structure follows the approved hybrid organization:
+
+- About JoyFund is a standalone page when its content is approved.
+- Help Center is a standalone assistance destination.
+- Contact Information belongs within Help Center.
+- Privacy Policy and Terms of Use remain distinct legal documents within the Legal Information group.
+- Language Selection is a shared control, not an independent destination.
+
+About JoyFund and Help Center remain conditional on approved content and product scope.
 
 **Mandatory behavior:**
 
 - Public campaign URLs must work independently of authentication.
-- Visitors must be able to navigate from campaign discovery to campaign details.
-- Visitors must be able to initiate a donation directly from a campaign.
+- Visitors must be able to move from Campaign Listing to Campaign Details.
+- Visitors must be able to initiate a donation from a campaign.
 - The donation workflow must not require account creation.
 - Public navigation must not expose private donor, frontline, or institutional information.
-- Language selection must remain available throughout the public experience.
+- Language selection must remain accessible throughout the public experience.
+- Footer destinations must remain available without requiring users to enter an authenticated workspace.
 
-A visitor arriving through a shared campaign URL or QR code must land directly on the intended campaign rather than being redirected to registration or a generic homepage.
+### 4.2 Campaign Navigation
 
-### 4.2 Guest Donation Navigation
+Campaign Listing and Campaign Details are public web destinations.
 
-The guest donation experience is a dedicated workflow entered from a campaign or another legitimate donation entry point.
+Campaign navigation must preserve a clear relationship between discovery, campaign information, and donation entry.
 
-It must not be treated as a separate authenticated application area.
+Users may reach Campaign Details through:
 
-Its navigation should focus on completing the contribution while preserving the user's understanding of the campaign and financial commitment.
+- Campaign Listing.
+- A direct campaign URL.
+- A shared link.
+- A QR code or external communication channel.
+- Another approved internal entry point.
 
-The standard donation flow is limited to four main stages:
+Campaign Details must provide a clear path to the donation workflow.
 
-1. Contribution selection.
-2. Donor information.
+Returning from Campaign Details to Campaign Listing should preserve relevant discovery context where practical, including search terms, filters, sorting, and pagination.
+
+Campaign Unavailable is a contextual interface state associated with campaign access. It is not an independent navigation destination.
+
+### 4.3 Guest Donation Navigation
+
+**Experience:** `JF-DON-001` — Donation Workflow  
+**Access:** Public / Guest  
+**Authentication:** Not required  
+**Platforms:** Web and Native Mobile
+
+The donation journey is one functional workflow across web and native mobile.
+
+Its four principal stages are:
+
+1. Contribution.
+2. Donor Information.
 3. Payment.
 4. Confirmation.
+
+These stages represent temporary workflow progression, not permanent navigation destinations.
 
 Navigation behavior must support:
 
 - Clear progression between stages.
-- A visible indication of workflow progress.
+- An understandable indication of workflow progress.
 - Returning to a previous stage where safe.
-- Preserving entered information when moving backward.
-- Preventing accidental loss of valid input.
-- Distinguishing payment processing from successful payment.
-- Displaying an appropriate confirmation or recovery state.
+- Preserving valid information when moving backward.
+- Preventing accidental loss of meaningful input.
+- Distinguishing processing, pending, successful, failed, and uncertain payment outcomes.
+- Providing safe recovery without encouraging duplicate payment submission.
 
-The donation workflow must not introduce mandatory account creation as an additional stage.
+The workflow must not introduce mandatory account creation as an additional stage.
 
-Where account creation is offered, it must remain optional and must not interrupt the completion of the donation.
+Optional account creation may be offered after a successful donation. It must not interrupt, invalidate, or replace the donation confirmation experience.
 
-For payment operations, navigation must respect transaction state. A user must not be encouraged to repeat a payment while its outcome remains uncertain.
+Receipt access must not depend on account creation.
 
-### 4.3 Authenticated Donor Web Navigation
+Guest recurring contribution management requires a secure access mechanism. Its exact interaction model remains subject to validation. It must not be treated as a normal public navigation destination before the access and verification model is approved.
 
-Authenticated donors require access to their personal donation-related information and account settings.
+### 4.4 Authenticated Donor Web Navigation
 
-The donor navigation area should provide a coherent entry point to the capabilities supported by the product.
+**Access:** Authenticated donor  
+**Role:** `DONOR`  
+**Platform:** Web
 
-Its logical destinations include:
+The donor workspace provides access to personal giving information and account-related capabilities.
 
-- Donor overview.
-- Donation history.
-- Recurring contribution management.
-- Relevant donation details.
-- Account and profile settings.
-- Notification or communication preferences, where supported.
+Its four principal destinations are:
 
-These destinations must be finalized through the screen inventory and sitemap.
+- Donor Overview — `JF-DAC-001`.
+- My Donations — `JF-DAC-002`.
+- Recurring Contributions — `JF-DAC-004`.
+- Account Settings — `JF-DAC-009`.
 
-Navigation should distinguish between:
+The navigation must distinguish between:
 
-- Public campaign discovery.
 - Personal donation information.
+- Recurring financial commitments.
 - Account management.
+- Public campaign discovery.
 
-Public campaign discovery must remain accessible to authenticated donors. Authentication must not create an isolated environment that prevents donors from browsing public campaigns.
+Public Campaign Listing and Campaign Details remain shared public destinations. Authenticated donors must be able to access them without a separate donor-specific campaign navigation area.
 
-When a donor opens a campaign from their authenticated area, the application should preserve their session and relevant context.
+When a donor opens a public campaign from the authenticated workspace, the application must preserve the authenticated session and relevant navigation context.
 
-### 4.4 Frontline Web Navigation
+Within My Donations:
 
-Frontline navigation is intended for authenticated operational users, particularly Social Workers.
+- Individual Donation Details remain contextual views of the donation history.
+- They do not require a separate primary navigation destination.
 
-It must prioritize operational clarity, access to authorized work, and efficient movement between relevant records.
+Within Recurring Contributions:
 
-The navigation structure should support only the operational capabilities assigned to the authenticated user.
+- Contribution Details are contextual views.
+- Modification is a contextual workflow.
+- Cancellation is a contextual workflow.
+- Cancellation Confirmation is an interface state.
 
-Potential logical areas include:
+These interactions must not become independent primary navigation destinations by default.
 
-- Operational overview.
-- Assigned work or cases.
-- Authorized beneficiary-related records.
-- Relevant operational details.
-- Account and session controls.
+Account Settings groups the relevant profile, language, notification, and security capabilities. Their final availability remains subject to product and backend validation.
 
-These are navigation domains, not confirmation of specific backend features or permissions.
+### 4.5 Social Worker Web Navigation
 
-The final navigation destinations must be validated against existing workflows, backend endpoints, authorization rules, and institutional responsibilities.
+**Access:** Authenticated and authorized user  
+**Role:** `SOCIAL_WORKER`  
+**Platform:** Web
 
-Frontline navigation must:
+The Social Worker navigation must prioritize assigned operational work and authorized records.
+
+Its principal destinations are:
+
+- Frontline Overview — `JF-FRO-001`.
+- Assigned Work — `JF-FRO-002`.
+- Operational Record — `JF-FRO-003`.
+- Frontline Account — `JF-FRO-007`.
+
+Assigned Record Details are contextual views within Assigned Work.
+
+Authorized Beneficiary Information and Operational Activity History remain contextual sections within Operational Record. They are not independent navigation destinations.
+
+The navigation must:
 
 - Keep operational tasks distinct from donor-facing functionality.
-- Avoid displaying unrelated donor account management destinations.
 - Respect institutional and assignment boundaries.
-- Avoid exposing beneficiary information through global navigation labels, search suggestions, or public destinations.
-- Preserve context when moving between related operational records.
-- Provide a clear route back to the relevant operational workspace.
+- Avoid displaying unrelated donor account destinations.
+- Avoid exposing beneficiary information through public navigation or unauthorized search suggestions.
+- Preserve context when moving between assigned work and related operational records.
+- Provide a clear return path to the relevant operational workspace.
 
-The interface must not assume that every Social Worker has access to every beneficiary or institutional record.
+The exact operational information and actions must remain aligned with validated Social Worker responsibilities and backend permissions.
 
-### 4.5 Institutional Administration Navigation
+### 4.6 Receptionist Web Navigation
 
-Hospital Administrators require an institutional navigation environment appropriate to their authorized administrative responsibilities.
+**Access:** Authenticated and authorized user  
+**Role:** `RECEPTIONIST`  
+**Platform:** Web
 
-This environment must be separated conceptually from both donor and platform administration experiences.
+The Receptionist navigation must expose only the responsibilities explicitly authorized for this role.
 
-Its navigation should expose only the institutional capabilities validated for the `HOSPITAL_ADMIN` role.
+Its principal destinations are:
 
-The structure may accommodate authorized institutional management, operational oversight, and relevant administrative records where these capabilities exist.
+- Receptionist Overview — `JF-REC-001`.
+- Authorized Operations — `JF-REC-002`.
+- Receptionist Account — `JF-REC-004`.
 
-The navigation model must not assume unrestricted access to all institutions, users, beneficiaries, or operational data.
+Operation or Record Details remain contextual views within Authorized Operations.
 
-Institutional boundaries and authorization rules must determine the destinations and records available to each administrator.
+Receptionists must not automatically inherit Social Worker or Hospital Administrator navigation.
 
-### 4.6 Receptionist Navigation
+The exact tasks, records, and available actions remain subject to validation against actual receptionist workflows and backend permissions.
 
-The `RECEPTIONIST` role must have a role-appropriate navigation experience.
+### 4.7 Hospital Administrator Web Navigation
 
-Its structure must prioritize the tasks explicitly authorized for receptionists.
+**Access:** Authenticated and authorized user  
+**Role:** `HOSPITAL_ADMIN`  
+**Platform:** Web
 
-The final destinations must be established after validating the actual receptionist workflows and backend permissions.
+The Hospital Administrator navigation must remain institution-scoped.
 
-Receptionists must not automatically inherit Social Worker or Hospital Administrator navigation merely because their responsibilities may involve related operational information.
+Its principal destinations are:
 
-Navigation must not expose unauthorized beneficiary information or administrative actions.
+- Institutional Overview — `JF-HAD-001`.
+- Institutional Operations — `JF-HAD-002`.
+- Institutional Account — `JF-HAD-005`.
 
-### 4.7 Platform Administration Navigation
+Authorized Operational Records and Record Details remain contextual views within Institutional Operations.
 
-The `SYSTEM_ADMIN` experience is primarily web-based at launch.
+The navigation must not imply unrestricted access to other institutions, all beneficiaries, or platform-wide information.
 
-Its navigation must remain separate from public, donor, and institution-specific navigation.
+The exact institutional capabilities must be validated against the user's institutional context and backend authorization rules.
 
-The platform administration environment should expose only the platform-level capabilities authorized for this role.
+### 4.8 Platform Administrator Web Navigation
 
-Potential logical categories include:
+**Access:** Authenticated and authorized user  
+**Role:** `SYSTEM_ADMIN`  
+**Primary platform:** Web
 
-- Platform overview.
-- Authorized platform management.
-- Relevant system configuration.
-- Administrative records and oversight.
-- Account and session controls.
+The Platform Administrator navigation must remain separate from public, donor, frontline, and institution-specific environments.
 
-These categories must not be interpreted as confirmation that corresponding modules already exist.
+Its principal destinations are:
 
-The final navigation structure must be derived from the actual platform administration requirements and backend implementation.
+- Platform Overview — `JF-SAD-001`.
+- Platform Administration — `JF-SAD-002`.
+- Audit and Oversight — `JF-SAD-005`, conditional.
+- Administrator Account — `JF-SAD-006`.
 
-Platform administrators must not automatically receive unrestricted access to sensitive institutional or beneficiary data simply because they have a system-level role.
+Management views, administrative records, and platform configuration may appear as contextual views within Platform Administration only if their corresponding capabilities are validated.
+
+Audit and Oversight remains conditional until its scope, data, and backend support are confirmed.
+
+The `SYSTEM_ADMIN` role must not automatically imply unrestricted access to sensitive beneficiary or institutional information.
 
 Privileged access must remain subject to explicit authorization policies and appropriate audit requirements.
 
@@ -289,129 +427,154 @@ The native mobile application serves two primary audiences:
 1. Donors, as the primary audience.
 2. Authenticated Frontline users, as the secondary audience.
 
-It must not reproduce the web application's navigation structure mechanically.
+It must not reproduce the web navigation structure mechanically.
 
-Mobile navigation should prioritize frequent actions, immediate context, short navigation paths, and usability on smaller screens.
+Mobile navigation must prioritize frequent actions, short navigation paths, clear screen context, and platform conventions.
 
 ### 5.1 Public and Guest Mobile Navigation
 
-The mobile application must allow unauthenticated users to:
+**Access:** Public / Guest  
+**Authentication:** Not required
 
-- Discover public campaigns.
-- Open campaign details.
-- Initiate donations.
-- Complete guest donation workflows.
-- Select or change the interface language.
-- Access relevant public information where available.
+The public mobile experience must provide access to:
 
-Account registration must not be required before accessing public campaigns or initiating donations.
+- Campaign Discovery — `JF-MOB-002`.
+- Campaign Details — `JF-MOB-003`.
+- Donation Workflow — `JF-DON-001`.
+- Language Selection as a shared control.
+- Sign In and Registration through shared authentication experiences.
 
-The mobile experience should avoid unnecessary authentication prompts and should not make public campaign browsing dependent on an account.
+Campaign Listing is included within Campaign Discovery.
 
-Campaign links opened from external applications must resolve to the intended campaign within the mobile application when supported.
+Campaign Details is reached from discovery or through a direct campaign link.
 
-If the application cannot handle the link directly, it must provide a reliable fallback to the corresponding public web experience.
+The native application shell — `JF-MOB-001` — provides the structural environment and is not an independent content destination.
+
+Public users must be able to discover campaigns and complete guest donations without mandatory registration.
 
 ### 5.2 Authenticated Donor Mobile Navigation
 
-The donor mobile experience should emphasize the actions and information most relevant to personal giving.
+**Access:** Authenticated donor  
+**Role:** `DONOR`  
+**Platform:** Native Mobile
 
-Its navigation should provide straightforward access to:
+The donor mobile experience must prioritize frequent giving-related tasks.
 
-- Campaign discovery.
-- Donation activity.
-- Recurring contribution management.
-- Relevant account settings.
+Its distinct authenticated destination is Donor Home — `JF-MDO-001`, together with the following donor destinations:
 
-The final set of primary navigation destinations must be determined through the sitemap and validated against actual mobile usage priorities.
+- My Donations — `JF-MDO-004`.
+- Recurring Contributions — `JF-MDO-006`.
+- Account Settings — `JF-MDO-010`.
 
-Mobile navigation should avoid duplicating the same destination across multiple permanent navigation elements without a clear usability reason.
+Campaign Discovery and Campaign Details are shared with the public mobile experience:
 
-Frequent donor actions should be accessible without requiring users to navigate through several nested screens.
+- Campaign Discovery — `JF-MOB-002`.
+- Campaign Details — `JF-MOB-003`.
+
+They must not be duplicated as separate donor-specific destinations.
+
+Authentication may enable additional actions or contextual information within the shared campaign experiences. It must not create a second campaign navigation hierarchy.
+
+The previous identifiers `JF-MDO-002` and `JF-MDO-003` are consolidated into `JF-MOB-002` and `JF-MOB-003`. Their retirement and mapping must remain documented in the screen inventory.
+
+The final primary navigation arrangement must be validated against donor task frequency and usability. Not every available destination must appear in the bottom navigation.
+
+Within My Donations, individual Donation Details remain contextual views.
+
+Within Recurring Contributions, contribution details, modification, cancellation, and cancellation confirmation remain contextual views or workflows.
+
+Account Settings groups profile, language, notification, and security capabilities using native navigation patterns.
 
 ### 5.3 Frontline Mobile Navigation
 
-Frontline users must authenticate before accessing protected operational information.
+**Access:** Authenticated and authorized user  
+**Role:** `SOCIAL_WORKER`  
+**Platform:** Native Mobile
 
-Once authenticated, the mobile application should present a role-aware navigation environment that prioritizes the user's authorized operational responsibilities.
+The mobile frontline experience must provide a role-aware environment separate from the donor experience.
 
-The navigation must support:
+Its principal destinations are:
 
-- Access to authorized operational destinations.
-- Clear distinction between operational areas.
-- Context preservation when navigating between related records.
-- Appropriate back navigation.
-- Recovery from interrupted sessions or connectivity problems.
+- Frontline Home — `JF-MFR-001`.
+- Assigned Work — `JF-MFR-002`.
+- Operational Record — `JF-MFR-003`.
+- Frontline Account — `JF-MFR-006`.
+
+Assigned Record Details remain contextual views within Assigned Work.
+
+Authorized Beneficiary Information and Operational Activity History remain contextual sections within Operational Record.
+
+The mobile navigation must prioritize:
+
+- Quick access to assigned work.
+- Clear record context.
+- Readability in field conditions.
 - Safe handling of sensitive information.
+- Appropriate recovery from network interruptions.
+- Backend-enforced authorization.
 
-The mobile interface must not simply reuse the donor navigation with additional menu entries.
+The native application must not expose operational capabilities merely because equivalent functionality exists on the web.
 
-Its structure should reflect frontline tasks and the conditions under which operational users work.
-
-The exact destinations and workflows must be validated before implementation.
+The exact mobile frontline destinations and workflows remain subject to validation.
 
 ### 5.4 Mobile Navigation Patterns
 
-The following patterns may be used when appropriate:
+The following patterns may be used where they serve the information architecture and platform conventions.
 
-| Pattern                  | Appropriate use                                                                            |
-| ------------------------ | ------------------------------------------------------------------------------------------ |
-| Bottom navigation        | Switching between a small number of major, frequently used destinations                    |
-| Stack navigation         | Moving progressively into details or nested workflows                                      |
-| Top-level screen header  | Communicating the current screen and providing contextual actions                          |
-| Tabs                     | Switching between closely related views within one destination                             |
-| Modal navigation         | Focused temporary interactions that do not require a permanent navigation destination      |
-| Drawer or secondary menu | Accessing less frequent destinations when justified by the mobile information architecture |
+| Pattern                  | Appropriate use                                                            |
+| ------------------------ | -------------------------------------------------------------------------- |
+| Bottom navigation        | Switching between a small number of frequent, independent destinations     |
+| Stack navigation         | Moving progressively into details or nested workflows                      |
+| Top-level screen header  | Communicating the current destination and providing contextual actions     |
+| Tabs                     | Switching between closely related views within one destination             |
+| Modal presentation       | Focused temporary interactions that do not require a permanent destination |
+| Drawer or secondary menu | Accessing less frequent destinations when justified                        |
 
 A bottom navigation bar must not become a container for every application feature.
 
-The number and identity of its destinations must be determined by the final mobile information architecture.
+Its final destinations must be selected according to user priorities and validated mobile information architecture.
 
-Navigation patterns must follow platform conventions and be validated on supported iOS and Android versions.
+The same product capability may use different web and native navigation patterns without creating different business rules or unnecessary duplicate experiences.
 
 ## 6. Role-Aware Navigation
 
-JoyFund uses role-aware navigation to present a relevant interface to authenticated users.
+Navigation visibility must reflect the authenticated user's identity, authorized roles, institutional context, and available permissions.
 
-Navigation visibility is determined by the authenticated user's identity, roles, institutional context, and available permissions.
+### 6.1 Navigation Environments
 
-### 6.1 Role-Based Navigation Behavior
-
-| User context        | Navigation environment                  |
-| ------------------- | --------------------------------------- |
-| Public visitor      | Public navigation                       |
-| Guest donor         | Public navigation and donation workflow |
-| Authenticated DONOR | Public navigation and donor workspace   |
-| SOCIAL_WORKER       | Authorized frontline workspace          |
-| RECEPTIONIST        | Authorized receptionist workspace       |
-| HOSPITAL_ADMIN      | Authorized institutional administration |
-| SYSTEM_ADMIN        | Authorized platform administration      |
+| User context          | Navigation environment                  |
+| --------------------- | --------------------------------------- |
+| Public visitor        | Public experience                       |
+| Guest donor           | Public experience and Donation Workflow |
+| Authenticated `DONOR` | Public experience and Donor Workspace   |
+| `SOCIAL_WORKER`       | Authorized Frontline Workspace          |
+| `RECEPTIONIST`        | Authorized Receptionist Workspace       |
+| `HOSPITAL_ADMIN`      | Authorized Institutional Administration |
+| `SYSTEM_ADMIN`        | Authorized Platform Administration      |
 
 This table defines intended navigation environments, not a complete authorization matrix.
 
 ### 6.2 Navigation Visibility Rules
 
-Navigation items must be displayed according to the user's authorized context.
-
 The interface must:
 
-- Avoid displaying destinations that are irrelevant to the user's role.
+- Avoid displaying destinations irrelevant to the user's authorized context.
 - Avoid presenting unauthorized actions as available.
-- Avoid implying access to records that the user cannot retrieve.
-- Provide meaningful handling for expired permissions or changed access.
-- Update navigation when the authenticated context changes.
+- Avoid implying access to records the user cannot retrieve.
+- Respond appropriately to expired permissions or changed access.
+- Update the navigation environment when the authenticated context changes.
 
-However, hiding a navigation item does not provide security.
+Hiding a navigation item does not provide security.
 
-Every protected destination and operation must be independently authorized by the backend.
+Every protected destination, record, and operation must be independently authorized by the backend.
 
-### 6.3 Users With Multiple Roles
+### 6.3 Multiple-Role Support
 
 The product must not assume that every account has exactly one role.
 
-If multiple roles are supported, the application must provide a clear way to identify or switch between authorized work contexts.
+If multiple-role accounts are supported, the application may provide a way to identify or switch between authorized work contexts.
 
-A role or workspace switcher should only be introduced when the underlying identity and authorization model supports it.
+A role or workspace switcher must only be introduced after the underlying identity and authorization model has been validated.
 
 Switching contexts must:
 
@@ -419,94 +582,91 @@ Switching contexts must:
 - Apply the permissions of the selected context.
 - Prevent unauthorized access through previously open routes.
 - Update the navigation environment.
-- Avoid accidental mixing of institutional and donor information.
+- Avoid accidental mixing of donor, institutional, and frontline information.
 
-The exact multi-role behavior remains subject to backend and product validation.
+Multiple-role support and the corresponding role-switching behavior remain subject to product and backend validation.
 
 ### 6.4 Unauthorized Destinations
 
-If a user opens a destination they are not authorized to access, the application must respond appropriately.
+When a user opens a destination they are not authorized to access, the application must provide a safe and understandable response.
 
-Possible outcomes include:
+Depending on the context, this may involve:
 
-- Redirecting to an authorized workspace.
-- Displaying an access-denied state.
-- Returning the user to a safe previous destination.
+- Displaying an Access Denied state.
+- Returning the user to an authorized destination.
+- Redirecting to an appropriate workspace when the user's session and permissions allow it.
 
-The appropriate behavior depends on whether the destination is private, whether the session remains valid, and whether the user has an alternative authorized context.
-
-The application must not expose sensitive information through error messages or route metadata.
+The application must not reveal sensitive information through error messages, route metadata, or navigation labels.
 
 ## 7. Cross-Platform Navigation and Deep Linking
 
-JoyFund must support navigation continuity between external entry points, the web application, and the native mobile application.
+JoyFund must support reliable navigation from external entry points and between web and native mobile experiences.
 
 ### 7.1 Direct Campaign Access
 
-Public campaign links are an important product entry point.
+Public campaign links are important entry points.
 
 A user must be able to access a campaign through:
 
 - A shared URL.
 - A QR code.
 - A link received through a communication channel.
-- An internal campaign discovery destination.
+- Campaign Discovery.
+- Another approved public entry point.
 
-The destination must open the correct public campaign without requiring authentication.
+The destination must open the intended public campaign without requiring authentication.
 
-### 7.2 Deep Link Behavior
+### 7.2 Native Deep Links
 
-Where native deep linking is supported, the application should resolve recognized public links to their corresponding mobile destinations.
+Where native deep linking is supported, recognized public campaign links should resolve to the corresponding mobile Campaign Details experience.
 
 Examples include:
 
-- Campaign links opening the corresponding campaign detail screen.
-- Donation-related links opening the appropriate public or authenticated destination.
-- Account-related links resolving only when the user has the required authentication and authorization.
+- A campaign link opening its matching Campaign Details screen.
+- A campaign discovery link opening Campaign Discovery.
+- A donation-related link opening the appropriate public donation context.
 
-Deep links must not bypass access controls.
+If the native application cannot resolve a link, the application must provide a reliable fallback to the corresponding public web experience where available.
 
-Protected destinations must undergo normal authentication and authorization checks.
+### 7.3 Protected Deep Links
 
-### 7.3 Fallback Behavior
+Account-related and operational deep links must undergo normal authentication and authorization checks.
 
-If a deep link cannot be resolved, the application must provide a predictable fallback.
+Deep links must never bypass:
 
-For example:
+- Authentication requirements.
+- Role restrictions.
+- Institutional boundaries.
+- Record-level permissions.
+- Sensitive information access controls.
 
-- A campaign link should fall back to the corresponding public web campaign page.
-- An unsupported application route should resolve to a safe public destination or an appropriate unavailable state.
-- An expired or invalid protected link should not reveal private information.
-
-Fallback behavior must preserve the original intent whenever possible.
+An expired or invalid protected link must not reveal private information.
 
 ### 7.4 Context Preservation
 
-Where technically practical, navigation between platforms should preserve relevant context, including:
+Where technically practical, navigation between platforms should preserve relevant non-sensitive context, including:
 
 - Campaign identifier.
 - Intended public destination.
 - Selected language.
-- Non-sensitive navigation context.
+- Safe navigation context.
 
 Authentication tokens, payment credentials, and sensitive beneficiary information must never be embedded in ordinary public URLs.
 
 ## 8. Navigation State and Behavior
 
-Navigation must communicate the user's current location and provide predictable transitions.
+Navigation must communicate the user's current location and support predictable transitions.
 
 ### 8.1 Current Location Awareness
 
-Users should be able to identify their current position within the application.
-
-Depending on the platform and navigation depth, this may be communicated through:
+Depending on the platform and navigation depth, the current location may be communicated through:
 
 - Active navigation item.
 - Screen title.
 - Breadcrumbs.
 - Selected tab.
 - Contextual header.
-- Clearly identified workflow stage.
+- Workflow progress indicator.
 
 The current destination must not rely exclusively on color to communicate its active state.
 
@@ -518,159 +678,168 @@ On the web:
 
 - Browser back and forward navigation must behave predictably.
 - Internal navigation should preserve relevant query parameters and state where appropriate.
-- Breadcrumbs may be used to communicate hierarchy in sufficiently deep administrative environments.
+- Breadcrumbs may be used in sufficiently deep administrative or operational environments.
 
 On mobile:
 
 - Native back gestures and controls should follow platform conventions.
 - Back navigation must respect the navigation stack.
-- Users should not lose important form data when returning to a previous screen.
-- Modal dismissal must not accidentally discard an active financial operation.
+- Users should not lose meaningful form data when returning to a previous screen.
+- Modal dismissal must not accidentally interrupt an active financial operation.
 
-The behavior of the back action must be context-sensitive.
-
-For example, leaving a payment-processing state must not create uncertainty about whether a transaction has been completed.
+Leaving a payment-processing context must not create uncertainty about whether a transaction has been completed.
 
 ### 8.3 Breadcrumbs
 
 Breadcrumbs may be used on web interfaces where they meaningfully communicate hierarchical location.
 
-They are particularly relevant to complex administrative or operational areas.
+They are particularly relevant to sufficiently complex administrative or operational areas.
 
-Breadcrumbs should not be introduced on every page.
-
-They must:
+Breadcrumbs must:
 
 - Reflect the actual information hierarchy.
 - Use clear and concise labels.
 - Provide valid navigation destinations.
-- Remain understandable in both supported languages.
+- Remain understandable in French and English.
 - Avoid exposing sensitive record information unnecessarily.
 
-Breadcrumbs are generally not a primary navigation pattern for the native mobile application.
+Breadcrumbs are generally not a primary navigation pattern for native mobile.
 
-### 8.4 Tabs
+### 8.4 Tabs and Local Navigation
 
 Tabs should organize closely related content within the same destination.
 
 They must not be used as a substitute for global navigation.
 
-Tabs should:
+Tabs must have clear labels, accessible selected states, and predictable behavior.
 
-- Have clear and mutually understandable labels.
-- Preserve the current destination context.
-- Communicate the selected state accessibly.
-- Avoid unnecessary nesting.
-- Remain usable on smaller screens.
+Search, filtering, sorting, and pagination are local navigation aids within their relevant information domains. They must preserve useful context where practical and respect authorization boundaries.
 
-### 8.5 Search and Filtering
+### 8.5 External Navigation
 
-Where search and filtering are supported, they should be treated as navigation aids within their relevant information domain.
-
-Search results must respect authorization rules.
-
-Search interfaces must not expose private records or sensitive information through suggestions, autocomplete, recent searches, or result previews.
-
-Filters should preserve their state when users navigate between relevant result and detail screens where practical.
-
-### 8.6 External Navigation
-
-Links to external services must be clearly distinguishable from internal navigation.
+Links to external services must be distinguishable from internal navigation.
 
 This is particularly important for payment-provider interactions and other external workflows.
 
-Where users leave JoyFund:
+When users leave JoyFund:
 
 - The destination should be clear.
-- The application should preserve the relevant transaction context where safe.
+- Relevant transaction context should be preserved where safe.
 - Returning users should receive a meaningful status or recovery state.
-- The application must not assume that leaving the application means a payment succeeded or failed.
+- Leaving the application must not be interpreted as proof of payment success or failure.
 
 ## 9. Language Selection and Navigation
 
 French and English are mandatory product languages from launch.
 
-Language selection is part of the navigation experience rather than an isolated settings feature.
+Language selection is a shared navigation control rather than an independent page.
 
-### 9.1 Language Selector Placement
+### 9.1 Selector Placement
 
 The language selector should be accessible from:
 
 - Public web navigation.
 - Relevant authenticated web navigation.
 - Public mobile navigation.
-- Authenticated mobile settings or other appropriate persistent locations.
+- Authenticated mobile settings or another appropriate persistent location.
 
-Its placement must respect the visual and interaction conventions of each platform.
+Its placement must respect the conventions of each platform.
+
+Institutional and legal footer destinations must also remain available in the supported languages where translated content exists.
 
 ### 9.2 Language Switching
 
 Changing the interface language must not unexpectedly reset the user's navigation context.
 
-The application should preserve, where possible:
+Where possible, the application should preserve:
 
 - Current public destination.
 - Current campaign.
 - Relevant navigation state.
 - Safe form progress.
 - Authenticated session.
-- Current operational context.
+- Current authorized operational context.
 
-Language switching must not trigger payment submission, cancellation, or other financial operations.
+Language switching must not trigger payment submission, recurring contribution cancellation, or another financial operation.
 
-### 9.3 Translated Navigation Labels
+### 9.3 Localized Navigation Labels
 
-All navigation labels, tooltips, breadcrumbs, accessibility names, empty states, and related feedback must be available in French and English.
+Navigation labels, tooltips, breadcrumbs, accessibility names, empty states, and related feedback must be available in French and English.
 
-Navigation labels must use centralized localization resources rather than hardcoded strings.
+Labels must use centralized localization resources rather than hardcoded strings.
 
-Translation must preserve the meaning and purpose of each destination.
+Translations must preserve the meaning and purpose of each destination.
 
 ## 10. Authentication and Session-Aware Navigation
 
-Navigation must respond appropriately to authentication state without making public access unnecessarily restrictive.
+Navigation must respond appropriately to authentication state without restricting public access unnecessarily.
 
-### 10.1 Public and Guest Sessions
+### 10.1 Public and Guest Access
 
 Unauthenticated users must retain access to public destinations.
 
 Guest donation workflows must not be interrupted by mandatory registration.
 
-If a user chooses to create an account after donating, the application should transition to the authenticated experience without losing the relevant donation confirmation or other appropriate context.
+Optional account creation after donation must preserve the donation confirmation and other relevant context.
 
-### 10.2 Authenticated Sessions
+Guest recurring contribution management must use an approved secure access mechanism. OTP, a time-limited secure link, or another validated method may be considered, but the final mechanism is not established by this navigation model.
 
-Authenticated users should be directed to the navigation environment corresponding to their authorized role and context.
+### 10.2 Authenticated Access
+
+Authenticated users should enter the navigation environment corresponding to their authorized context.
 
 The application must distinguish between:
 
 - Unauthenticated users.
 - Authenticated donors.
-- Authenticated frontline users.
-- Institutional administrators.
-- Platform administrators.
+- Authenticated Social Workers.
+- Receptionists.
+- Hospital Administrators.
+- System Administrators.
 
-### 10.3 Expired Sessions
+The availability of each destination must follow the user's actual permissions.
+
+### 10.3 Authentication Experiences
+
+The following authentication experiences are shared across web and native mobile:
+
+- Sign In — `JF-AUT-001`.
+- Registration — `JF-AUT-002`.
+- Password Recovery — `JF-AUT-003`.
+- Password Reset — `JF-AUT-004`.
+- Optional Account Creation After Donation — `JF-AUT-007`.
+- Guest Contribution Access — `JF-AUT-008`.
+
+Their business logic and authorization requirements remain shared. Their layouts and interaction patterns may differ by platform.
+
+Authentication Confirmation is a contextual state, not a separate navigation destination.
+
+Session Expired is represented by the shared system state `JF-SYS-008`.
+
+### 10.4 Expired Sessions
 
 When a session expires:
 
 - Protected destinations must no longer be accessible.
-- Public campaign browsing should remain available.
-- The user should receive a clear explanation when authentication is required.
-- Relevant non-sensitive navigation intent should be preserved where safe.
+- Public campaign browsing must remain available.
+- The user must receive a clear explanation when authentication is required.
+- Relevant non-sensitive navigation intent may be preserved where safe.
 - Sensitive information must not remain exposed through cached or previously rendered protected screens.
 
-### 10.4 Logout
+### 10.5 Logout
 
 Logout must terminate the authenticated application context.
 
-After logout, the user should return to an appropriate public destination.
+After logout:
 
-The application must not leave privileged navigation visible or allow previously opened protected screens to remain accessible through ordinary navigation.
+- Privileged navigation must no longer be available.
+- Protected destinations must require authentication again.
+- Previously opened protected screens must not remain accessible through ordinary navigation.
+- The user should return to an appropriate public destination.
 
 ## 11. Navigation and Security
 
-Navigation is part of the user experience, but it must operate within the product's security architecture.
+Navigation must operate within JoyFund's authentication, authorization, and privacy architecture.
 
 The following requirements are mandatory:
 
@@ -679,17 +848,19 @@ The following requirements are mandatory:
 3. Deep links must not bypass authentication or authorization.
 4. Sensitive beneficiary information must not appear in public navigation.
 5. Search and navigation suggestions must respect access boundaries.
-6. Role changes must trigger appropriate navigation updates.
+6. Role or context changes must trigger appropriate navigation updates.
 7. Logout and session expiration must invalidate access to protected destinations.
 8. External links must not expose sensitive tokens or personal data.
 9. Administrative navigation must reflect institutional and platform access boundaries.
 10. Navigation error states must not reveal private system information.
+11. Payment navigation must not encourage duplicate submission while a transaction outcome is unresolved.
+12. Navigation must not imply that cancellation of future recurring contributions refunds transactions already executed.
 
 The navigation experience must remain consistent with the privacy, authentication, and authorization requirements defined in `11-security-and-trust/`.
 
 ## 12. Accessibility Requirements
 
-Navigation must be accessible across web and mobile platforms.
+Navigation must be accessible across web and native mobile platforms.
 
 ### 12.1 Web Accessibility
 
@@ -704,6 +875,7 @@ The web application must provide:
 - Appropriate heading hierarchy.
 - Screen-reader-compatible menus and expandable navigation.
 - Sufficient contrast for labels and indicators.
+- Clear focus management when navigation changes.
 
 ### 12.2 Mobile Accessibility
 
@@ -711,13 +883,14 @@ The native application must provide:
 
 - Accessible labels for navigation controls.
 - Appropriate touch target sizes.
-- Clear focus and selected states for assistive technologies.
+- Clear selected states for assistive technologies.
 - Logical navigation order.
 - Screen-reader support.
 - Predictable back behavior.
 - Support for system accessibility settings.
+- Appropriate focus handling when presenting or dismissing modal navigation.
 
-Navigation must not depend solely on icons without accessible labels or other clear identification.
+Navigation must not depend solely on icons without accessible labels or another clear means of identification.
 
 ## 13. Navigation Failure and Recovery
 
@@ -746,38 +919,50 @@ For payment-related navigation, the application must distinguish an unknown tran
 
 Users must not be encouraged to submit the same payment again before the transaction state has been resolved.
 
+The shared state definitions are maintained in `screen-inventory.md`.
+
 ## 14. Navigation Governance and Validation
 
-The navigation model must remain aligned with product requirements, the backend authorization model, and the final screen inventory.
+The navigation model must remain aligned with the approved sitemap and screen inventory.
 
-The following items require validation before the navigation structure is finalized.
+The following items require validation before the corresponding navigation behavior is treated as final.
 
-| ID      | Validation item                   | Expected outcome                                                  |
-| ------- | --------------------------------- | ----------------------------------------------------------------- |
-| NAV-001 | Public web navigation             | Approved public destinations and hierarchy                        |
-| NAV-002 | Guest donation entry points       | Consistent access from campaigns and other approved entry points  |
-| NAV-003 | Donor web navigation              | Validated donor destinations and hierarchy                        |
-| NAV-004 | Social Worker navigation          | Navigation aligned with actual operational permissions            |
-| NAV-005 | Receptionist navigation           | Validated receptionist-specific destinations                      |
-| NAV-006 | Hospital Administrator navigation | Validated institutional administration structure                  |
-| NAV-007 | System Administrator navigation   | Validated platform administration structure                       |
-| NAV-008 | Mobile donor navigation           | Approved primary mobile destinations                              |
-| NAV-009 | Mobile frontline navigation       | Approved operational navigation structure                         |
-| NAV-010 | Multiple-role behavior            | Defined role and workspace switching behavior, if supported       |
-| NAV-011 | Deep linking                      | Approved public and protected link resolution                     |
-| NAV-012 | Navigation state preservation     | Defined behavior for forms, filters, and workflow transitions     |
-| NAV-013 | Authentication transitions        | Consistent behavior for login, logout, and session expiration     |
-| NAV-014 | Language switching                | Context-preserving bilingual navigation                           |
-| NAV-015 | Navigation accessibility          | Verified keyboard, screen reader, and touch support               |
-| NAV-016 | Backend alignment                 | Confirmed alignment with actual endpoints and authorization rules |
+| ID      | Validation item                     | Required outcome                                                                                       |
+| ------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| NAV-001 | Public institutional content        | Confirm approved About JoyFund and Help Center scope and content                                       |
+| NAV-002 | Legal destinations                  | Confirm Privacy Policy and Terms of Use content and access references                                  |
+| NAV-003 | Public navigation labels            | Validate French and English labels and hierarchy                                                       |
+| NAV-004 | Donor primary navigation            | Validate the final web and mobile navigation arrangements                                              |
+| NAV-005 | Recurring contribution management   | Confirm available modification and cancellation operations                                             |
+| NAV-006 | Guest recurring access              | Approve the secure access and verification mechanism                                                   |
+| NAV-007 | Receptionist navigation             | Validate actual responsibilities and authorized destinations                                           |
+| NAV-008 | Hospital Administrator navigation   | Validate institutional scope and available capabilities                                                |
+| NAV-009 | System Administrator navigation     | Confirm platform administration modules and their hierarchy                                            |
+| NAV-010 | Audit and Oversight                 | Confirm whether this is an independent destination and validate its permissions                        |
+| NAV-011 | Multiple-role support               | Confirm whether accounts may hold multiple roles and whether context switching is required             |
+| NAV-012 | Native frontline navigation         | Validate mobile operational destinations and workflows                                                 |
+| NAV-013 | Deep linking                        | Confirm supported web-to-mobile and external link behavior                                             |
+| NAV-014 | Authentication and session behavior | Validate sign-in, registration, recovery, logout, and session expiration                               |
+| NAV-015 | Backend authorization               | Confirm alignment with actual endpoints, roles, institutional boundaries, and record-level permissions |
 
-No navigation destination should be considered finalized solely because it appears in this document.
+These items are validation requirements, not confirmation that the related capabilities already exist.
 
-Final approval requires alignment with the actual product scope, backend capabilities, role permissions, and screen inventory.
+### 14.1 Source of Truth
+
+The documents have distinct responsibilities:
+
+- `sitemap.md` defines the destination hierarchy and cross-platform relationships.
+- `screen-inventory.md` defines experience classifications, identifiers, and lifecycle status.
+- `navigation-model.md` defines navigation behavior and access patterns.
+- `route-structure.md` defines technical route organization.
+
+If a navigation destination conflicts with the sitemap or screen inventory, the inconsistency must be resolved before implementation.
+
+A navigation model must not introduce a new destination or identifier independently of the inventory governance process.
 
 ## 15. Relationship With Other Documents
 
-This document is part of the Information Architecture domain.
+This document belongs to the Information Architecture domain.
 
 It must be read alongside:
 
@@ -787,7 +972,7 @@ It must be read alongside:
 - `route-structure.md`
 - `content-architecture.md`
 
-It also depends on the product foundations defined in:
+It also depends on:
 
 - `product-vision.md`
 - `ux-vision.md`
@@ -796,10 +981,9 @@ It also depends on the product foundations defined in:
 - `user-roles-and-permissions.md`
 - `platform-strategy.md`
 - `localization-strategy.md`
+- `experience-principles.md`
 
-The navigation model provides the structural foundation for the sitemap and route structure.
-
-It does not replace screen-level specifications, detailed user flows, or backend authorization policies.
+Detailed screen specifications must follow the active experience identifiers and classifications maintained in `screen-inventory.md`.
 
 ## 16. Maintenance
 
@@ -808,6 +992,7 @@ This document must be reviewed whenever:
 - A major product area is introduced or removed.
 - User roles or permissions change.
 - The web or mobile platform strategy changes.
+- The sitemap is materially revised.
 - New navigation patterns are introduced.
 - Deep-link behavior changes.
 - Authentication or session behavior changes.
@@ -820,10 +1005,10 @@ All significant changes must be recorded in the design system decision log and f
 
 ## Final Statement
 
-JoyFund navigation must make every relevant destination understandable and accessible to the people authorized to use it.
+JoyFund navigation must make relevant destinations understandable and accessible to the people authorized to use them.
 
 The public experience must remain open, the donation journey must remain straightforward, and authenticated workspaces must reflect the responsibilities and permissions of their users.
 
 The web and native mobile applications must share a coherent information architecture without sacrificing the conventions and usability requirements of their respective platforms.
 
-Navigation must ultimately serve the user's task, preserve trust, and reinforce the clarity and integrity of the entire JoyFund experience.
+Navigation must serve the user's task, preserve trust, and reinforce the clarity and integrity of the entire JoyFund experience.

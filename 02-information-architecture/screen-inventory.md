@@ -165,14 +165,18 @@ It supports public discovery, guest donations, donor account management, frontli
 **Authentication:** Not required  
 **Platform:** Web
 
-| ID         | Experience        | Classification | Purpose                                                                           | Status                |
-| ---------- | ----------------- | -------------- | --------------------------------------------------------------------------------- | --------------------- |
-| JF-PUB-001 | Home              | PAGE           | Introduce JoyFund and provide access to public campaigns and relevant information | Proposed              |
-| JF-PUB-002 | Campaign Listing  | PAGE           | Allow visitors to discover and browse public campaigns                            | Confirmed requirement |
-| JF-PUB-003 | Campaign Details  | PAGE           | Present campaign information, progress, context, and donation entry points        | Confirmed requirement |
-| JF-PUB-005 | About JoyFund     | PAGE           | Present approved institutional and organizational information                     | Conditional           |
-| JF-PUB-006 | Help Center       | PAGE           | Provide FAQs, assistance information, and available contact channels              | Conditional           |
-| JF-PUB-008 | Legal Information | DOCUMENT GROUP | Provide access to Privacy Policy and Terms of Use                                 | Requires validation   |
+| ID         | Experience        | Classification | Purpose                                                                                                | Status                |
+| ---------- | ----------------- | -------------- | ------------------------------------------------------------------------------------------------------ | --------------------- |
+| JF-PUB-001 | Home              | PAGE           | Introduce JoyFund and provide access to public campaigns and relevant information                      | Proposed              |
+| JF-PUB-002 | Campaign Listing  | PAGE           | Allow visitors to discover and browse public campaigns                                                 | Confirmed requirement |
+| JF-PUB-003 | Campaign Details  | PAGE           | Present campaign information, progress, context, and donation entry points                             | Confirmed requirement |
+| JF-PUB-005 | About JoyFund     | PAGE           | Present approved institutional and organizational information                                          | Conditional           |
+| JF-PUB-006 | Help Center       | PAGE           | Provide FAQs, assistance information, and available contact channels                                   | Conditional           |
+| JF-PUB-008 | Legal Information | DOCUMENT       | Provide a shared inventory reference for two distinct legal documents: Privacy Policy and Terms of Use | Requires validation   |
+
+`JF-PUB-008` is a shared inventory reference for the legal information area. It does not represent a single combined legal document.
+
+Privacy Policy and Terms of Use remain two independent documents, with distinct content and access references. Both must be accessible through the public footer.
 
 **Additional public interactions:**
 
@@ -456,11 +460,20 @@ Public campaign discovery and guest donation must remain accessible without mand
 | ID         | Experience              | Classification | Included views and interactions                           | Status                |
 | ---------- | ----------------------- | -------------- | --------------------------------------------------------- | --------------------- |
 | JF-MDO-001 | Donor Home              | PAGE           | Action-oriented donor overview and primary entry points   | Proposed              |
-| JF-MDO-002 | Campaign Discovery      | PAGE           | Native campaign discovery experience                      | Confirmed requirement |
-| JF-MDO-003 | Campaign Details        | PAGE           | Native campaign details experience                        | Confirmed requirement |
 | JF-MDO-004 | My Donations            | PAGE           | Donation history and individual donation details          | Confirmed requirement |
 | JF-MDO-006 | Recurring Contributions | PAGE           | Recurring contribution overview and details               | Confirmed requirement |
 | JF-MDO-010 | Account Settings        | PAGE           | Profile, language, notification preferences, and security | Proposed              |
+
+**Shared campaign experiences**
+
+Authenticated donors use the same native Campaign Discovery and Campaign Details experiences defined in the Public and Guest Mobile Experience inventory:
+
+- `JF-MOB-002` — Campaign Discovery.
+- `JF-MOB-003` — Campaign Details.
+
+Authentication may enable additional actions and contextual information, but it does not create separate donor-specific campaign destinations.
+
+The former identifiers `JF-MDO-002` and `JF-MDO-003` are retired and consolidated into the corresponding public mobile experiences. Their mapping is maintained in Section 10.9.
 
 **Recurring contribution interactions**
 
@@ -710,6 +723,8 @@ Their retirement from the page inventory does not imply that the underlying func
 
 | Retired ID | Previous entry                 | Consolidated into                  |
 | ---------- | ------------------------------ | ---------------------------------- |
+| JF-MDO-002 | Campaign Discovery             | JF-MOB-002 Campaign Discovery      |
+| JF-MDO-003 | Campaign Details               | JF-MOB-003 Campaign Details        |
 | JF-MDO-005 | Donation Details               | JF-MDO-004 My Donations            |
 | JF-MDO-007 | Recurring Contribution Details | JF-MDO-006 Recurring Contributions |
 | JF-MDO-008 | Modify Recurring Contribution  | JF-MDO-006 contextual workflow     |
@@ -717,6 +732,10 @@ Their retirement from the page inventory does not imply that the underlying func
 | JF-MDO-011 | Language Preference            | JF-MDO-010 Account Settings        |
 | JF-MDO-012 | Notification Preferences       | JF-MDO-010 Account Settings        |
 | JF-MDO-013 | Account Security               | JF-MDO-010 Account Settings        |
+
+`JF-MDO-002` and `JF-MDO-003` are consolidated into the shared native campaign experiences. Their retirement does not remove authenticated donor access to campaign discovery or campaign details.
+
+The `JF-MOB-002` and `JF-MOB-003` identifiers remain the authoritative references for these experiences across public and authenticated mobile contexts.
 
 ### 10.10 Authenticated Frontline Mobile Experience
 
