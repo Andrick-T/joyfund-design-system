@@ -3,7 +3,7 @@
 **Document ID:** JF-IA-003  
 **Repository Path:** `02-information-architecture/sitemap.md`  
 **Status:** Proposed  
-**Version:** 1.0.0  
+**Version:** 2.0.0  
 **Last Updated:** December 2026  
 **Scope:** Web Application, Native Mobile Application
 
@@ -11,28 +11,26 @@
 
 ## 1. Purpose
 
-This document defines the information architecture and hierarchical sitemap of JoyFund.
+This document defines the information architecture and hierarchical sitemap of JoyFund across its web and native mobile applications.
 
-It establishes the organization of the application's major sections, user-facing destinations, authenticated workspaces, and administrative environments across the web and native mobile applications.
+It establishes the organization of major product areas, user-facing destinations, authenticated workspaces, and administrative environments.
 
-The sitemap translates the product vision, platform strategy, and navigation model into a structured representation of the product.
+The sitemap translates the product vision, platform strategy, navigation model, and approved screen inventory into a coherent structural reference.
 
 Its objectives are to:
 
 - Define the major information domains of JoyFund.
-- Establish the hierarchy between application sections and destinations.
-- Distinguish public and authenticated experiences.
+- Establish the hierarchy between application areas and destinations.
+- Distinguish public, guest, and authenticated experiences.
 - Represent donor, frontline, and administrative environments.
-- Maintain clear boundaries between web and mobile information architectures.
-- Identify shared destinations and platform-specific experiences.
-- Provide a structural reference for route definition and screen inventory.
+- Maintain clear boundaries between web and native mobile architectures.
+- Identify shared experiences and platform-specific destinations.
+- Support route definition and screen-level specifications.
 - Prevent unnecessary duplication and uncontrolled expansion of product navigation.
 
 This document describes the intended product structure. It does not confirm that every destination, workflow, or capability already exists in the current implementation.
 
 ## 2. Sitemap Principles
-
-The JoyFund sitemap follows these principles:
 
 ### 2.1 User-Centered Organization
 
@@ -44,7 +42,7 @@ Users should not need to understand JoyFund's backend structure to find the info
 
 Public campaigns must remain accessible without authentication.
 
-The sitemap must provide direct access to campaign details and donation workflows without forcing visitors through registration or login.
+Visitors must be able to open campaign details and complete a donation without being forced through registration or login.
 
 ### 2.3 Clear Experience Boundaries
 
@@ -54,31 +52,37 @@ These boundaries must be reflected in the information architecture and supported
 
 ### 2.4 Platform-Specific Structure
 
-The web application and native mobile application share product concepts but do not need identical page hierarchies.
+The web and native mobile applications share product concepts but do not require identical page hierarchies.
 
 The web application supports deeper information structures and complex operational interfaces.
 
-The mobile application prioritizes frequent actions, concise navigation, and task-oriented screens.
+The native mobile application prioritizes frequent actions, concise navigation, and task-oriented screens.
 
-### 2.5 Role-Aware Organization
+### 2.5 Shared Experiences Across Authentication States
+
+An experience must not be duplicated merely because it is accessible to both unauthenticated and authenticated users.
+
+For example, public campaign discovery and campaign details are shared native mobile experiences. Authentication may change available actions or contextual information without creating separate screens.
+
+### 2.6 Role-Aware Organization
 
 Authenticated destinations must reflect the responsibilities and permissions of the active user.
 
 The sitemap must not imply that every authenticated user can access every protected section.
 
-### 2.6 Progressive Disclosure
+### 2.7 Progressive Disclosure
 
-Information and actions should be introduced at the level where they are relevant.
+Information and actions must be introduced at the level where they are relevant.
 
-The sitemap should avoid unnecessary hierarchy, duplicate destinations, and excessive navigation depth.
+Workflow steps, contextual views, interface states, and temporary interactions must not automatically become independent pages or navigation destinations.
 
-### 2.7 Expandability Without Overengineering
+### 2.8 Expandability Without Overengineering
 
 The architecture should support future product growth without introducing speculative sections or prematurely defining unvalidated capabilities.
 
-## 3. Sitemap Notation and Status
+## 3. Sitemap Classification and Status
 
-The following conventions are used throughout this document.
+The sitemap uses the following conventions.
 
 | Notation        | Meaning                                                    |
 | --------------- | ---------------------------------------------------------- |
@@ -86,15 +90,25 @@ The following conventions are used throughout this document.
 | `[GUEST]`       | Available to unauthenticated users within a guest workflow |
 | `[AUTH]`        | Requires authentication                                    |
 | `[ROLE]`        | Requires an authorized role or permission                  |
-| `[WEB]`         | Web-specific destination                                   |
-| `[MOBILE]`      | Native mobile destination                                  |
-| `[SHARED]`      | Product concept available across platforms                 |
+| `[WEB]`         | Web-specific experience                                    |
+| `[MOBILE]`      | Native mobile experience                                   |
+| `[SHARED]`      | Product experience available across platforms              |
 | `[CONDITIONAL]` | Depends on product or backend validation                   |
 | `[FUTURE]`      | Not part of the confirmed initial scope                    |
 
 A destination appearing in the sitemap does not automatically imply that it must appear in primary navigation.
 
-Some destinations are contextual screens, workflow steps, or details accessed from another section.
+The sitemap distinguishes between:
+
+- **Pages:** Independent user-facing destinations.
+- **Workspaces:** Functional environments grouping related destinations.
+- **Workflows:** Multi-step processes.
+- **Subviews:** Contextual views within a destination.
+- **Interface states:** Temporary or conditional states of a page or workflow.
+- **Documents:** Independent legal or institutional content.
+- **Application shells:** Shared platform structures rather than content pages.
+
+The authoritative classification and identifier for each experience are maintained in `screen-inventory.md`.
 
 ## 4. High-Level Product Sitemap
 
@@ -106,23 +120,17 @@ JOYFUND
 ├── WEB APPLICATION
 │   │
 │   ├── Public Experience
-│   │
-│   ├── Donation Experience
-│   │
+│   ├── Donation Workflow
 │   ├── Donor Workspace
-│   │
 │   ├── Frontline Workspace
-│   │
-│   ├── Institutional Administration
-│   │
+│   ├── Receptionist Workspace
+│   ├── Hospital Administration
 │   └── Platform Administration
 │
 ├── NATIVE MOBILE APPLICATION
 │   │
 │   ├── Public and Guest Experience
-│   │
 │   ├── Donor Experience
-│   │
 │   └── Frontline Experience
 │
 └── SHARED PRODUCT FOUNDATIONS
@@ -149,56 +157,63 @@ It serves public visitors, donors, frontline personnel, institutional administra
 ### 5.1 Public Experience
 
 **Access:** Public  
-**Authentication:** Not required
+**Authentication:** Not required  
+**Platform:** Web
 
 ```text
-PUBLIC
+PUBLIC EXPERIENCE
 │
 ├── Home
 │
 ├── Campaigns
 │   ├── Campaign Listing
-│   ├── Campaign Details
-│   └── Campaign Not Found / Unavailable
+│   └── Campaign Details
 │
-├── About
-│   └── [CONDITIONAL] About JoyFund
+├── [CONDITIONAL] About JoyFund
 │
-├── Help and Information
-│   └── [CONDITIONAL] Frequently Asked Questions
+├── [CONDITIONAL] Help Center
+│   ├── Frequently Asked Questions
+│   └── Contact Information
 │
-├── Contact
-│   └── [CONDITIONAL] Contact Information
+├── Legal Information
+│   ├── Privacy Policy
+│   └── Terms of Use
 │
-├── Legal and Policies
-│   └── [CONDITIONAL] Privacy and Terms
-│
-├── Authentication
-│   ├── Sign In
-│   ├── Registration
-│   ├── Password Recovery
-│   └── Authentication Confirmation
-│
-└── Language Selection
+└── Shared Public Controls
+    └── Language Selection
 ```
 
+**Experience references:**
+
+- `JF-PUB-001` — Home.
+- `JF-PUB-002` — Campaign Listing.
+- `JF-PUB-003` — Campaign Details.
+- `JF-PUB-005` — About JoyFund.
+- `JF-PUB-006` — Help Center.
+- `JF-PUB-008` — Legal Information document group.
+
+About JoyFund and Help Center remain conditional on approved content and product scope.
+
+Contact Information is part of the Help Center and is not an independent primary destination.
+
+Privacy Policy and Terms of Use are two distinct legal documents within the Legal Information group. They must retain independent content and access references.
+
+Language Selection is a shared interface control, not an independent page.
+
+Campaign Unavailable is a contextual interface state associated with campaign access. It is not a separate sitemap destination.
+
 Public content pages must remain accessible without creating an account.
-
-The exact public informational pages must be validated against the existing product scope and approved content.
-
-Authentication is available as an optional entry point for users who need an account or protected access.
 
 ### 5.2 Donation Experience
 
 **Access:** Public / Guest  
-**Authentication:** Not required
+**Authentication:** Not required  
+**Platforms:** Web and Native Mobile
 
 ```text
-DONATION EXPERIENCE
+DONATION WORKFLOW
 │
-├── Donation Entry
-│
-├── Contribution Selection
+├── Contribution
 │   ├── One-Time Contribution
 │   └── Recurring Contribution
 │       └── Weekly Frequency
@@ -209,63 +224,74 @@ DONATION EXPERIENCE
 │   ├── Available Payment Methods
 │   │   ├── MTN Mobile Money
 │   │   ├── Orange Money
-│   │   └── Card
-│   │       └── [CONDITIONAL] Subject to CamPay capability validation
+│   │   └── Card [CONDITIONAL]
 │   │
-│   ├── Payment Processing
-│   ├── Payment Pending
-│   ├── Payment Successful
-│   └── Payment Failed / Recovery
+│   └── Payment States
+│       ├── Processing
+│       ├── Pending
+│       ├── Successful
+│       ├── Failed
+│       └── Outcome Uncertain
 │
-└── Donation Confirmation
+└── Confirmation
     ├── Donation Summary
     ├── Receipt Access
-    └── [CONDITIONAL] Optional Account Creation
+    └── Optional Account Creation
 ```
 
-The donation experience must remain available to guest donors.
+**Experience reference:** `JF-DON-001` — Donation Workflow.
+
+The donation experience is one shared workflow across web and native mobile. Its presentation and interaction patterns must adapt to each platform.
 
 The four principal stages are:
 
-1. Contribution selection.
-2. Donor information.
+1. Contribution.
+2. Donor Information.
 3. Payment.
 4. Confirmation.
 
-Payment states are not additional mandatory stages. They represent the possible outcomes and transitions within the payment process.
+These stages are workflow steps, not independent pages in the sitemap.
 
-The payment methods shown to users must reflect the methods actually enabled and supported by the payment provider.
+Payment Processing, Pending, Successful, Failed, and Outcome Uncertain are interface states within the payment stage or its recovery handling. They must not be represented as additional workflow destinations.
+
+The payment methods displayed to users must reflect the methods actually enabled and supported by the payment provider.
 
 Card payments and automated weekly recurring payments must not be presented as confirmed capabilities until CamPay integration and operational behavior have been validated.
+
+The application must distinguish between:
+
+- A confirmed successful payment.
+- A confirmed failed payment.
+- A payment still being processed.
+- An unresolved or uncertain transaction outcome.
+
+Users must not be encouraged to repeat a payment while its outcome remains uncertain.
 
 Receipt access must not depend on account creation.
 
 Optional account creation may be offered after a successful donation without interrupting or invalidating the confirmation experience.
 
+Guest recurring contribution management requires a secure access mechanism. Its final interaction model remains subject to validation.
+
 ### 5.3 Authenticated Donor Workspace
 
 **Access:** Authenticated donor  
-**Role:** `DONOR`
+**Role:** `DONOR`  
+**Platform:** Web
 
 ```text
 DONOR WORKSPACE
 │
-├── Overview
+├── Donor Overview
 │
 ├── My Donations
-│   ├── Donation History
-│   └── Donation Details
+│   └── Donation Details [SUBVIEW]
 │
 ├── Recurring Contributions
-│   ├── Recurring Contributions Overview
-│   ├── Contribution Details
-│   ├── Modify Contribution
-│   ├── Cancellation
-│   └── Cancellation Confirmation
-│
-├── Campaign Discovery
-│   ├── Campaign Listing
-│   └── Campaign Details
+│   ├── Contribution Details [SUBVIEW]
+│   ├── Modify Contribution [CONTEXTUAL WORKFLOW]
+│   └── Cancellation [CONTEXTUAL WORKFLOW]
+│       └── Cancellation Confirmation [UI STATE]
 │
 └── Account Settings
     ├── Profile
@@ -274,103 +300,130 @@ DONOR WORKSPACE
     └── Security and Account Management
 ```
 
+**Experience references:**
+
+- `JF-DAC-001` — Donor Overview.
+- `JF-DAC-002` — My Donations.
+- `JF-DAC-004` — Recurring Contributions.
+- `JF-DAC-009` — Account Settings.
+
 The donor workspace provides access to personal donation information and account-related capabilities.
 
-The public campaign discovery experience remains available within the authenticated environment.
+Public campaign discovery and campaign details remain shared public experiences. Authenticated donors can access them without requiring a separate donor-specific campaign destination.
 
-Recurring contribution management must allow donors to understand and control their financial commitments.
+The donor workspace must distinguish between:
 
-Cancellation must be clearly represented and must apply to future scheduled contributions according to the confirmed product behavior.
+- Personal donation information.
+- Recurring financial commitments.
+- Account management.
+- Public campaign discovery.
 
-The interface must distinguish between cancellation of future recurring contributions and refunds for transactions already executed.
+Recurring contribution modification and cancellation are contextual interactions within Recurring Contributions, not independent primary pages.
 
-The final account settings destinations must be validated against actual product and backend capabilities.
+Cancellation must clearly communicate that it stops future scheduled contributions according to the confirmed product behavior. It must not imply that already executed transactions are automatically refunded.
+
+The final account settings subsections must be validated against actual product and backend capabilities.
 
 ### 5.4 Frontline Workspace — Social Worker
 
 **Access:** Authenticated and authorized user  
-**Role:** `SOCIAL_WORKER`
+**Role:** `SOCIAL_WORKER`  
+**Platform:** Web
 
 ```text
 FRONTLINE WORKSPACE
 │
-├── Operational Overview
+├── Frontline Overview
 │
 ├── Assigned Work
-│   ├── Assigned Records
-│   └── Record Details
+│   └── Assigned Record Details [SUBVIEW]
 │
-├── Beneficiary-Related Operations
-│   ├── Authorized Beneficiary Records
-│   └── Beneficiary Record Details
+├── Operational Record
+│   ├── Authorized Beneficiary Information [SUBVIEW]
+│   └── Operational Activity History [CONDITIONAL SUBVIEW]
 │
-├── Operational Activity
-│   └── [CONDITIONAL] Activity History
-│
-└── Account and Session
+└── Frontline Account
     ├── Profile
     └── Security and Session Management
 ```
 
-This structure represents logical operational information domains.
+**Experience references:**
 
-It does not establish that the backend currently provides every listed screen or capability.
+- `JF-FRO-001` — Frontline Overview.
+- `JF-FRO-002` — Assigned Work.
+- `JF-FRO-003` — Operational Record.
+- `JF-FRO-007` — Frontline Account.
 
-The final sitemap must be aligned with actual Social Worker responsibilities, assigned records, institutional boundaries, and backend authorization rules.
+This structure represents the intended operational organization, not confirmation that every listed capability currently exists in the backend.
+
+Beneficiary information and activity history remain contextual sections within Operational Record. They are not independent top-level workspaces.
+
+The final structure must be aligned with actual Social Worker responsibilities, assigned records, institutional boundaries, and backend authorization rules.
 
 Beneficiary information must only be accessible to authorized personnel.
-
-Beneficiaries are not assumed to have a direct account or dedicated user-facing application area.
 
 ### 5.5 Receptionist Workspace
 
 **Access:** Authenticated and authorized user  
-**Role:** `RECEPTIONIST`
+**Role:** `RECEPTIONIST`  
+**Platform:** Web
 
 ```text
 RECEPTIONIST WORKSPACE
 │
-├── Authorized Operational Overview
+├── Receptionist Overview
 │
-├── Authorized Reception Tasks
-│   └── Task or Record Details
+├── Authorized Operations
+│   └── Operation or Record Details [SUBVIEW]
 │
-└── Account and Session
+└── Receptionist Account
     ├── Profile
     └── Security and Session Management
 ```
 
+**Experience references:**
+
+- `JF-REC-001` — Receptionist Overview.
+- `JF-REC-002` — Authorized Operations.
+- `JF-REC-004` — Receptionist Account.
+
 The final structure must be defined from validated receptionist workflows and actual backend permissions.
 
-This sitemap intentionally avoids assigning Social Worker or Hospital Administrator capabilities to receptionists without evidence of authorization.
+Operation details remain contextual views within Authorized Operations.
+
+This sitemap does not assign Social Worker or Hospital Administrator capabilities to receptionists without explicit authorization.
 
 ### 5.6 Hospital Administration Workspace
 
 **Access:** Authenticated and authorized user  
-**Role:** `HOSPITAL_ADMIN`
+**Role:** `HOSPITAL_ADMIN`  
+**Platform:** Web
 
 ```text
 HOSPITAL ADMINISTRATION
 │
 ├── Institutional Overview
 │
-├── Authorized Institutional Operations
+├── Institutional Operations
+│   ├── Authorized Operational Records [SUBVIEW]
+│   └── Record Details [SUBVIEW]
 │
-├── Institutional Records
-│   └── Record Details
-│
-├── [CONDITIONAL] Operational Oversight
-│
-└── Account and Session
+└── Institutional Account
     ├── Profile
     └── Security and Session Management
 ```
 
+**Experience references:**
+
+- `JF-HAD-001` — Institutional Overview.
+- `JF-HAD-002` — Institutional Operations.
+- `JF-HAD-005` — Institutional Account.
+
 The Hospital Administrator workspace must be scoped to the institution and permissions associated with the authenticated user.
 
-The final destinations must be validated against existing institutional workflows, backend models, and authorized administrative operations.
+Institutional records and related operational details belong within Institutional Operations unless validated requirements justify a separate destination.
 
-Institutional administration must not imply unrestricted platform-wide access.
+The sitemap does not imply unrestricted access to platform-wide information or operations.
 
 ### 5.7 Platform Administration Workspace
 
@@ -383,26 +436,36 @@ PLATFORM ADMINISTRATION
 │
 ├── Platform Overview
 │
-├── Authorized Platform Management
+├── Platform Administration
+│   ├── Authorized Management Views [CONDITIONAL SUBVIEWS]
+│   ├── Administrative Records [CONDITIONAL SUBVIEWS]
+│   └── Platform Configuration [CONDITIONAL SUBVIEWS]
 │
-├── Administrative Records
+├── Audit and Oversight [CONDITIONAL]
 │
-├── [CONDITIONAL] Platform Configuration
-│
-├── [CONDITIONAL] Audit and Oversight
-│
-└── Account and Session
+└── Administrator Account
     ├── Profile
     └── Security and Session Management
 ```
 
+**Experience references:**
+
+- `JF-SAD-001` — Platform Overview.
+- `JF-SAD-002` — Platform Administration.
+- `JF-SAD-005` — Audit and Oversight.
+- `JF-SAD-006` — Administrator Account.
+
 This workspace is intended for platform-level administration.
 
-The exact modules and their hierarchy must be derived from the actual system administration requirements.
+The exact modules and their hierarchy must be derived from actual system administration requirements.
 
-The sitemap does not grant the `SYSTEM_ADMIN` role automatic unrestricted access to sensitive beneficiary or institutional information.
+Administrative records and configuration are not assumed to be independent pages. They may be contextual views within Platform Administration if the corresponding capabilities are validated.
 
-Administrative actions must remain governed by explicit permissions and audit requirements.
+Audit and Oversight remains conditional until its scope and supporting backend capabilities are confirmed.
+
+The `SYSTEM_ADMIN` role must not automatically imply unrestricted access to sensitive beneficiary or institutional information.
+
+Privileged access must remain subject to explicit authorization policies and appropriate audit requirements.
 
 ## 6. Native Mobile Application Sitemap
 
@@ -412,97 +475,135 @@ Its information architecture must be optimized for mobile interaction rather tha
 
 ### 6.1 Public and Guest Experience
 
-**Access:** Public / Guest
+**Access:** Public / Guest  
+**Platform:** Native Mobile
 
 ```text
-MOBILE APPLICATION
-│
-├── Public Experience
-│   │
-│   ├── Campaign Discovery
-│   ├── Campaign Listing
-│   ├── Campaign Details
-│   ├── Donation Entry
-│   │
-│   ├── Guest Donation
-│   │   ├── Contribution Selection
-│   │   ├── Donor Information
-│   │   ├── Payment
-│   │   └── Confirmation
-│   │
-│   ├── Language Selection
-│   └── Sign In / Optional Registration
-│
-└── Public Fallback
-    └── Corresponding Web Destination
-```
-
-Public campaign access and guest donation must work without authentication.
-
-When a campaign is opened through a deep link, the mobile application should resolve the intended campaign directly when supported.
-
-### 6.2 Authenticated Donor Experience
-
-**Access:** Authenticated  
-**Role:** `DONOR`
-
-```text
-MOBILE DONOR EXPERIENCE
+MOBILE APPLICATION SHELL
 │
 ├── Campaign Discovery
 │   ├── Campaign Listing
 │   └── Campaign Details
 │
+├── Guest Donation Workflow
+│   ├── Contribution
+│   ├── Donor Information
+│   ├── Payment
+│   └── Confirmation
+│
+├── Language Selection [CONTROL / CONTEXTUAL MODAL]
+│
+└── Authentication Entry
+    ├── Sign In
+    └── Registration
+```
+
+**Experience references:**
+
+- `JF-MOB-001` — Mobile Application Shell.
+- `JF-MOB-002` — Campaign Discovery.
+- `JF-MOB-003` — Campaign Details.
+- `JF-DON-001` — Guest Donation Workflow.
+
+Campaign Listing is included within Campaign Discovery.
+
+Campaign Details is a contextual destination reached from discovery or through a direct campaign link.
+
+Sign In and Registration reuse the shared authentication experiences with native mobile layouts. They do not require separate mobile authentication identities.
+
+Payment states remain part of `JF-DON-001`.
+
+Language Selection is a shared control or contextual interaction, not an independent page.
+
+The mobile application shell is not an independent content page.
+
+Public campaign discovery and guest donation must remain accessible without mandatory registration.
+
+### 6.2 Authenticated Donor Experience
+
+**Access:** Authenticated donor  
+**Role:** `DONOR`  
+**Platform:** Native Mobile
+
+```text
+MOBILE DONOR EXPERIENCE
+│
+├── Donor Home
+│
+├── Campaign Discovery [SHARED WITH PUBLIC EXPERIENCE]
+│   └── Campaign Details [SHARED WITH PUBLIC EXPERIENCE]
+│
 ├── My Donations
-│   ├── Donation History
-│   └── Donation Details
+│   └── Donation Details [SUBVIEW]
 │
 ├── Recurring Contributions
-│   ├── Contribution Overview
-│   ├── Contribution Details
-│   ├── Modify Contribution
-│   └── Cancel Contribution
+│   ├── Contribution Details [SUBVIEW]
+│   ├── Modify Contribution [CONTEXTUAL WORKFLOW]
+│   └── Cancel Contribution [CONTEXTUAL WORKFLOW]
 │
-└── Account
+└── Account Settings
     ├── Profile
     ├── Language Preference
     ├── Notification Preferences
     └── Security and Account Management
 ```
 
+**Experience references:**
+
+- `JF-MDO-001` — Donor Home.
+- `JF-MOB-002` — Campaign Discovery.
+- `JF-MOB-003` — Campaign Details.
+- `JF-MDO-004` — My Donations.
+- `JF-MDO-006` — Recurring Contributions.
+- `JF-MDO-010` — Account Settings.
+
+Campaign Discovery and Campaign Details are the same native experiences used by unauthenticated visitors.
+
+Authentication changes the available actions and contextual capabilities where appropriate. It does not create a second set of campaign pages.
+
+`JF-MDO-002` and `JF-MDO-003` are therefore consolidated into `JF-MOB-002` and `JF-MOB-003`. Their former identifiers must remain traceable in the retired and consolidated identifier register of `screen-inventory.md`.
+
 The final primary navigation destinations must be selected according to the frequency and importance of donor tasks.
 
-Some destinations may be nested within other sections rather than exposed as permanent navigation items.
-
-The mobile experience should make recurring contribution management understandable without introducing unnecessary navigation depth.
+Modification and cancellation of recurring contributions remain contextual workflows, not independent primary destinations.
 
 ### 6.3 Authenticated Frontline Experience
 
 **Access:** Authenticated and authorized  
-**Role:** `SOCIAL_WORKER`
+**Role:** `SOCIAL_WORKER`  
+**Platform:** Native Mobile
 
 ```text
 MOBILE FRONTLINE EXPERIENCE
 │
-├── Operational Overview
+├── Frontline Home
 │
 ├── Assigned Work
-│   ├── Assigned Records
-│   └── Record Details
+│   └── Assigned Record Details [SUBVIEW]
 │
-├── Authorized Beneficiary-Related Operations
-│   └── Authorized Record Details
+├── Operational Record
+│   ├── Authorized Beneficiary Information [SUBVIEW]
+│   └── Operational Activity History [CONDITIONAL SUBVIEW]
 │
-└── Account and Session
+└── Frontline Account
     ├── Profile
     └── Security and Session Management
 ```
 
+**Experience references:**
+
+- `JF-MFR-001` — Frontline Home.
+- `JF-MFR-002` — Assigned Work.
+- `JF-MFR-003` — Operational Record.
+- `JF-MFR-006` — Frontline Account.
+
 The mobile frontline environment must reflect the operational responsibilities and permissions of the authenticated user.
 
-It must not expose the donor workspace simply because both experiences exist in the same mobile application.
+Beneficiary information and operational history remain contextual sections within Operational Record.
 
-The exact mobile operational destinations must be validated against the backend and frontline workflows.
+The native application must not expose operational capabilities merely because equivalent functionality exists on the web.
+
+The exact mobile destinations and workflows must be validated against backend capabilities and frontline requirements.
 
 ### 6.4 Mobile Platform Boundaries
 
@@ -511,6 +612,7 @@ The initial mobile scope does not automatically include:
 - A dedicated beneficiary application.
 - A separate mobile system administration workspace.
 - A separate mobile Hospital Administrator application.
+- A dedicated Receptionist mobile workspace.
 - Every administrative capability available on the web.
 - Unvalidated offline operational functionality.
 
@@ -529,7 +631,7 @@ ACCOUNT AND AUTHENTICATION
 │   ├── Sign In
 │   ├── Registration
 │   ├── Password Recovery
-│   └── Authentication Confirmation
+│   └── Password Reset
 │
 ├── Authenticated Account
 │   ├── Profile
@@ -537,67 +639,111 @@ ACCOUNT AND AUTHENTICATION
 │   ├── Notification Preferences
 │   └── Security and Account Management
 │
-└── Session States
-    ├── Active Session
-    ├── Expired Session
+├── Optional Post-Donation Account Creation
+│
+└── Session and Authentication States
+    ├── Authentication Confirmation
+    ├── Session Expired
     ├── Logged Out
     └── Access Denied
 ```
 
-This structure is shared conceptually across web and mobile.
+**Shared authentication references:**
 
-The actual presentation and interaction patterns must follow the conventions of each platform.
+- `JF-AUT-001` — Sign In.
+- `JF-AUT-002` — Registration.
+- `JF-AUT-003` — Password Recovery.
+- `JF-AUT-004` — Password Reset.
+- `JF-AUT-007` — Optional Account Creation After Donation.
+- `JF-AUT-008` — Guest Contribution Access.
 
-Guest donors must not be forced through this authentication structure to complete a donation.
+Authentication Confirmation is a contextual authentication state, not an independent destination.
+
+Session Expired is represented by the shared system state `JF-SYS-008`.
+
+Guest donors must not be forced through the authentication structure to complete a donation.
 
 Secure access to guest recurring contribution management may use an OTP or a time-limited secure link. The exact destination and interaction model remain subject to implementation validation.
 
-## 8. Cross-Platform Destination Relationships
+## 8. Shared System and Interface States
 
-The following table identifies major destinations and their expected platform availability.
+System and interface states are transversal to the sitemap.
 
-| Destination                       | Web | Native Mobile                  |
-| --------------------------------- | --- | ------------------------------ |
-| Home / Public entry               | Yes | Yes                            |
-| Campaign discovery                | Yes | Yes                            |
-| Campaign details                  | Yes | Yes                            |
-| Guest donation                    | Yes | Yes                            |
-| Donation confirmation             | Yes | Yes                            |
-| Sign in                           | Yes | Yes                            |
-| Registration                      | Yes | Yes                            |
-| Donor overview                    | Yes | Yes                            |
-| Donation history                  | Yes | Yes                            |
-| Donation details                  | Yes | Yes                            |
-| Recurring contribution management | Yes | Yes                            |
-| Account settings                  | Yes | Yes                            |
-| Social Worker workspace           | Yes | Yes                            |
-| Receptionist workspace            | Yes | Not in confirmed initial scope |
-| Hospital Administrator workspace  | Yes | Not in confirmed initial scope |
-| System Administrator workspace    | Yes | Not in confirmed initial scope |
+They may appear within public pages, authenticated workspaces, workflows, or contextual interactions.
+
+They must not be treated as independent product destinations unless a validated requirement establishes otherwise.
+
+The shared state registry is maintained in `screen-inventory.md`.
+
+Relevant examples include:
+
+- Loading.
+- Empty State.
+- General Error.
+- Network Unavailable.
+- Not Found.
+- Access Denied.
+- Temporarily Unavailable.
+- Session Expired.
+- Unsaved Changes.
+- Operation Successful.
+- Operation Failed.
+- Permission Changed.
+
+Campaign Unavailable is a contextual state associated with campaign access.
+
+Payment Processing, Pending, Successful, Failed, and Outcome Uncertain are states of the donation workflow.
+
+The presentation of each state must preserve the context of the page or workflow in which it occurs.
+
+## 9. Cross-Platform Destination Relationships
+
+The following table identifies the expected platform availability of major experiences.
+
+| Experience                        | Web | Native Mobile                            |
+| --------------------------------- | --- | ---------------------------------------- |
+| Public home                       | Yes | Application entry                        |
+| Campaign discovery                | Yes | Yes — shared public and donor experience |
+| Campaign details                  | Yes | Yes — shared public and donor experience |
+| Guest donation workflow           | Yes | Yes                                      |
+| Donation confirmation             | Yes | Yes                                      |
+| Sign In                           | Yes | Yes — native layout                      |
+| Registration                      | Yes | Yes — native layout                      |
+| Donor overview / home             | Yes | Yes                                      |
+| Donation history                  | Yes | Yes                                      |
+| Donation details                  | Yes | Yes                                      |
+| Recurring contribution management | Yes | Yes                                      |
+| Account settings                  | Yes | Yes                                      |
+| Social Worker workspace           | Yes | Yes                                      |
+| Receptionist workspace            | Yes | Not in confirmed initial scope           |
+| Hospital Administrator workspace  | Yes | Not in confirmed initial scope           |
+| System Administrator workspace    | Yes | Not in confirmed initial scope           |
 
 This table defines the target platform distribution based on the current product direction.
 
-It does not imply that all destinations have already been implemented or that every feature is available through both clients.
+Shared experiences do not necessarily have identical layouts or interactions across platforms.
 
-## 9. Content and Navigation Hierarchy Rules
+The same experience may use different presentation patterns while preserving its functional identity and identifier.
 
-The following rules govern how destinations are organized within the sitemap.
+The table does not imply that every destination has already been implemented or that every feature is available through both clients.
 
-### 9.1 Primary Destinations
+## 10. Content and Navigation Hierarchy Rules
+
+### 10.1 Primary Destinations
 
 Primary destinations represent major user-facing areas.
 
 They should be limited to sections that users access frequently or that represent distinct product objectives.
 
-### 9.2 Secondary Destinations
+### 10.2 Secondary Destinations
 
 Secondary destinations organize related content within a primary area.
 
 They should provide useful structure without introducing unnecessary navigation levels.
 
-### 9.3 Detail Destinations
+### 10.3 Detail Views
 
-Detail destinations represent specific records or objects.
+Detail views represent specific records or objects.
 
 Examples include:
 
@@ -606,37 +752,44 @@ Examples include:
 - Recurring contribution details.
 - Authorized operational record details.
 
-Detail pages should maintain a clear relationship with their parent destination.
+A detail view must maintain a clear relationship with its parent destination.
 
-### 9.4 Workflow Destinations
+It does not automatically require a separate primary navigation item.
 
-Workflow destinations represent temporary progression through a task.
+### 10.4 Workflow Steps
+
+Workflow steps represent temporary progression through a task.
 
 Examples include:
 
-- Contribution selection.
-- Donor information.
+- Contribution.
+- Donor Information.
 - Payment.
 - Confirmation.
 
 Workflow steps must not automatically become permanent navigation destinations.
 
-### 9.5 System and Recovery Destinations
+### 10.5 Contextual Interactions
 
-Some destinations exist to communicate application states rather than represent permanent product sections.
+Actions such as modifying or cancelling a recurring contribution belong within the relevant parent experience.
 
-Examples include:
+They may use dedicated forms, dialogs, drawers, or contextual views according to the interaction requirements.
 
-- Not found.
-- Access denied.
-- Session expired.
-- Payment pending.
-- Payment failed.
-- Temporarily unavailable.
+Their existence does not automatically justify independent sitemap entries.
 
-These states must be included in the screen inventory even when they do not appear in the primary sitemap navigation.
+### 10.6 Documents
 
-## 10. Sitemap and Authorization Boundaries
+Legal documents must remain independently accessible and identifiable even when grouped under one parent information area.
+
+Privacy Policy and Terms of Use must not be merged into a single document merely because they share a navigation group.
+
+### 10.7 System and Recovery States
+
+States such as Not Found, Access Denied, Session Expired, Payment Pending, and Payment Outcome Uncertain must be represented in the screen inventory and relevant workflow specifications.
+
+They do not belong in permanent application navigation.
+
+## 11. Sitemap and Authorization Boundaries
 
 The sitemap defines the intended information structure, while authorization determines which destinations and records a user may access.
 
@@ -651,36 +804,39 @@ The following requirements apply:
 - System Administrator access must follow platform-level authorization policies.
 - Deep links must not bypass authentication or authorization.
 - Beneficiary records must remain protected even when linked from authorized operational screens.
+- Search, navigation suggestions, and contextual links must respect access boundaries.
 
 A destination may exist in the sitemap while remaining unavailable to a particular user.
 
 The backend must enforce access independently of the sitemap, navigation visibility, or frontend routing.
 
-## 11. Open Structural Decisions
+## 12. Open Structural Decisions
 
 The following decisions require additional product or engineering validation before the sitemap can be considered final.
 
-| ID      | Decision                            | Validation required                                           |
+| ID      | Decision                            | Validation Required                                           |
 | ------- | ----------------------------------- | ------------------------------------------------------------- |
-| MAP-001 | Final public informational pages    | Confirm approved public content                               |
+| MAP-001 | Public informational pages          | Confirm approved About and Help Center content                |
 | MAP-002 | Donor overview content              | Validate available donor information and actions              |
 | MAP-003 | Donor account settings              | Confirm supported account capabilities                        |
-| MAP-004 | Guest recurring management          | Define secure access and management destinations              |
+| MAP-004 | Guest recurring management          | Define secure access and management behavior                  |
 | MAP-005 | Social Worker operational hierarchy | Validate backend models and actual workflows                  |
 | MAP-006 | Receptionist sitemap                | Confirm authorized receptionist responsibilities              |
 | MAP-007 | Hospital Administrator sitemap      | Confirm institution-level capabilities                        |
 | MAP-008 | System Administrator modules        | Confirm platform administration scope                         |
 | MAP-009 | Mobile donor primary destinations   | Validate task frequency and navigation priorities             |
 | MAP-010 | Mobile frontline destinations       | Validate operational mobile requirements                      |
-| MAP-011 | Multi-role account navigation       | Confirm whether multiple roles are supported                  |
+| MAP-011 | Multiple-role account navigation    | Confirm whether multiple roles are supported                  |
 | MAP-012 | Receipt access                      | Confirm receipt generation and retrieval behavior             |
 | MAP-013 | Payment method availability         | Validate actual CamPay capabilities                           |
 | MAP-014 | Recurring payment lifecycle         | Validate weekly automated payment support                     |
 | MAP-015 | Future administrative mobile access | Determine whether any administrative mobile scope is required |
 
-Open decisions must be resolved through the established governance and decision-log process.
+These items are validation points, not confirmed product capabilities.
 
-## 12. Relationship With Other Documents
+They must be resolved through the established governance and decision-log process.
+
+## 13. Relationship With Other Documents
 
 This sitemap is part of the Information Architecture domain.
 
@@ -702,9 +858,13 @@ It also depends on the following product foundations:
 - `platform-strategy.md`
 - `localization-strategy.md`
 
-The sitemap provides the structural basis for defining individual screens, route relationships, and navigation destinations.
+The sitemap provides the structural basis for defining individual experiences, route relationships, and navigation destinations.
 
-## 13. Maintenance
+`screen-inventory.md` remains the authoritative source for experience identifiers, classifications, and status.
+
+`navigation-model.md` defines how users move between the destinations represented here.
+
+## 14. Maintenance
 
 This document must be reviewed whenever:
 
@@ -725,10 +885,12 @@ Significant changes must be recorded in the design decision log and follow the d
 
 ## Final Statement
 
-The JoyFund sitemap establishes a clear structure for the platform's public, donor, frontline, institutional, and administrative experiences.
+The JoyFund sitemap establishes a coherent structure for the platform's public, donor, frontline, institutional, and administrative experiences.
 
 It preserves public access and guest donations as fundamental product requirements while organizing authenticated capabilities according to user responsibilities and permissions.
 
-The web and native mobile applications share a coherent product architecture but retain distinct information structures appropriate to their respective environments.
+The web and native mobile applications share a coherent product architecture while retaining distinct information structures appropriate to their respective environments.
 
-This sitemap is the structural foundation for the screen inventory and route architecture that follow.
+Shared experiences remain shared across authentication states when their functional identity is the same. This avoids unnecessary duplication while allowing each platform and user context to present the appropriate actions and interactions.
+
+The sitemap is the structural foundation for screen specifications, navigation behavior, and route architecture.
