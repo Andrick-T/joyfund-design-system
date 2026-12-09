@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#236FA6" />
+    <title data-i18n="titleCampaigns">JoyFund — Campagnes</title>
+    <meta
+      name="description"
+      content="Découvrez les campagnes publiques de JoyFund."
+      data-i18n-content="descriptionCampaigns"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skipMain">Aller au contenu</a>
+    <header class="site-header public-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../index.html" aria-label="JoyFund, accueil" data-i18n-aria-label="navHome">
+          <img src="../joyfund-design-system/14-assets/logos/joyfund-logo.png" alt="JoyFund" />
+        </a>
+        <nav class="primary-nav" aria-label="Navigation principale" data-i18n-aria-label="navPrimaryLabel">
+          <a href="../mission/index.html" data-i18n="navMission">Notre mission</a>
+          <a href="../campaigns/index.html" aria-current="page" data-i18n="navCampaigns">Campagnes</a>
+          <a href="../stories/index.html" data-i18n="navStories">Histoires</a>
+          <a href="../journal/index.html" data-i18n="navJournal">Le journal</a>
+        </nav>
+        <div class="header-actions">
+          <button class="language-button" id="language-button" type="button" aria-label="Passer à l'anglais" data-i18n-aria-label="languageSwitch">FR</button>
+          <a class="header-cta" href="../campaigns/index.html" data-i18n="supportMother">Soutenir une mère</a>
+          <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu" data-i18n-aria-label="menuOpen">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation mobile" data-i18n-aria-label="navPrimaryLabel">
+        <a href="../index.html" data-i18n="navHome">Accueil</a>
+        <a href="../mission/index.html" data-i18n="navMission">Notre mission</a>
+        <a href="../campaigns/index.html" aria-current="page" data-i18n="navCampaigns">Campagnes</a>
+        <a href="../stories/index.html" data-i18n="navStories">Histoires</a>
+        <a href="../journal/index.html" data-i18n="navJournal">Le journal</a>
+        <a href="../about/index.html" data-i18n="navAbout">À propos</a>
+        <a href="../help/index.html" data-i18n="navHelp">Centre d’aide</a>
+        <a class="button button-primary" href="../campaigns/index.html" data-i18n="supportMother">Soutenir une mère</a>
+      </nav>
+    </header>
+
+    <main class="public-main" id="main">
+      <section class="page-intro campaign-page-intro">
+        <div class="page-container">
+          <p class="section-kicker" data-i18n="campaignPageKicker">Découvrir</p>
+          <h1 data-i18n="campaignPageTitle">Des besoins de soins, des réponses collectives.</h1>
+          <p class="page-lede" data-i18n="campaignPageIntro">Parcourez les campagnes et découvrez les besoins présentés. Les exemples ci-dessous sont fictifs et ne sont reliés à aucun paiement.</p>
+          <p class="prototype-note" data-i18n="campaignPrototypeNotice">Campagnes, montants, statuts et progression illustratifs — aucune campagne en direct.</p>
+        </div>
+      </section>
+
+      <section class="campaign-discovery-section" aria-labelledby="campaign-results-heading">
+        <div class="page-container">
+          <h2 class="visually-hidden" id="campaign-results-heading" data-i18n="campaignResultsHeading">Parcourir les campagnes</h2>
+          <div class="campaign-controls">
+            <form class="campaign-search" id="campaign-search-form" role="search" aria-label="Rechercher une campagne" data-i18n-aria-label="campaignSearchLabel">
+              <label for="campaign-search-input" data-i18n="campaignSearchLabel">Rechercher une campagne</label>
+              <div class="campaign-search-row">
+                <input id="campaign-search-input" name="q" type="search" autocomplete="off" placeholder="Titre ou mots-clés" data-i18n-placeholder="campaignSearchPlaceholder" />
+                <button class="button button-primary" type="submit" data-i18n="campaignSearchAction">Rechercher</button>
+              </div>
+            </form>
+            <div class="campaign-sort">
+              <label for="campaign-sort" data-i18n="campaignSortLabel">Trier par</label>
+              <select id="campaign-sort" name="sort">
+                <option value="newest" data-i18n="campaignSortNewest">Les plus récentes</option>
+                <option value="oldest" data-i18n="campaignSortOldest">Les plus anciennes</option>
+              </select>
+            </div>
+          </div>
+          <div class="campaign-filter-row">
+            <div class="campaign-status-filters" role="group" aria-label="Filtrer par statut" data-i18n-aria-label="campaignStatusLabel">
+              <button type="button" data-campaign-status="active" aria-pressed="true" data-i18n="statusActive">En cours</button>
+              <button type="button" data-campaign-status="all" aria-pressed="false" data-i18n="statusAll">Toutes</button>
+              <button type="button" data-campaign-status="upcoming" aria-pressed="false" data-i18n="statusUpcoming">À venir</button>
+              <button type="button" data-campaign-status="completed" aria-pressed="false" data-i18n="statusCompleted">Terminées</button>
+              <button type="button" data-campaign-status="paused" aria-pressed="false" data-i18n="statusPaused">En pause</button>
+              <button type="button" data-campaign-status="closed" aria-pressed="false" data-i18n="statusClosed">Clôturées</button>
+              <button type="button" data-campaign-status="unavailable" aria-pressed="false" data-i18n="statusUnavailable">Indisponibles</button>
+            </div>
+            <button class="campaign-clear" id="campaign-clear" type="button" hidden data-i18n="campaignClearFilters">Effacer les filtres</button>
+          </div>
+          <p class="campaign-result-count" id="campaign-result-count" aria-live="polite"></p>
+          <div class="campaign-results-grid" id="campaign-results" aria-live="polite"></div>
+          <section class="campaign-empty-state" id="campaign-empty" hidden aria-labelledby="campaign-empty-title">
+            <h2 id="campaign-empty-title" data-i18n="campaignNoResultsTitle">Aucune campagne ne correspond à ces critères.</h2>
+            <p data-i18n="campaignNoResultsText">Essayez une autre recherche ou choisissez un autre statut.</p>
+            <button class="button button-primary" type="button" data-campaign-reset data-i18n="campaignClearFilters">Effacer les filtres</button>
+          </section>
+          <nav class="campaign-pagination" id="campaign-pagination" aria-label="Pagination des campagnes" data-i18n-aria-label="campaignPaginationLabel" hidden></nav>
+          <p class="campaign-detail-note" id="campaign-detail-placeholder" data-i18n="campaignDetailPlaceholder">Les pages de détail et le parcours de contribution ne font pas partie de ce prototype. Aucun paiement n’est effectué depuis cette page.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img src="../joyfund-design-system/14-assets/logos/joyfund-logo.png" alt="JoyFund" />
+          <p data-i18n="footerTagline">La solidarité communautaire au service de la santé maternelle et néonatale au Cameroun.</p>
+          <p class="footer-prototype" data-i18n="prototypeNotice">Interface prototype · Campagnes et paiements illustratifs.</p>
+        </div>
+        <nav class="footer-column" aria-label="Découvrir" data-i18n-aria-label="footerDiscover">
+          <h3 data-i18n="footerDiscover">Découvrir</h3>
+          <a href="../index.html" data-i18n="navHome">Accueil</a>
+          <a href="../mission/index.html" data-i18n="navMission">Notre mission</a>
+          <a href="../campaigns/index.html" data-i18n="navCampaigns">Campagnes</a>
+          <a href="../stories/index.html" data-i18n="navStories">Histoires</a>
+        </nav>
+        <nav class="footer-column" aria-label="Participer" data-i18n-aria-label="footerParticipate">
+          <h3 data-i18n="footerParticipate">Participer</h3>
+          <a href="../campaigns/index.html" data-i18n="supportMother">Soutenir une mère</a>
+          <a href="../index.html#create" data-i18n="createAction">Créer un JoyFund</a>
+          <a href="../help/index.html#contributions" data-i18n="footerGiving">Don responsable</a>
+        </nav>
+        <nav class="footer-column" aria-label="JoyFund">
+          <h3>JoyFund</h3>
+          <a href="../about/index.html" data-i18n="navAbout">À propos</a>
+          <a href="../help/index.html" data-i18n="navHelp">Centre d’aide</a>
+          <a href="../journal/index.html" data-i18n="navJournal">Le journal</a>
+          <a href="../help/index.html#contact" data-i18n="footerContact">Nous contacter</a>
+        </nav>
+        <nav class="footer-column" aria-label="Informations" data-i18n-aria-label="footerInformation">
+          <h3 data-i18n="footerInformation">Informations</h3>
+          <a href="../index.html#footer" data-i18n="privacy">Confidentialité</a>
+          <a href="../index.html#footer" data-i18n="terms">Conditions d’utilisation</a>
+          <a href="../help/index.html#contributions" data-i18n="paymentSafety">Sécurité des paiements</a>
+          <button class="footer-language" id="footer-language" type="button">FR / EN</button>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 JoyFund</p>
+        <p data-i18n="footerRights">Tous droits réservés · Prototype</p>
+      </div>
+    </footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

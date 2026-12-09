@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#236FA6" />
+    <title data-i18n="titleHelp">JoyFund — Centre d’aide</title>
+    <meta name="description" content="Trouvez des réponses sur JoyFund, les campagnes et les contributions." data-i18n-content="descriptionHelp" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skipMain">Aller au contenu</a>
+    <header class="site-header public-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../index.html" aria-label="JoyFund, accueil" data-i18n-aria-label="navHome"><img src="../joyfund-design-system/14-assets/logos/joyfund-logo.png" alt="JoyFund" /></a>
+        <nav class="primary-nav" aria-label="Navigation principale" data-i18n-aria-label="navPrimaryLabel">
+          <a href="../mission/index.html" data-i18n="navMission">Notre mission</a>
+          <a href="../campaigns/index.html" data-i18n="navCampaigns">Campagnes</a>
+          <a href="../stories/index.html" data-i18n="navStories">Histoires</a>
+          <a href="../journal/index.html" data-i18n="navJournal">Le journal</a>
+        </nav>
+        <div class="header-actions">
+          <button class="language-button" id="language-button" type="button" aria-label="Passer à l'anglais" data-i18n-aria-label="languageSwitch">FR</button>
+          <a class="header-cta" href="../campaigns/index.html" data-i18n="supportMother">Soutenir une mère</a>
+          <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu" data-i18n-aria-label="menuOpen"><span></span><span></span></button>
+        </div>
+      </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation mobile" data-i18n-aria-label="navPrimaryLabel">
+        <a href="../index.html" data-i18n="navHome">Accueil</a>
+        <a href="../mission/index.html" data-i18n="navMission">Notre mission</a>
+        <a href="../campaigns/index.html" data-i18n="navCampaigns">Campagnes</a>
+        <a href="../stories/index.html" data-i18n="navStories">Histoires</a>
+        <a href="../about/index.html" data-i18n="navAbout">À propos</a>
+        <a href="../help/index.html" aria-current="page" data-i18n="navHelp">Centre d’aide</a>
+        <a href="../journal/index.html" data-i18n="navJournal">Le journal</a>
+        <a class="button button-primary" href="../campaigns/index.html" data-i18n="supportMother">Soutenir une mère</a>
+      </nav>
+    </header>
+
+    <main class="public-main" id="main">
+      <section class="page-intro help-page-intro">
+        <div class="page-container">
+          <p class="section-kicker" data-i18n="helpPageKicker">Centre d’aide</p>
+          <h1 data-i18n="helpPageTitle">Des réponses simples pour mieux comprendre JoyFund.</h1>
+          <p class="page-lede" data-i18n="helpPageIntro">Recherchez une question ou parcourez les réponses sur les campagnes, les contributions et le modèle JoyFund.</p>
+          <div class="help-search">
+            <label for="help-search-input" data-i18n="helpSearchLabel">Rechercher dans les réponses</label>
+            <input id="help-search-input" type="search" autocomplete="off" placeholder="Saisissez un mot-clé ou une question" data-i18n-placeholder="helpSearchPlaceholder" />
+          </div>
+        </div>
+      </section>
+
+      <section class="help-content page-container">
+        <div class="help-faq" id="help-faq">
+          <section class="help-category" data-help-group>
+            <h2 data-i18n="helpCategoryJoyFund">À propos de JoyFund</h2>
+            <details class="help-item" data-help-item>
+              <summary data-i18n="faq1Question">Qui peut recevoir le soutien de JoyFund ?</summary>
+              <p data-i18n="faq1Answer">JoyFund accompagne principalement les femmes enceintes vulnérables et les nouveau-nés confrontés à des barrières financières ou d’accès vérifiées, selon l’éligibilité et les ressources disponibles.</p>
+            </details>
+            <details class="help-item" data-help-item>
+              <summary data-i18n="faq2Question">Comment les coûts de santé sont-ils vérifiés ?</summary>
+              <p data-i18n="faq2Answer">Les coûts concernés doivent être confirmés auprès des établissements de santé partenaires avant l’utilisation du soutien. Les exigences varient selon les soins.</p>
+            </details>
+            <details class="help-item" data-help-item>
+              <summary data-i18n="helpQWhatIsJoyFund">JoyFund est-il déjà un service opérationnel ?</summary>
+              <p data-i18n="helpAWhatIsJoyFund">Cette interface est un prototype. Elle ne confirme pas que des campagnes, des services de soutien ou des paiements sont actuellement opérationnels.</p>
+            </details>
+          </section>
+
+          <section class="help-category" id="contributions" data-help-group>
+            <h2 data-i18n="helpCategoryContributions">Contributions et paiements</h2>
+            <details class="help-item" data-help-item>
+              <summary data-i18n="faq3Question">Faut-il un compte pour faire un don ?</summary>
+              <p data-i18n="faq3Answer">Non. Le parcours invité permet de contribuer sans créer de compte. La création de compte reste facultative.</p>
+            </details>
+            <details class="help-item" data-help-item>
+              <summary data-i18n="faq5Question">Les paiements sont-ils remis aux familles ?</summary>
+              <p data-i18n="faq5Answer">Non. Le modèle prévoit un soutien vers les prestataires participants pour des coûts de santé vérifiés, lorsque applicable. Il ne remplace pas les soins par des espèces.</p>
+            </details>
+            <details class="help-item" data-help-item>
+              <summary data-i18n="helpQConfirmation">Comment savoir si une contribution a été confirmée ?</summary>
+              <p data-i18n="helpAConfirmation">Ce prototype ne traite aucun paiement. Dans un parcours réel, un état de confirmation ne devrait être affiché qu’après une réponse confirmée du prestataire de paiement.</p>
+            </details>
+            <details class="help-item" data-help-item>
+              <summary data-i18n="helpQRecurring">Les contributions récurrentes sont-elles disponibles ?</summary>
+              <p data-i18n="helpARecurring">La disponibilité, la fréquence et les conditions des contributions récurrentes restent à valider. Aucune inscription ou facturation récurrente n’est possible dans ce prototype.</p>
+            </details>
+          </section>
+
+          <section class="help-category" id="joyfunds" data-help-group>
+            <h2 data-i18n="helpCategoryCampaigns">Campagnes et participation</h2>
+            <details class="help-item" data-help-item>
+              <summary data-i18n="helpQCampaigns">Les campagnes affichées sont-elles réelles ?</summary>
+              <p data-i18n="helpACampaigns">Non. Les titres, images, montants, statuts et progressions de cette maquette sont illustratifs; ils ne représentent pas des besoins ou résultats vérifiés.</p>
+            </details>
+            <details class="help-item" data-help-item>
+              <summary data-i18n="faq4Question">Puis-je créer un JoyFund pour une célébration ?</summary>
+              <p data-i18n="faq4Answer">Oui, le modèle vise à permettre aux proches et aux communautés de se mobiliser autour de moments importants. Les capacités de création restent à confirmer.</p>
+            </details>
+            <details class="help-item" data-help-item>
+              <summary data-i18n="helpQDetails">Où trouver les détails d’une campagne ?</summary>
+              <p data-i18n="helpADetails">Les pages de détail des campagnes ne sont pas incluses dans cette étape du prototype. La liste publique sert uniquement à montrer la structure de découverte.</p>
+            </details>
+          </section>
+        </div>
+        <p class="help-no-results" id="help-no-results" hidden role="status" data-i18n="helpNoResults">Aucune réponse ne correspond à votre recherche. Essayez un autre mot-clé.</p>
+      </section>
+
+      <section class="help-contact" id="contact">
+        <div class="page-container help-contact-inner">
+          <div>
+            <p class="section-kicker" data-i18n="helpContactKicker">Besoin d’aide supplémentaire ?</p>
+            <h2 data-i18n="helpContactTitle">Les coordonnées de soutien seront publiées après validation.</h2>
+          </div>
+          <p data-i18n="helpContactText">Aucune adresse e-mail, numéro de téléphone, horaire ou canal d’assistance n’a été confirmé pour ce prototype. Nous n’affichons donc pas de coordonnées non vérifiées.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
+      <div class="footer-main">
+        <div class="footer-brand"><img src="../joyfund-design-system/14-assets/logos/joyfund-logo.png" alt="JoyFund" /><p data-i18n="footerTagline">La solidarité communautaire au service de la santé maternelle et néonatale au Cameroun.</p><p class="footer-prototype" data-i18n="prototypeNotice">Interface prototype · Campagnes et paiements illustratifs.</p></div>
+        <nav class="footer-column" aria-label="Découvrir" data-i18n-aria-label="footerDiscover"><h3 data-i18n="footerDiscover">Découvrir</h3><a href="../index.html" data-i18n="navHome">Accueil</a><a href="../mission/index.html" data-i18n="navMission">Notre mission</a><a href="../campaigns/index.html" data-i18n="navCampaigns">Campagnes</a><a href="../stories/index.html" data-i18n="navStories">Histoires</a></nav>
+        <nav class="footer-column" aria-label="Participer" data-i18n-aria-label="footerParticipate"><h3 data-i18n="footerParticipate">Participer</h3><a href="../campaigns/index.html" data-i18n="supportMother">Soutenir une mère</a><a href="../index.html#create" data-i18n="createAction">Créer un JoyFund</a><a href="../help/index.html#contributions" data-i18n="footerGiving">Don responsable</a></nav>
+        <nav class="footer-column" aria-label="JoyFund"><h3>JoyFund</h3><a href="../about/index.html" data-i18n="navAbout">À propos</a><a href="../help/index.html" aria-current="page" data-i18n="navHelp">Centre d’aide</a><a href="../journal/index.html" data-i18n="navJournal">Le journal</a><a href="../help/index.html#contact" data-i18n="footerContact">Nous contacter</a></nav>
+        <nav class="footer-column" aria-label="Informations" data-i18n-aria-label="footerInformation"><h3 data-i18n="footerInformation">Informations</h3><a href="../index.html#footer" data-i18n="privacy">Confidentialité</a><a href="../index.html#footer" data-i18n="terms">Conditions d’utilisation</a><a href="../help/index.html#contributions" data-i18n="paymentSafety">Sécurité des paiements</a><button class="footer-language" id="footer-language" type="button">FR / EN</button></nav>
+      </div>
+      <div class="footer-bottom"><p>© 2026 JoyFund</p><p data-i18n="footerRights">Tous droits réservés · Prototype</p></div>
+    </footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#236FA6" />
+    <title data-i18n="titleHome">JoyFund — Votre joie sauve des vies</title>
+    <meta
+      name="description"
+      content="JoyFund mobilise la solidarité locale pour l'accès aux soins maternels et néonataux essentiels au Cameroun."
+      data-i18n-content="descriptionHome"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./index.html" aria-label="JoyFund, accueil" aria-current="page" data-i18n-aria-label="navHome">
+          <img
+            src="./joyfund-design-system/14-assets/logos/joyfund-logo.png"
+            alt="JoyFund"
+          />
+        </a>
+        <nav class="primary-nav" aria-label="Navigation principale">
+          <a href="./mission/index.html" data-i18n="navMission">Notre mission</a>
+          <a href="./campaigns/index.html" data-i18n="navCampaigns">Campagnes</a>
+          <a href="./stories/index.html" data-i18n="navStories">Histoires</a>
+          <a href="./journal/index.html" data-i18n="navJournal">Le journal</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="language-button"
+            id="language-button"
+            type="button"
+            aria-label="Passer à l'anglais"
+            data-i18n-aria-label="languageSwitch"
+          >
+            FR
+          </button>
+          <a class="header-cta" href="./campaigns/index.html" data-i18n="supportMother"
+            >Soutenir une mère</a
+          >
+          <button
+            class="menu-button"
+            id="menu-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Ouvrir le menu"
+            data-i18n-aria-label="menuOpen"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation mobile" data-i18n-aria-label="navPrimaryLabel">
+        <a href="./index.html" data-i18n="navHome">Accueil</a>
+        <a href="./mission/index.html" data-i18n="navMission">Notre mission</a>
+        <a href="./campaigns/index.html" data-i18n="navCampaigns">Campagnes</a>
+        <a href="./stories/index.html" data-i18n="navStories">Histoires</a>
+        <a href="./about/index.html" data-i18n="navAbout">À propos</a>
+        <a href="./help/index.html" data-i18n="navHelp">Centre d’aide</a>
+        <a href="./journal/index.html" data-i18n="navJournal">Le journal</a>
+        <a href="#faq" data-i18n="navFaq">Questions fréquentes</a>
+        <a
+          class="button button-primary"
+          href="./campaigns/index.html"
+          data-i18n="supportMother"
+          >Soutenir une mère</a
+        >
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <img
+          class="hero-photo"
+          src="./joyfund-prototype-assets/images/campaign-covers/young-pregnant-black-woman-touching-her-belly-african-people_926199-4304142.avif"
+          alt="Professionnelle de santé accompagnant une patiente"
+        />
+        <div class="hero-wash"></div>
+        <div class="hero-frame">
+          <div class="hero-content">
+            <h1 data-i18n="heroTitle">
+              No mother should face childbirth alone.
+            </h1>
+          </div>
+          <div class="hero-signature">
+            <span data-i18n="signature">Your Joy Saves Lives.</span>
+          </div>
+          <div class="hero-note">
+            <span class="hero-note-mark"
+              ><img
+                src="./joyfund-prototype-assets/icons/operations/shield-check.svg"
+                alt=""
+                aria-hidden="true"
+            /></span>
+            <p>
+              <strong data-i18n="verifiedSupport">Verified support</strong
+              ><br /><span data-i18n="verifiedDetail"
+                >Needs confirmed with partner facilities</span
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mission-section" id="mission">
+        <div class="mission-media reveal">
+          <img
+            src="./joyfund-prototype-assets/images/healthcare/nurse-providing-care.jpg"
+            alt="Professionnelle de santé au chevet d'une patiente"
+          />
+          <p class="photo-caption" data-i18n="illustrativePhoto">
+            Illustrative prototype photography
+          </p>
+        </div>
+        <div class="mission-copy reveal">
+          <p class="section-kicker" data-i18n="missionKicker">
+            Every mother deserves a safe beginning
+          </p>
+          <h2 class="animated-title" data-i18n="missionTitle">
+            A difficult beginning should never be determined by distance or
+            cost.
+          </h2>
+          <p class="mission-lede" data-i18n="missionLede">
+            Pregnancy can bring joy, uncertainty and practical decisions. When
+            financial pressure or distance to care is added, essential support
+            can become harder to reach.
+          </p>
+          <div class="mission-points">
+            <p>
+              <strong data-i18n="missionPoint1">A need is identified</strong>
+            </p>
+            <p>
+              <strong data-i18n="missionPoint2">A community responds</strong>
+            </p>
+            <p>
+              <strong data-i18n="missionPoint3">Care becomes accessible</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="journey-section" id="how">
+        <div class="journey-heading reveal">
+          <p class="section-kicker" data-i18n="journeyKicker">
+            How JoyFund works
+          </p>
+          <h2 data-i18n="journeyTitle">From generosity to essential care.</h2>
+        </div>
+        <div class="journey-line" aria-label="Processus JoyFund">
+          <article class="journey-stage stage-one reveal">
+            <div>
+              <p class="stage-label" data-i18n="stage1Label">Identify</p>
+              <h3 data-i18n="stage1Title">A need becomes visible</h3>
+              <p data-i18n="stage1Text">
+                Social workers help assess eligibility and understand the
+                barrier to care.
+              </p>
+            </div>
+          </article>
+          <article class="journey-stage stage-two reveal">
+            <div>
+              <p class="stage-label" data-i18n="stage2Label">Verify</p>
+              <h3 data-i18n="stage2Title">The healthcare cost is confirmed</h3>
+              <p data-i18n="stage2Text">
+                Relevant needs are checked with participating facilities.
+              </p>
+            </div>
+          </article>
+          <article class="journey-stage stage-three reveal">
+            <div>
+              <p class="stage-label" data-i18n="stage3Label">Mobilise</p>
+              <h3 data-i18n="stage3Title">People contribute together</h3>
+              <p data-i18n="stage3Text">
+                Family, friends and communities support a specific need.
+              </p>
+            </div>
+          </article>
+          <article class="journey-stage stage-four reveal">
+            <div>
+              <p class="stage-label" data-i18n="stage4Label">Pay</p>
+              <h3 data-i18n="stage4Title">Support reaches the provider</h3>
+              <p data-i18n="stage4Text">
+                Approved costs are paid directly to the care provider where
+                applicable.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="campaign-section" id="campaigns">
+        <div class="campaign-header reveal">
+          <div>
+            <p class="section-kicker" data-i18n="campaignKicker">
+              Make care possible
+            </p>
+            <h2 class="animated-title" data-i18n="campaignTitle">
+              Support a need.<br />Follow the journey.
+            </h2>
+          </div>
+          <a
+            class="text-arrow"
+            href="#campaign-feature"
+            data-i18n="viewCampaigns"
+            >View all campaigns <span aria-hidden="true">→</span></a
+          >
+        </div>
+        <article class="campaign-feature reveal" id="campaign-feature">
+          <div class="campaign-feature-media">
+            <img
+              src="./joyfund-prototype-assets/images/healthcare/hospital-team.jpg"
+              alt="Équipe médicale dans un établissement de santé"
+            />
+            <span class="campaign-status" data-i18n="prototypeCampaign"
+              >Illustrative campaign</span
+            >
+          </div>
+          <div class="campaign-feature-copy">
+            <p class="campaign-meta" data-i18n="campaignMeta">
+              Yaoundé · Maternal care · 6 needs
+            </p>
+            <h3 data-i18n="campaignName">
+              Safer care for six mothers in the first weeks
+            </h3>
+            <p data-i18n="campaignText">
+              This prototype campaign brings together antenatal follow-up,
+              maternity travel and the cost of essential postpartum care.
+            </p>
+            <div
+              class="campaign-progress"
+              aria-label="Illustrative progress: 72 percent"
+            >
+              <span style="width: 72%"></span>
+            </div>
+            <div class="campaign-amounts">
+              <p>
+                <strong>1,440,000 XAF</strong
+                ><span data-i18n="raised">Illustrative amount raised</span>
+              </p>
+              <p>
+                <strong>2,000,000 XAF</strong
+                ><span data-i18n="target">Illustrative target</span>
+              </p>
+            </div>
+            <a
+              class="button button-primary"
+              href="#final-invitation"
+              data-i18n="supportThisNeed"
+              >Support this need</a
+            >
+          </div>
+        </article>
+        <div class="campaign-secondary">
+          <article class="campaign-tile reveal">
+            <img
+              src="./joyfund-prototype-assets/images/healthcare/medical-professional.jpg"
+              alt=""
+            />
+            <div>
+              <p data-i18n="campaignTile1Location">
+                Bafoussam · Family follow-up
+              </p>
+              <h3 data-i18n="campaignTile1Title">
+                Essential equipment for safer consultations
+              </h3>
+              <span data-i18n="illustrative">Illustrative</span>
+            </div>
+          </article>
+          <article class="campaign-tile reveal">
+            <img
+              src="./joyfund-prototype-assets/images/healthcare/elder-healthcare-support.jpg"
+              alt=""
+            />
+            <div>
+              <p data-i18n="campaignTile2Location">Douala · Last-mile access</p>
+              <h3 data-i18n="campaignTile2Title">
+                Transport for specialised maternal care
+              </h3>
+              <span data-i18n="illustrative">Illustrative</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="create-section" id="create">
+        <div class="create-photo reveal">
+          <img
+            src="./joyfund-prototype-assets/images/community-support/community-youth-support.jpg"
+            alt="Jeunes participants à une initiative communautaire"
+          />
+        </div>
+        <div class="create-copy reveal">
+          <p class="section-kicker" data-i18n="createKicker">
+            Create a JoyFund
+          </p>
+          <h2 data-i18n="createTitle">
+            Turn a meaningful moment into collective care.
+          </h2>
+          <p data-i18n="createText">
+            A birthday, wedding, community gathering or personal milestone can
+            become an opportunity to rally people around maternal and newborn
+            care.
+          </p>
+          <ol class="create-steps">
+            <li><p data-i18n="createStep1">Choose a meaningful occasion</p></li>
+            <li>
+              <p data-i18n="createStep2">Invite your family and network</p>
+            </li>
+            <li><p data-i18n="createStep3">Bring support closer to care</p></li>
+          </ol>
+          <a
+            class="button button-primary"
+            href="#final-invitation"
+            data-i18n="createAction"
+            >Start a JoyFund</a
+          >
+        </div>
+      </section>
+
+      <section class="community-section" id="community">
+        <div class="community-intro reveal">
+          <p class="section-kicker" data-i18n="communityKicker">
+            Care is a collective effort
+          </p>
+          <h2 data-i18n="communityTitle">One circle. Many ways to care.</h2>
+        </div>
+        <div class="community-canvas">
+          <img
+            class="community-main"
+            src="./joyfund-prototype-assets/images/community-support/volunteer-hands-together.jpg"
+            alt="Communauté participant à une action collective"
+          />
+          <article class="community-note community-note-one reveal">
+            <span data-i18n="communityRole1">Donors</span>
+            <p data-i18n="communityText1">
+              Bring financial support to a verified need.
+            </p>
+          </article>
+          <article class="community-note community-note-two reveal">
+            <span data-i18n="communityRole2">Frontline participants</span>
+            <p data-i18n="communityText2">
+              Help identify needs and stay close to the journey.
+            </p>
+          </article>
+          <article class="community-note community-note-three reveal">
+            <span data-i18n="communityRole3">Care facilities</span>
+            <p data-i18n="communityText3">
+              Verify essential costs and provide care.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="trust-section" id="trust">
+        <div class="trust-copy reveal">
+          <p class="section-kicker" data-i18n="trustKicker">
+            Giving with confidence
+          </p>
+          <h2 data-i18n="trustTitle">Trust is built into the journey.</h2>
+          <p data-i18n="trustIntro">
+            JoyFund is designed around clear checks, responsible use of support
+            and direct relationships with healthcare providers where applicable.
+          </p>
+          <div class="trust-list">
+            <article><h3 data-i18n="trust1">Needs are assessed</h3></article>
+            <article><h3 data-i18n="trust2">Costs are verified</h3></article>
+            <article>
+              <h3 data-i18n="trust3">Funds support care, not cash</h3>
+            </article>
+            <article>
+              <h3 data-i18n="trust4">Payments are documented</h3>
+            </article>
+          </div>
+        </div>
+        <div class="trust-media reveal">
+          <img
+            src="./joyfund-prototype-assets/images/healthcare/stethoscope-medical-care.jpg"
+            alt="Équipement médical utilisé dans un cadre de soins"
+          />
+          <blockquote data-i18n="trustQuote">
+            The point is not simply to collect support. It is to make the
+            support useful, verified and traceable.
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="impact-section" id="impact">
+        <div class="impact-heading reveal">
+          <p class="section-kicker" data-i18n="impactKicker">
+            Every contribution matters
+          </p>
+          <h2 data-i18n="impactTitle">
+            Impact is not a headline. It is a chain of responsibility.
+          </h2>
+        </div>
+        <div class="impact-model">
+          <article class="reveal">
+            <h3 data-i18n="impact1Title">Documented need</h3>
+            <p data-i18n="impact1Text">
+              Understand what barrier is preventing access to care.
+            </p>
+          </article>
+          <article class="reveal">
+            <h3 data-i18n="impact2Title">Verified cost</h3>
+            <p data-i18n="impact2Text">
+              Confirm the relevant healthcare expense with the facility.
+            </p>
+          </article>
+          <article class="reveal">
+            <h3 data-i18n="impact3Title">Responsible payment</h3>
+            <p data-i18n="impact3Text">
+              Direct support to a participating provider where applicable.
+            </p>
+          </article>
+          <article class="reveal">
+            <h3 data-i18n="impact4Title">Follow-up</h3>
+            <p data-i18n="impact4Text">
+              Trace the support and learn what the model makes possible.
+            </p>
+          </article>
+        </div>
+        <p class="impact-note" data-i18n="impactNote">
+          This prototype does not present verified impact totals or beneficiary
+          outcomes.
+        </p>
+      </section>
+
+      <section class="stories-section" id="stories">
+        <div class="stories-intro reveal">
+          <p class="section-kicker" data-i18n="storiesKicker">
+            Stories that move us
+          </p>
+          <h2 data-i18n="storiesTitle">
+            Behind every contribution, a human moment.
+          </h2>
+          <p data-i18n="storiesIntro">
+            Storytelling in this prototype is illustrative. It is designed to
+            show the tone of future authorized narratives, not to represent real
+            people or outcomes.
+          </p>
+        </div>
+        <div class="stories-feed">
+          <article class="story-featured reveal">
+            <img
+              src="./joyfund-prototype-assets/images/healthcare/doctor-clinic-consultation.jpg"
+              alt="Illustration prototype d'une consultation médicale"
+            />
+            <div>
+              <p data-i18n="story1Meta">Illustrative story · Access to care</p>
+              <h3 data-i18n="story1Title">
+                A shorter journey between home and a health facility
+              </h3>
+              <a href="./stories/index.html#story-access" data-i18n="readStory">Read the story →</a>
+            </div>
+          </article>
+          <article class="story-row reveal">
+            <img
+              src="./joyfund-prototype-assets/images/community-support/team-community-planning.jpg"
+              alt=""
+            />
+            <div>
+              <p data-i18n="story2Meta">Illustrative story · Community</p>
+              <h3 data-i18n="story2Title">
+                How a local circle turns care into a shared commitment
+              </h3>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="articles-section" id="articles">
+        <div class="articles-heading reveal">
+          <p class="section-kicker" data-i18n="articlesKicker">
+            Knowledge, perspectives & updates
+          </p>
+          <h2 data-i18n="articlesTitle">The JoyFund journal</h2>
+        </div>
+        <div class="articles-layout">
+          <article class="featured-article reveal">
+            <img
+              src="./joyfund-prototype-assets/images/education/children-learning-classroom.jpg"
+              alt="Enfants dans un environnement scolaire"
+            />
+            <div class="article-body">
+              <p class="article-meta" data-i18n="articleMeta">
+                Maternal health · 6 min read
+              </p>
+              <h3 data-i18n="articleTitle">
+                Why access to care is also a question of cost, distance and
+                trust
+              </h3>
+              <p data-i18n="articleText">
+                Understanding the practical barriers that can shape a mother's
+                path to essential services, and why verification and follow-up
+                matter.
+              </p>
+              <a class="text-arrow" href="./journal/index.html#article-access" data-i18n="readArticle"
+                >Read article <span>→</span></a
+              >
+            </div>
+          </article>
+          <aside class="articles-aside">
+            <p class="aside-label" data-i18n="recentUpdates">Recent updates</p>
+            <article class="aside-item reveal">
+              <span data-i18n="asideCategory1">Model</span>
+              <a href="./journal/index.html#article-accountability"><h3 data-i18n="asideTitle1">
+                How direct provider payments strengthen accountability
+              </h3></a>
+            </article>
+            <article class="aside-item reveal">
+              <span data-i18n="asideCategory2">Community</span>
+              <a href="./journal/index.html#article-community"><h3 data-i18n="asideTitle2">
+                Celebrations that become opportunities for care
+              </h3></a>
+            </article>
+            <article class="aside-item reveal">
+              <span data-i18n="asideCategory3">Guidance</span>
+              <a href="./journal/index.html#article-guidance"><h3 data-i18n="asideTitle3">
+                What to know before supporting a campaign
+              </h3></a>
+            </article>
+          </aside>
+        </div>
+        <a class="text-arrow journal-home-link" href="./journal/index.html" data-i18n="journalHomeLink">Explore the journal <span>→</span></a>
+      </section>
+
+      <section class="faq-section" id="faq">
+        <div class="faq-heading reveal">
+          <p class="section-kicker" data-i18n="faqKicker">
+            Questions worth answering
+          </p>
+          <h2 data-i18n="faqTitle">Clear answers before you begin.</h2>
+          <p data-i18n="faqIntro">
+            Everything you need to understand before supporting or creating a
+            JoyFund.
+          </p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary data-i18n="faq1Question">
+              Who can receive JoyFund support?
+            </summary>
+            <p data-i18n="faq1Answer">
+              JoyFund focuses on vulnerable pregnant women and newborns facing
+              verified financial or access barriers, subject to eligibility and
+              available resources.
+            </p>
+          </details>
+          <details>
+            <summary data-i18n="faq2Question">
+              How are healthcare costs verified?
+            </summary>
+            <p data-i18n="faq2Answer">
+              Relevant costs are intended to be confirmed with participating
+              healthcare facilities before support is used. Verification
+              requirements vary by care need and provider.
+            </p>
+          </details>
+          <details>
+            <summary data-i18n="faq3Question">
+              Is an account required to donate?
+            </summary>
+            <p data-i18n="faq3Answer">
+              No. A public guest donation journey should allow a visitor to
+              contribute without creating an account. Account creation remains
+              optional.
+            </p>
+          </details>
+          <details>
+            <summary data-i18n="faq4Question">
+              Can I create a JoyFund for a celebration?
+            </summary>
+            <p data-i18n="faq4Answer">
+              Yes, the intended model allows family, friends and communities to
+              mobilise support around meaningful moments. Available campaign
+              creation capabilities remain subject to confirmation.
+            </p>
+          </details>
+          <details>
+            <summary data-i18n="faq5Question">
+              Are payments made to families?
+            </summary>
+            <p data-i18n="faq5Answer">
+              No. The operating model directs support to participating providers
+              for verified healthcare costs where applicable. It does not
+              substitute cash for care.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="final-section" id="final-invitation">
+        <img
+          src="./joyfund-prototype-assets/images/general/supportive-human-connection.jpg"
+          alt="Illustration d'une relation humaine de soutien"
+        />
+        <div class="final-wash"></div>
+        <div class="final-copy reveal">
+          <p class="section-kicker" data-i18n="finalKicker">
+            Your joy can become someone’s hope
+          </p>
+          <h2 class="animated-title" data-i18n="finalTitle">
+            Stand with a mother. Move care closer.
+          </h2>
+          <p data-i18n="finalText">
+            Your next contribution can support a need that has been identified,
+            verified and prepared for care.
+          </p>
+          <div class="final-actions">
+            <a
+              class="button button-accent"
+              href="#campaigns"
+              data-i18n="supportMother"
+              >Support a Mother</a
+            >
+            <a
+              class="button button-outline-light"
+              href="#create"
+              data-i18n="createAction"
+              >Create a JoyFund</a
+            >
+          </div>
+        </div>
+        <p class="final-signature" data-i18n="signature">
+          Your Joy Saves Lives.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img
+            src="./joyfund-design-system/14-assets/logos/joyfund-logo.png"
+            alt="JoyFund"
+          />
+          <p data-i18n="footerTagline">
+            Community-powered support for maternal and newborn health in
+            Cameroon.
+          </p>
+          <p class="footer-prototype" data-i18n="prototypeNotice">
+            Prototype interface · Campaigns and payment states are illustrative.
+          </p>
+        </div>
+        <nav class="footer-column" aria-label="Navigation Découvrir">
+          <h3 data-i18n="footerDiscover">Discover</h3>
+          <a href="./index.html" data-i18n="navHome">Home</a>
+          <a href="./mission/index.html" data-i18n="navMission">Our mission</a>
+          <a href="./campaigns/index.html" data-i18n="navCampaigns">Campaigns</a>
+          <a href="#how" data-i18n="footerHow">How it works</a>
+          <a href="#impact" data-i18n="footerImpact">Impact model</a>
+        </nav>
+        <nav class="footer-column" aria-label="Navigation Participer">
+          <h3 data-i18n="footerParticipate">Participate</h3>
+          <a href="./campaigns/index.html" data-i18n="supportMother">Support a mother</a>
+          <a href="#create" data-i18n="createAction">Create a JoyFund</a>
+          <a href="./help/index.html#contributions" data-i18n="footerGiving">Giving responsibly</a>
+          <a href="./stories/index.html" data-i18n="navStories">Stories</a>
+        </nav>
+        <nav class="footer-column" aria-label="Navigation JoyFund">
+          <h3>JoyFund</h3>
+          <a href="./about/index.html" data-i18n="navAbout">About</a>
+          <a href="./help/index.html" data-i18n="navHelp">Help Center</a>
+          <a href="#trust" data-i18n="footerFacilities">Partner facilities</a>
+          <a href="./journal/index.html" data-i18n="navJournal">The journal</a>
+          <a href="./help/index.html#contact" data-i18n="footerContact">Contact</a>
+        </nav>
+        <nav class="footer-column" aria-label="Navigation Informations">
+          <h3 data-i18n="footerInformation">Information</h3>
+          <a href="#footer" data-i18n="privacy">Privacy</a>
+          <a href="#footer" data-i18n="terms">Terms of use</a>
+          <a href="#footer" data-i18n="paymentSafety">Payment safety</a>
+          <button class="footer-language" id="footer-language" type="button">
+            FR / EN
+          </button>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 JoyFund</p>
+        <p data-i18n="footerRights">All rights reserved · Prototype</p>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
