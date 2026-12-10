@@ -23,11 +23,11 @@
       signature: "Your Joy Saves Lives.",
       verifiedSupport: "Soutien vérifié",
       verifiedDetail: "Besoin confirmé auprès des structures partenaires",
-      missionKicker: "Chaque mère mérite un début sûr",
+      missionKicker: "Chaque femme enceinte mérite des soins appropriés.",
       missionTitle:
-        "Une naissance difficile ne devrait jamais dépendre de la distance ou du coût.",
+        "La vie d'une femme enceinte ne devrait pas dépendre de sa situation financière.",
       missionLede:
-        "La grossesse porte la joie, mais aussi des décisions parfois incertaines. Lorsqu’à cela s’ajoutent les contraintes financières ou la distance aux soins, l’accès à l’essentiel peut devenir plus difficile.",
+        "La grossesse porte la joie, mais aussi de l'incertitude. Elle appelle a des décisions pragmatiques. Lorsqu’à cela s’ajoutent les contraintes financières ou l'acces aux soins, la joie de la grossesse peut se changer en stresse. Joyfund est conçu pour aider les femmes enceintes en mobilisant les communautés locales pour repondre à ces défis.",
       missionPoint1: "Un besoin est identifié",
       missionPoint2: "Une communauté répond",
       missionPoint3: "Les soins deviennent accessibles",
@@ -192,11 +192,11 @@
       signature: "Your Joy Saves Lives.",
       verifiedSupport: "Verified support",
       verifiedDetail: "Needs confirmed with partner facilities",
-      missionKicker: "Every mother deserves a safe beginning",
+      missionKicker: "Every pregnant woman deserves proper care.",
       missionTitle:
-        "A difficult beginning should never be determined by distance or cost.",
+        "A pregnant woman's life shouldn't be at risk due to lack of access to care.",
       missionLede:
-        "Pregnancy can bring joy, uncertainty and practical decisions. When financial pressure or distance to care is added, essential support can become harder to reach.",
+        "Pregnancy brings joy, but also uncertainty as well as the need for practical decisions. When financial pressure or access to care is added, the joy of pregnancy can become a source of stress and risk. JoyFund is designed to help pregnant women by working with local communities to respond to these challenges.",
       missionPoint1: "A need is identified",
       missionPoint2: "A community responds",
       missionPoint3: "Care becomes accessible",
@@ -367,9 +367,9 @@
     campaignPageKicker: "Découvrir",
     campaignPageTitle: "Des besoins de soins, des réponses collectives.",
     campaignPageIntro:
-      "Parcourez les campagnes et découvrez les besoins présentés. Les exemples ci-dessous sont fictifs et ne sont reliés à aucun paiement.",
+      "Parcourez des exemples fictifs de campagnes. Les parcours accessibles depuis les cartes sont des démonstrations uniquement : aucun besoin réel ni paiement n’est présenté.",
     campaignPrototypeNotice:
-      "Campagnes, montants, statuts et progression illustratifs — aucune campagne en direct.",
+      "Campagnes, montants, statuts et progression illustratifs — aucun besoin réel ni paiement.",
     campaignResultsHeading: "Parcourir les campagnes",
     campaignSearchLabel: "Rechercher une campagne",
     campaignSearchPlaceholder: "Titre ou mots-clés",
@@ -402,7 +402,7 @@
     campaignNext: "Suivant",
     campaignPageOf: "Page {page} sur {total}",
     campaignDetailPlaceholder:
-      "Les pages de détail et le parcours de contribution ne font pas partie de ce prototype. Aucun paiement n’est effectué depuis cette page.",
+      "Les cartes actives ouvrent un parcours de don de démonstration. Aucun besoin réel n’est financé et aucun paiement n’est effectué.",
     campaignExample: "Exemple illustratif",
     campaignImageAlt:
       "Photographie illustrative sans lien avec une campagne réelle",
@@ -410,6 +410,7 @@
     campaignGoalLabel: "Objectif illustratif",
     campaignProgressLabel: "Progression illustrative : {progress} %",
     campaignDetailLink: "Détails · aperçu prototype",
+    campaignDonationDemo: "Explorer la démo de don",
     demoCamp1Title: "Un accompagnement de santé maternelle plus proche",
     demoCamp1Text:
       "Exemple fictif d’une campagne autour de besoins de suivi et d’accès aux soins.",
@@ -470,6 +471,9 @@
     missionPreviousPage: "Page précédente du récit",
     missionNextPage: "Page suivante du récit",
     missionProgressLabel: "Progression du récit",
+    missionNarrativeProgressBar: "Progression des pages du récit",
+    missionJourneyProgressBar: "Progression de la mission",
+    missionPlanProgressBar: "Progression du plan triennal",
     missionJourneyKicker: "Une solidarité qui devient un parcours de soins",
     missionJourneyTitle: "Notre mission, notre vision",
     missionStageNavigationLabel: "Étapes de la mission",
@@ -631,9 +635,9 @@
     campaignPageKicker: "Discover",
     campaignPageTitle: "Care needs. Community responses.",
     campaignPageIntro:
-      "Browse the campaigns and the needs they describe. The examples below are fictional and are not connected to payments.",
+      "Browse fictional campaign examples. Journeys opened from the cards are demonstrations only: no real need or payment is represented.",
     campaignPrototypeNotice:
-      "Campaigns, amounts, statuses and progress are illustrative — no live campaigns are connected.",
+      "Campaigns, amounts, statuses and progress are illustrative — no real needs or payments.",
     campaignResultsHeading: "Browse campaigns",
     campaignSearchLabel: "Search campaigns",
     campaignSearchPlaceholder: "Title or keywords",
@@ -664,13 +668,14 @@
     campaignNext: "Next",
     campaignPageOf: "Page {page} of {total}",
     campaignDetailPlaceholder:
-      "Campaign detail pages and contribution journeys are not part of this prototype. No payment is made from this page.",
+      "Active cards open a donation-flow demonstration. No real need is funded and no payment is processed.",
     campaignExample: "Illustrative example",
     campaignImageAlt: "Illustrative photograph unrelated to a real campaign",
     campaignRaisedLabel: "Illustrative amount raised",
     campaignGoalLabel: "Illustrative target",
     campaignProgressLabel: "Illustrative progress: {progress}%",
     campaignDetailLink: "Details · prototype preview",
+    campaignDonationDemo: "Explore donation demo",
     demoCamp1Title: "Bringing maternal care support closer",
     demoCamp1Text:
       "Fictional example of a campaign about follow-up and access to care.",
@@ -730,6 +735,9 @@
     missionPreviousPage: "Previous narrative page",
     missionNextPage: "Next narrative page",
     missionProgressLabel: "Narrative progress",
+    missionNarrativeProgressBar: "Narrative page progress",
+    missionJourneyProgressBar: "Mission story progress",
+    missionPlanProgressBar: "Three-year plan progress",
     missionJourneyKicker: "Turning solidarity into a pathway to care",
     missionJourneyTitle: "Our Mission & Vision",
     missionStageNavigationLabel: "Mission stages",
@@ -926,18 +934,401 @@
       "These topics are prototype concepts. No article is currently represented as published.",
   });
 
+  Object.assign(copy.fr, {
+    heroDonationCta: "Faire un don",
+    heroCampaignCta: "Explorer les campagnes",
+    fundraisingKicker: "Trois voies, un même engagement",
+    fundraisingTitle: "La solidarité peut prendre plusieurs formes.",
+    fundraisingNavLabel: "Modèles de mobilisation",
+    celebrationPhotoAlt:
+      "Photographie illustrative de personnes réunies en communauté",
+    fundraisingIntro:
+      "JoyFund explore des façons complémentaires de mobiliser les communautés autour des soins maternels et néonataux. Ces modèles sont présentés ici comme des initiatives en développement, pas comme des résultats déjà obtenus.",
+    fundraisingModel01: "Impact Celebration",
+    fundraisingModel02: "Impact Sports",
+    fundraisingModel03: "Share a Drink",
+    fundraisingExplore: "Découvrir le modèle",
+    createKicker: "Modèle 01 · Impact Celebration",
+    createTitle: "Un moment important peut devenir un élan collectif.",
+    createText:
+      "Un anniversaire, un mariage, une rencontre communautaire ou une étape personnelle peut inspirer vos proches à soutenir les soins maternels et néonataux.",
+    createStep1: "Choisir une occasion qui compte",
+    createStep2: "Inviter ses proches à participer",
+    createStep3: "Mobiliser un soutien autour des soins",
+    celebrationFormHeading: "Préparer un aperçu d’invitation",
+    celebrationOccasionLabel: "Nom de l’occasion",
+    celebrationOccasionPlaceholder: "Ex. : anniversaire de famille",
+    celebrationTypeLabel: "Type d’occasion",
+    celebrationTypeBirthday: "Anniversaire",
+    celebrationTypeWedding: "Mariage",
+    celebrationTypeGathering: "Rencontre communautaire",
+    celebrationTypeMilestone: "Étape personnelle",
+    celebrationPreviewButton: "Prévisualiser l’invitation",
+    celebrationPreviewTitle: "Votre texte d’invitation",
+    celebrationInvitationLabel: "Aperçu modifiable",
+    celebrationDraftLinkLabel: "Lien de démonstration · non publié",
+    celebrationDraftLinkText: "Ouvrir l’aperçu",
+    celebrationInviteTemplate:
+      "Pour {occasion} ({type}), je souhaite réunir notre entourage afin de soutenir l’accès aux soins maternels et néonataux. Découvrez comment participer à cette initiative communautaire.\n\nAperçu de démonstration non publié : {link}",
+    celebrationCopyButton: "Copier le texte",
+    celebrationCopySuccess: "Texte copié.",
+    celebrationCopyUnavailable:
+      "La copie automatique n’est pas disponible. Le texte est sélectionné : copiez-le manuellement.",
+    celebrationTrackingNote:
+      "Aucune campagne n’est créée ni publiée dans cette maquette. Les contributions et leur suivi nécessitent une campagne active et des données vérifiées.",
+    impactSportsKicker: "Modèle 02 · Impact Sports",
+    impactSportsTitle: "Faire du mouvement un point de ralliement.",
+    impactSportsIntro:
+      "Des activités sportives pourraient rassembler des participants autour de la santé maternelle et néonatale. Les formats ci-dessous sont des pistes de planification, pas des événements confirmés.",
+    padelTitle: "Padel for Health",
+    padelText:
+      "Des rencontres de padel envisagées comme un moyen de fédérer des communautés autour de l’accès aux soins.",
+    cyclingTitle: "Cyclisme · ambition internationale",
+    cyclingDate: "Date envisagée : 3 juin 2027",
+    cyclingDuration: "Format envisagé : 3 à 5 jours",
+    cyclingAmbition:
+      "Ambition de planification : mobiliser des participants dans au moins 60 pays. Cette portée n’est ni confirmée ni atteinte.",
+    runningTitle: "Course et marathon",
+    runningText:
+      "Des formats de course ouverts aux amateurs pourraient offrir un autre point de rencontre et de mobilisation.",
+    sportsSupportCta: "Explorer le don de démonstration",
+    shareDrinkKicker: "Modèle 03 · Share a Drink",
+    shareDrinkTitle: "Un geste ponctuel, répété à son propre rythme.",
+    shareDrinkIntro:
+      "Share a Drink propose un don ponctuel suggéré d’au moins 500 XAF. Les participants sont encouragés à contribuer au moins une fois par mois, sans abonnement ni prélèvement automatique.",
+    shareDrinkMinimumLabel: "Don ponctuel suggéré",
+    shareDrinkAmountAria:
+      "Montant minimum suggéré pour un don ponctuel : 500 XAF",
+    shareDrinkMonthlyLabel: "Un geste par mois, si vous le souhaitez",
+    shareDrinkScenarioLabel:
+      "Explorez un scénario illustratif, calculé au minimum suggéré de 500 XAF par personne.",
+    shareDrinkPeople: "{count} personnes",
+    shareDrinkScenarioResult:
+      "{count} dons ponctuels de 500 XAF représenteraient {total} XAF au total. Scénario illustratif, pas une collecte réelle.",
+    shareDrinkDisclaimer:
+      "Aucun montant n’est collecté par cet aperçu. Il ne représente ni un résultat ni une promesse d’impact.",
+    shareDrinkCta: "Faire un don ponctuel Share a Drink",
+    donationTitle: "Faire un don",
+    donationDescription:
+      "Parcourez une maquette du parcours de don JoyFund. Aucun paiement réel n’est traité.",
+    donationBack: "Retour à JoyFund",
+    donationKicker: "Parcours de don · Prototype",
+    donationHeading: "Votre geste, en quatre étapes.",
+    donationIntro:
+      "Aucun compte n’est requis. Les valeurs restent dans votre navigateur et ne sont ni envoyées ni enregistrées. Aucun paiement réel n’est exécuté.",
+    donationContextLabel: "Votre destination",
+    donationContextGeneral: "Soutien général aux soins maternels et néonataux",
+    donationContextCelebration: "Initiative Impact Celebration",
+    donationContextSports: "Initiative Impact Sports",
+    donationContextDrink: "Initiative Share a Drink",
+    donationCelebrationPreview:
+      "Aperçu d’invitation « {occasion} » · {type} · non publié",
+    donationContextCampaign: "Exemple de campagne · prototype uniquement",
+    donationContextUnknownCampaign:
+      "Campagne indisponible · exemple non reconnu",
+    donationUnavailableHeading: "Cette campagne n’est pas disponible.",
+    donationUnavailableBody:
+      "L’identifiant de campagne est inconnu ou la campagne n’est pas ouverte dans cette maquette. Aucun don ne peut être simulé dans ce contexte.",
+    donationUnavailableUnknown: "Identifiant de campagne non reconnu.",
+    donationUnavailableNotOpen: "Cette campagne exemple n’est pas ouverte.",
+    donationUnavailableNotOpenBody:
+      "Cette campagne illustrative n’accepte pas de dons dans la maquette. Aucun don ne peut être simulé dans ce contexte.",
+    donationFooterInformation: "Informations et confidentialité",
+    skipToContent: "Aller au contenu",
+    donationStep1: "Contribution",
+    donationStep2: "Informations",
+    donationStep3: "Paiement",
+    donationStep4: "État",
+    donationStepProgress: "Étape {current} sur {total}",
+    donationProgressLabel: "Étapes du don",
+    donationFrequencyLegend: "Type de contribution",
+    donationAmountLabel: "Montant du don",
+    donationAmountHelp:
+      "Saisissez un montant en XAF. Aucun montant ne sera débité.",
+    donationAmountError: "Saisissez un montant entier valide en XAF.",
+    donationDrinkMinimumError:
+      "Le montant ponctuel Share a Drink doit être d’au moins 500 XAF.",
+    donationOneTime: "Don ponctuel",
+    donationWeekly: "Récurrent chaque semaine · démonstration",
+    donationWeeklyNote:
+      "Les paiements récurrents ne sont pas configurés. Ce choix illustre uniquement l’interface : aucun prélèvement futur ne sera planifié.",
+    donationDrinkFrequencyNote:
+      "Share a Drink reste un don ponctuel. Aucun abonnement ni prélèvement mensuel n’est proposé.",
+    donationNoAccount:
+      "Aucun compte ni profil n’est créé. Les valeurs saisies ne sont pas envoyées ni enregistrées.",
+    donationContinue: "Continuer",
+    donationBackStep: "Retour",
+    donationDonorHeading: "Comment souhaitez-vous être associé(e) ?",
+    donationDonorIntro:
+      "Votre affiliation communautaire et votre choix d’affichage sont indépendants. Vous pouvez sélectionner plusieurs communautés.",
+    donationCommunityLegend: "Communauté(s) à associer",
+    donationCommunityIndividual: "Individuel / général",
+    donationCommunityDiaspora: "Diaspora",
+    donationCommunityFaith: "Groupe confessionnel (sans précision)",
+    donationCommunityCorporate: "Communauté d’entreprise",
+    donationCommunityAlumni: "Communauté d’anciens élèves",
+    donationCommunityNone: "Aucune communauté sélectionnée",
+    donationVisibilityLegend: "Visibilité publique du nom",
+    donationAnonymous: "Rester anonyme",
+    donationNamed: "Afficher mon nom",
+    donationDisplayName: "Nom à afficher",
+    donationDisplayNamePlaceholder: "Votre nom",
+    donationDisplayNameHelp:
+      "Ce choix de prototype ne publie rien. Un vrai affichage nécessiterait votre consentement et une plateforme active.",
+    donationPrivacyNote:
+      "L’affiliation est facultative et indépendante du nom public. Aucun détail de religion ni autre donnée sensible n’est demandé; rien n’est publié ni enregistré dans cette maquette.",
+    donationPaymentHeading: "Choisir un moyen de paiement de démonstration",
+    donationPaymentIntro:
+      "Ces options servent uniquement à explorer la maquette. Elles ne confirment pas la disponibilité chez CamPay.",
+    donationPaymentMethodLegend: "Moyen de paiement",
+    donationPaymentSelectError:
+      "Choisissez un moyen de paiement de démonstration pour continuer.",
+    donationMethodMtn: "MTN Mobile Money · exemple",
+    donationMethodOrange: "Orange Money · exemple",
+    donationMethodCard: "Carte bancaire · exemple",
+    donationProviderNote:
+      "Aucun moyen de paiement n’est connecté. Ne saisissez pas de numéro de téléphone, de carte ou de code secret.",
+    donationSummaryHeading: "Récapitulatif",
+    donationSummaryAmount: "Montant",
+    donationSummaryFrequency: "Fréquence",
+    donationSummaryCommunity: "Communauté(s)",
+    donationSummaryVisibility: "Affichage",
+    donationStartSimulation: "Lancer la simulation",
+    donationSimulationLabel:
+      "Simulation uniquement · aucun paiement ne sera exécuté.",
+    donationOutcomeHeading: "Choisir une réponse fictive du prestataire",
+    donationOutcomeIntro:
+      "Cette étape ne contacte aucun prestataire. Choisissez un état pour explorer les écrans de la maquette.",
+    donationOutcomeSuccess: "Simuler une réponse « réussie »",
+    donationOutcomePending: "Simuler une réponse « en attente »",
+    donationOutcomeFailure: "Simuler une réponse « échouée »",
+    donationOutcomeCancelled: "Simuler une réponse « annulée »",
+    donationOutcomeUncertain: "Simuler un résultat incertain",
+    donationResultHeading: "État simulé · aucun paiement réel",
+    donationResultSuccess:
+      "Réponse simulée : réussite. Aucun paiement n’a été exécuté, aucun don n’a été reçu et aucun reçu n’est émis.",
+    donationResultPending:
+      "Réponse simulée : en attente. Aucun paiement réel n’a été vérifié. Ne relancez pas un paiement réel depuis cette maquette.",
+    donationResultFailure:
+      "Réponse simulée : échec. Aucun paiement n’a été exécuté. Un nouvel essai n’est montré qu’à titre de démonstration.",
+    donationResultCancelled:
+      "Réponse simulée : annulation. Aucun paiement n’a été exécuté.",
+    donationResultUncertain:
+      "Réponse simulée : résultat incertain. Aucun paiement réel n’a été vérifié. Ne tentez pas un second paiement réel.",
+    donationCheckStatus: "Simuler une nouvelle vérification",
+    donationStatusStillUnconfirmed:
+      "État toujours non confirmé dans cette maquette. Aucun service de vérification n’est connecté.",
+    donationRetrySimulation: "Recommencer la démonstration",
+    donationReturn: "Retour à JoyFund",
+    donationBrowseCampaigns: "Voir les campagnes illustratives",
+    donationCampaignExample:
+      "Les campagnes affichées sont des exemples de prototype, pas des besoins ouverts à la contribution.",
+  });
+
+  Object.assign(copy.en, {
+    heroDonationCta: "Donate",
+    heroCampaignCta: "Explore campaigns",
+    fundraisingKicker: "Three pathways, one shared purpose",
+    fundraisingTitle: "Solidarity can take many forms.",
+    fundraisingNavLabel: "Fundraising models",
+    celebrationPhotoAlt:
+      "Illustrative photograph of people gathered as a community",
+    fundraisingIntro:
+      "JoyFund is exploring complementary ways to bring communities together around maternal and newborn care. These models are presented as initiatives in development, not as achieved results.",
+    fundraisingModel01: "Impact Celebration",
+    fundraisingModel02: "Impact Sports",
+    fundraisingModel03: "Share a Drink",
+    fundraisingExplore: "Explore the model",
+    createKicker: "Model 01 · Impact Celebration",
+    createTitle: "A meaningful moment can bring people together.",
+    createText:
+      "A birthday, wedding, community gathering or personal milestone can invite the people around you to support maternal and newborn care.",
+    createStep1: "Choose an occasion that matters",
+    createStep2: "Invite family and friends to take part",
+    createStep3: "Mobilize support around care",
+    celebrationFormHeading: "Prepare an invitation preview",
+    celebrationOccasionLabel: "Name the occasion",
+    celebrationOccasionPlaceholder: "e.g. A family birthday",
+    celebrationTypeLabel: "Occasion type",
+    celebrationTypeBirthday: "Birthday",
+    celebrationTypeWedding: "Wedding",
+    celebrationTypeGathering: "Community gathering",
+    celebrationTypeMilestone: "Personal milestone",
+    celebrationPreviewButton: "Preview invitation",
+    celebrationPreviewTitle: "Your invitation text",
+    celebrationInvitationLabel: "Editable preview",
+    celebrationDraftLinkLabel: "Demo link · unpublished",
+    celebrationDraftLinkText: "Open draft preview",
+    celebrationInviteTemplate:
+      "For {occasion} ({type}), I’d like to bring our community together to support access to maternal and newborn care. Explore how to take part in this community initiative.\n\nUnpublished demo preview: {link}",
+    celebrationCopyButton: "Copy text",
+    celebrationCopySuccess: "Text copied.",
+    celebrationCopyUnavailable:
+      "Automatic copying is unavailable. The text is selected so you can copy it manually.",
+    celebrationTrackingNote:
+      "This prototype does not create or publish a campaign. Contributions and tracking require an active campaign and verified data.",
+    impactSportsKicker: "Model 02 · Impact Sports",
+    impactSportsTitle: "Bring people together through movement.",
+    impactSportsIntro:
+      "Sporting activities could bring participants together around maternal and newborn health. The formats below are planning ideas, not confirmed events.",
+    padelTitle: "Padel for Health",
+    padelText:
+      "Proposed padel gatherings as one way to bring communities together around access to care.",
+    cyclingTitle: "Cycling · an international ambition",
+    cyclingDate: "Proposed date: 3 June 2027",
+    cyclingDuration: "Proposed format: 3 to 5 days",
+    cyclingAmbition:
+      "Planning ambition: engage participants in at least 60 countries. This reach is neither confirmed nor achieved.",
+    runningTitle: "Running and marathons",
+    runningText:
+      "Amateur running formats could offer another way to connect people and mobilize support.",
+    sportsSupportCta: "Explore the donation demo",
+    shareDrinkKicker: "Model 03 · Share a Drink",
+    shareDrinkTitle: "A one-time gesture, repeated at your own pace.",
+    shareDrinkIntro:
+      "Share a Drink suggests a one-time contribution of at least 500 XAF. Participants are encouraged to contribute at least once a month, with no subscription or automatic collection.",
+    shareDrinkMinimumLabel: "Suggested one-time contribution",
+    shareDrinkAmountAria: "Suggested minimum one-time contribution: 500 XAF",
+    shareDrinkMonthlyLabel: "A gesture each month, if you choose",
+    shareDrinkScenarioLabel:
+      "Explore an illustrative scenario calculated at the suggested minimum of 500 XAF per person.",
+    shareDrinkPeople: "{count} people",
+    shareDrinkScenarioResult:
+      "{count} one-time contributions of 500 XAF would represent {total} XAF in total. Illustrative scenario, not an actual collection.",
+    shareDrinkDisclaimer:
+      "This preview collects no money. It represents neither an outcome nor a promise of impact.",
+    shareDrinkCta: "Make a one-time Share a Drink contribution",
+    donationTitle: "Make a donation",
+    donationDescription:
+      "Explore a JoyFund donation-flow prototype. No real payment is processed.",
+    donationBack: "Back to JoyFund",
+    donationKicker: "Donation journey · Prototype",
+    donationHeading: "Your contribution, in four steps.",
+    donationIntro:
+      "No account is required. Values stay in your browser and are not sent or saved. No real payment is processed.",
+    donationContextLabel: "Your destination",
+    donationContextGeneral: "General support for maternal and newborn care",
+    donationContextCelebration: "Impact Celebration initiative",
+    donationContextSports: "Impact Sports initiative",
+    donationContextDrink: "Share a Drink initiative",
+    donationCelebrationPreview:
+      "Invitation preview “{occasion}” · {type} · unpublished",
+    donationContextCampaign: "Campaign example · prototype only",
+    donationContextUnknownCampaign:
+      "Campaign unavailable · unrecognized example",
+    donationUnavailableHeading: "This campaign is unavailable.",
+    donationUnavailableBody:
+      "The campaign ID is unknown or the campaign is not open in this prototype. No donation can be simulated in this context.",
+    donationUnavailableUnknown: "Campaign ID not recognized.",
+    donationUnavailableNotOpen: "This campaign example is not open.",
+    donationUnavailableNotOpenBody:
+      "This illustrative campaign is not accepting donations in the prototype. No donation can be simulated in this context.",
+    donationFooterInformation: "Information and privacy",
+    skipToContent: "Skip to content",
+    donationStep1: "Contribution",
+    donationStep2: "Details",
+    donationStep3: "Payment",
+    donationStep4: "Status",
+    donationStepProgress: "Step {current} of {total}",
+    donationProgressLabel: "Donation steps",
+    donationFrequencyLegend: "Contribution type",
+    donationAmountLabel: "Contribution amount",
+    donationAmountHelp: "Enter an amount in XAF. Nothing will be charged.",
+    donationAmountError: "Enter a valid whole amount in XAF.",
+    donationDrinkMinimumError:
+      "A one-time Share a Drink contribution must be at least 500 XAF.",
+    donationOneTime: "One-time contribution",
+    donationWeekly: "Weekly recurring · demo only",
+    donationWeeklyNote:
+      "Recurring payments are not configured. This choice only illustrates the interface; no future charge will be scheduled.",
+    donationDrinkFrequencyNote:
+      "Share a Drink remains a one-time contribution. No subscription or monthly charge is offered.",
+    donationNoAccount:
+      "No account or profile is created. Entered values are not sent or saved.",
+    donationContinue: "Continue",
+    donationBackStep: "Back",
+    donationDonorHeading: "How would you like to be represented?",
+    donationDonorIntro:
+      "Community affiliation and public display preference are independent. You may select more than one community.",
+    donationCommunityLegend: "Community affiliation(s)",
+    donationCommunityIndividual: "Individual / general",
+    donationCommunityDiaspora: "Diaspora",
+    donationCommunityFaith: "Faith community (unspecified)",
+    donationCommunityCorporate: "Corporate community",
+    donationCommunityAlumni: "Alumni community",
+    donationCommunityNone: "No community selected",
+    donationVisibilityLegend: "Public name visibility",
+    donationAnonymous: "Remain anonymous",
+    donationNamed: "Display my name",
+    donationDisplayName: "Name to display",
+    donationDisplayNamePlaceholder: "Your name",
+    donationDisplayNameHelp:
+      "This prototype choice publishes nothing. A real public display would require your consent and an active platform.",
+    donationPrivacyNote:
+      "Affiliation is optional and separate from public name visibility. No religious details or other sensitive information are requested; nothing is published or stored in this prototype.",
+    donationPaymentHeading: "Choose a demo payment method",
+    donationPaymentIntro:
+      "These options are for exploring the prototype only. They do not confirm CamPay availability.",
+    donationPaymentMethodLegend: "Payment method",
+    donationPaymentSelectError: "Choose a demo payment method to continue.",
+    donationMethodMtn: "MTN Mobile Money · example",
+    donationMethodOrange: "Orange Money · example",
+    donationMethodCard: "Bank card · example",
+    donationProviderNote:
+      "No payment method is connected. Do not enter a phone number, card details or PIN.",
+    donationSummaryHeading: "Summary",
+    donationSummaryAmount: "Amount",
+    donationSummaryFrequency: "Frequency",
+    donationSummaryCommunity: "Community",
+    donationSummaryVisibility: "Display",
+    donationStartSimulation: "Start simulation",
+    donationSimulationLabel: "Simulation only · no payment will be processed.",
+    donationOutcomeHeading: "Choose a fictional provider response",
+    donationOutcomeIntro:
+      "This step contacts no provider. Choose a state to explore the prototype screens.",
+    donationOutcomeSuccess: "Simulate a “successful” response",
+    donationOutcomePending: "Simulate a “pending” response",
+    donationOutcomeFailure: "Simulate a “failed” response",
+    donationOutcomeCancelled: "Simulate a “cancelled” response",
+    donationOutcomeUncertain: "Simulate an uncertain outcome",
+    donationResultHeading: "Simulated status · no real payment",
+    donationResultSuccess:
+      "Simulated response: success. No payment was processed, no donation was received and no receipt was issued.",
+    donationResultPending:
+      "Simulated response: pending. No real payment was verified. Do not retry a real payment from this prototype.",
+    donationResultFailure:
+      "Simulated response: failure. No payment was processed. A further attempt is shown for demonstration only.",
+    donationResultCancelled:
+      "Simulated response: cancelled. No payment was processed.",
+    donationResultUncertain:
+      "Simulated response: uncertain. No real payment was verified. Do not make a second real payment.",
+    donationCheckStatus: "Simulate another status check",
+    donationStatusStillUnconfirmed:
+      "Still unconfirmed in this prototype. No status service is connected.",
+    donationRetrySimulation: "Restart the demo",
+    donationReturn: "Back to JoyFund",
+    donationBrowseCampaigns: "View illustrative campaigns",
+    donationCampaignExample:
+      "Campaigns shown are prototype examples, not open needs accepting contributions.",
+  });
+
   let refreshCampaignListing = null;
   let refreshMissionPage = null;
+  let refreshDonationWorkflow = null;
+  let refreshFundraisingInteractions = null;
 
   function applyLanguage() {
     const c = copy[language];
     document.documentElement.lang = language;
-    languageButton.textContent = language === "fr" ? "FR" : "EN";
-    languageButton.setAttribute(
-      "aria-label",
-      language === "fr" ? "Passer à l'anglais" : "Passer au français",
-    );
-    footerLanguage.textContent = language === "fr" ? "FR / EN" : "EN / FR";
+    if (languageButton) {
+      languageButton.textContent = language === "fr" ? "FR" : "EN";
+      languageButton.setAttribute(
+        "aria-label",
+        language === "fr" ? "Passer à l'anglais" : "Passer au français",
+      );
+    }
+    if (footerLanguage)
+      footerLanguage.textContent = language === "fr" ? "FR / EN" : "EN / FR";
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.dataset.i18n;
@@ -967,11 +1358,13 @@
     if (heroPhoto) {
       heroPhoto.alt =
         language === "fr"
-          ? "Professionnelle de santé accompagnant une patiente"
-          : "Healthcare professional consulting with a patient";
+          ? "Photographie illustrative d’une mère avec son nouveau-né"
+          : "Illustrative photograph of a mother with her newborn";
     }
     if (refreshCampaignListing) refreshCampaignListing();
     if (refreshMissionPage) refreshMissionPage();
+    if (refreshFundraisingInteractions) refreshFundraisingInteractions();
+    if (refreshDonationWorkflow) refreshDonationWorkflow();
     filterHelpResults();
   }
 
@@ -1220,8 +1613,17 @@
 
       const action = document.createElement("a");
       action.className = "campaign-card-action";
-      action.href = "#campaign-detail-placeholder";
-      action.textContent = c.campaignDetailLink;
+      if (campaign.status === "active") {
+        action.href = `../donate/index.html?campaign=${encodeURIComponent(campaign.id)}&source=campaigns`;
+        action.textContent = c.campaignDonationDemo;
+        action.setAttribute(
+          "aria-label",
+          `${c.campaignDonationDemo}: ${c[campaign.title]}`,
+        );
+      } else {
+        action.href = "#campaign-detail-placeholder";
+        action.textContent = c.campaignDetailLink;
+      }
 
       body.append(
         status,
@@ -1380,26 +1782,512 @@
     render();
   }
 
-  languageButton.addEventListener("click", toggleLanguage);
-  footerLanguage.addEventListener("click", toggleLanguage);
+  function initFundraisingInteractions() {
+    const celebrationForm = document.querySelector("#celebration-form");
+    const celebrationPreview = document.querySelector("#celebration-preview");
+    const invitation = document.querySelector("#celebration-invitation");
+    const copyButton = document.querySelector("#celebration-copy");
+    const copyStatus = document.querySelector("#celebration-copy-status");
+    const occasionInput = document.querySelector("#celebration-occasion");
+    const occasionType = document.querySelector("#celebration-type");
+    const previewLink = document.querySelector("#celebration-preview-link");
+    const drinkResult = document.querySelector("#share-drink-result");
+    let activeDrinkCount = 1000;
+
+    function renderInvitation() {
+      if (!occasionInput || !occasionInput.value.trim()) return;
+      const c = copy[language];
+      const typeKey =
+        {
+          birthday: "celebrationTypeBirthday",
+          wedding: "celebrationTypeWedding",
+          gathering: "celebrationTypeGathering",
+          milestone: "celebrationTypeMilestone",
+        }[occasionType.value] || "celebrationTypeMilestone";
+      const shareUrl = new URL("./donate/index.html", window.location.href);
+      shareUrl.searchParams.set("initiative", "impact-celebration");
+      shareUrl.searchParams.set("source", "home");
+      shareUrl.searchParams.set("occasion", occasionInput.value.trim());
+      shareUrl.searchParams.set("occasionType", occasionType.value);
+      previewLink.href = shareUrl.href;
+      invitation.value = c.celebrationInviteTemplate
+        .replace("{occasion}", occasionInput.value.trim())
+        .replace("{type}", c[typeKey])
+        .replace("{link}", shareUrl.href);
+    }
+
+    if (celebrationForm) {
+      celebrationForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!celebrationForm.reportValidity()) return;
+        renderInvitation();
+        celebrationPreview.hidden = false;
+        copyStatus.textContent = "";
+        invitation.focus();
+      });
+    }
+
+    if (copyButton) {
+      copyButton.addEventListener("click", () => {
+        if (!invitation.value) return;
+        const selectForManualCopy = () => {
+          invitation.focus();
+          invitation.select();
+          copyStatus.textContent = copy[language].celebrationCopyUnavailable;
+        };
+        if (!navigator.clipboard || !window.isSecureContext) {
+          selectForManualCopy();
+          return;
+        }
+        navigator.clipboard
+          .writeText(invitation.value)
+          .then(() => {
+            copyStatus.textContent = copy[language].celebrationCopySuccess;
+          })
+          .catch(() => {
+            selectForManualCopy();
+          });
+      });
+    }
+
+    document.querySelectorAll("[data-drink-count]").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeDrinkCount = Number(button.dataset.drinkCount);
+        document.querySelectorAll("[data-drink-count]").forEach((option) => {
+          option.setAttribute("aria-pressed", String(option === button));
+        });
+        renderDrinkScenario();
+      });
+    });
+
+    function renderDrinkScenario() {
+      if (!drinkResult) return;
+      const c = copy[language];
+      const count = new Intl.NumberFormat(
+        language === "fr" ? "fr-CM" : "en-CM",
+        { maximumFractionDigits: 0 },
+      ).format(activeDrinkCount);
+      const total = new Intl.NumberFormat(
+        language === "fr" ? "fr-CM" : "en-CM",
+        { maximumFractionDigits: 0 },
+      ).format(activeDrinkCount * 500);
+      document.querySelectorAll("[data-drink-count]").forEach((button) => {
+        const label = new Intl.NumberFormat(
+          language === "fr" ? "fr-CM" : "en-CM",
+          { maximumFractionDigits: 0 },
+        ).format(Number(button.dataset.drinkCount));
+        button.setAttribute(
+          "aria-label",
+          c.shareDrinkPeople.replace("{count}", label),
+        );
+      });
+      drinkResult.textContent = c.shareDrinkScenarioResult
+        .replace("{count}", count)
+        .replace("{total}", total);
+    }
+
+    refreshFundraisingInteractions = function () {
+      if (celebrationPreview && !celebrationPreview.hidden) renderInvitation();
+      renderDrinkScenario();
+    };
+    refreshFundraisingInteractions();
+  }
+
+  function initDonationWorkflow() {
+    const workflow = document.querySelector("#donation-workflow");
+    if (!workflow) return;
+
+    const unavailable = document.querySelector("#donation-unavailable");
+    const params = new URLSearchParams(window.location.search);
+    const campaignId = params.get("campaign");
+    const requestedInitiative = params.get("initiative");
+    const requestedSource = params.get("source");
+    const campaignContexts = {
+      "maternal-care": { title: "demoCamp1Title", status: "active" },
+      "antenatal-visits": { title: "demoCamp2Title", status: "active" },
+      "care-travel": { title: "demoCamp3Title", status: "active" },
+      "consultation-equipment": { title: "demoCamp4Title", status: "upcoming" },
+      "community-health": { title: "demoCamp5Title", status: "completed" },
+      "care-review": { title: "demoCamp6Title", status: "paused" },
+    };
+    const initiativeKeys = {
+      general: "donationContextGeneral",
+      "impact-celebration": "donationContextCelebration",
+      "impact-sports": "donationContextSports",
+      "share-a-drink": "donationContextDrink",
+    };
+    const returnPaths = {
+      home: "../index.html#fundraising-models",
+      campaigns: "../campaigns/index.html",
+      mission: "../mission/index.html",
+      direct: "../index.html",
+      qr: "../index.html",
+    };
+    const source = Object.prototype.hasOwnProperty.call(
+      returnPaths,
+      requestedSource,
+    )
+      ? requestedSource
+      : "direct";
+    const contextPath = returnPaths[source];
+    const campaignContext =
+      campaignId &&
+      Object.prototype.hasOwnProperty.call(campaignContexts, campaignId)
+        ? campaignContexts[campaignId]
+        : null;
+    const initiative = Object.prototype.hasOwnProperty.call(
+      initiativeKeys,
+      requestedInitiative,
+    )
+      ? requestedInitiative
+      : "general";
+    const isShareDrink = !campaignId && initiative === "share-a-drink";
+    const isInvalidCampaign =
+      Boolean(campaignId) &&
+      (!campaignContext || campaignContext.status !== "active");
+
+    const contextName = document.querySelector("#donation-context-name");
+    const contextDetail = document.querySelector("#donation-context-detail");
+    const backLink = document.querySelector("#donation-back-link");
+    const resultReturn = document.querySelector("#donation-result-return");
+    const unavailableTitle = document.querySelector(
+      "#donation-unavailable-title",
+    );
+    const unavailableMessage = document.querySelector(
+      "#donation-unavailable-message",
+    );
+    const amountInput = document.querySelector("#donation-amount");
+    const amountError = document.querySelector("#donation-amount-error");
+    const contributionForm = document.querySelector(
+      "#donation-contribution-form",
+    );
+    const detailsForm = document.querySelector("#donation-details-form");
+    const paymentForm = document.querySelector("#donation-payment-form");
+    const weeklyOption = document.querySelector("#donation-weekly-option");
+    const frequencyNote = document.querySelector("#donation-frequency-note");
+    const displayNameField = document.querySelector(
+      "#donation-display-name-field",
+    );
+    const displayNameInput = document.querySelector("#donation-display-name");
+    const paymentError = document.querySelector("#donation-payment-error");
+    const paymentMethods = Array.from(
+      document.querySelectorAll('input[name="payment-method"]'),
+    );
+    const startSimulationButton = document.querySelector(
+      "#donation-start-simulation",
+    );
+    const outcomeChoices = document.querySelector("#donation-outcome-choices");
+    const resultMessage = document.querySelector("#donation-result-message");
+    const statusCheckButton = document.querySelector("#donation-status-check");
+    const statusMessage = document.querySelector("#donation-status-message");
+    const retryButton = document.querySelector("#donation-retry-simulation");
+    const progressItems = Array.from(
+      document.querySelectorAll("[data-progress-step]"),
+    );
+    const stepPanels = Array.from(
+      document.querySelectorAll("[data-donation-step]"),
+    );
+    let currentStep = 1;
+    let selectedOutcome = "";
+    let statusChecked = false;
+
+    function getCommunityLabels(c) {
+      return {
+        individual: c.donationCommunityIndividual,
+        diaspora: c.donationCommunityDiaspora,
+        faith: c.donationCommunityFaith,
+        corporate: c.donationCommunityCorporate,
+        alumni: c.donationCommunityAlumni,
+      };
+    }
+
+    function renderContext() {
+      const c = copy[language];
+      if (campaignId) {
+        if (campaignContext) {
+          contextName.textContent = c[campaignContext.title];
+          contextDetail.textContent =
+            campaignContext.status === "active"
+              ? c.donationCampaignExample
+              : c.donationContextUnknownCampaign;
+        } else {
+          contextName.textContent = c.donationContextUnknownCampaign;
+          contextDetail.textContent = c.donationUnavailableUnknown;
+        }
+      } else {
+        contextName.textContent = c[initiativeKeys[initiative]];
+        contextDetail.textContent = "";
+        const occasion = params.get("occasion");
+        if (initiative === "impact-celebration" && occasion) {
+          const typeKeys = {
+            birthday: "celebrationTypeBirthday",
+            wedding: "celebrationTypeWedding",
+            gathering: "celebrationTypeGathering",
+            milestone: "celebrationTypeMilestone",
+          };
+          const typeKey =
+            typeKeys[params.get("occasionType")] || "celebrationTypeMilestone";
+          const safeOccasion = occasion
+            .replace(/[\u0000-\u001f\u007f]/g, "")
+            .slice(0, 80);
+          contextDetail.textContent = c.donationCelebrationPreview
+            .replace("{occasion}", safeOccasion)
+            .replace("{type}", c[typeKey]);
+        }
+      }
+
+      backLink.href = contextPath;
+      resultReturn.href = contextPath;
+      if (isInvalidCampaign) {
+        workflow.hidden = true;
+        unavailable.hidden = false;
+        unavailableTitle.textContent = campaignContext
+          ? c.donationUnavailableNotOpen
+          : c.donationUnavailableHeading;
+        unavailableMessage.textContent = campaignContext
+          ? c.donationUnavailableNotOpenBody
+          : c.donationUnavailableBody;
+      }
+    }
+
+    function getFrequency() {
+      return document.querySelector('input[name="frequency"]:checked').value;
+    }
+
+    function getSelectedCommunities(c) {
+      const labels = getCommunityLabels(c);
+      return Array.from(
+        document.querySelectorAll('input[name="community"]:checked'),
+      ).map((input) => labels[input.value]);
+    }
+
+    function renderSummary() {
+      const c = copy[language];
+      const amount = Number(amountInput.value);
+      const formattedAmount = new Intl.NumberFormat(
+        language === "fr" ? "fr-CM" : "en-CM",
+        { maximumFractionDigits: 0 },
+      ).format(Number.isFinite(amount) ? amount : 0);
+      document.querySelector("#donation-summary-amount").textContent =
+        `${formattedAmount} XAF`;
+      document.querySelector("#donation-summary-frequency").textContent =
+        getFrequency() === "weekly" ? c.donationWeekly : c.donationOneTime;
+      const communities = getSelectedCommunities(c);
+      document.querySelector("#donation-summary-community").textContent =
+        communities.length ? communities.join(", ") : c.donationCommunityNone;
+      const visibility = document.querySelector(
+        'input[name="visibility"]:checked',
+      ).value;
+      document.querySelector("#donation-summary-visibility").textContent =
+        visibility === "anonymous" ? c.donationAnonymous : c.donationNamed;
+    }
+
+    function renderProgress() {
+      const c = copy[language];
+      progressItems.forEach((item) => {
+        if (Number(item.dataset.progressStep) === currentStep) {
+          item.setAttribute("aria-current", "step");
+        } else {
+          item.removeAttribute("aria-current");
+        }
+      });
+      document.querySelector("#donation-step-counter").textContent =
+        c.donationStepProgress
+          .replace("{current}", String(currentStep))
+          .replace("{total}", "4");
+    }
+
+    function showStep(step, moveFocus) {
+      currentStep = step;
+      stepPanels.forEach((panel) => {
+        panel.hidden = Number(panel.dataset.donationStep) !== step;
+      });
+      renderProgress();
+      if (step === 3) renderSummary();
+      if (step === 4) renderOutcome();
+      if (moveFocus) {
+        const heading = document.querySelector(
+          `[data-donation-step="${step}"] h2`,
+        );
+        if (heading) heading.focus();
+      }
+    }
+
+    function renderOutcome() {
+      if (!selectedOutcome) return;
+      const c = copy[language];
+      const resultKey = {
+        success: "donationResultSuccess",
+        pending: "donationResultPending",
+        failure: "donationResultFailure",
+        cancelled: "donationResultCancelled",
+        uncertain: "donationResultUncertain",
+      }[selectedOutcome];
+      resultMessage.textContent = c[resultKey];
+      const needsStatusCheck =
+        selectedOutcome === "pending" || selectedOutcome === "uncertain";
+      statusCheckButton.hidden = !needsStatusCheck;
+      statusMessage.hidden = !needsStatusCheck || !statusChecked;
+      statusMessage.textContent = statusChecked
+        ? c.donationStatusStillUnconfirmed
+        : "";
+      retryButton.hidden =
+        selectedOutcome !== "failure" && selectedOutcome !== "cancelled";
+    }
+
+    function refresh() {
+      const c = copy[language];
+      renderContext();
+      amountInput.min = isShareDrink ? "500" : "1";
+      if (weeklyOption) {
+        weeklyOption.hidden = isShareDrink;
+        if (isShareDrink) {
+          document.querySelector(
+            'input[name="frequency"][value="one-time"]',
+          ).checked = true;
+        }
+      }
+      frequencyNote.textContent = isShareDrink
+        ? c.donationDrinkFrequencyNote
+        : c.donationWeeklyNote;
+      if (!amountError.hidden) {
+        const amount = Number(amountInput.value);
+        amountError.textContent =
+          isShareDrink && amount < 500
+            ? c.donationDrinkMinimumError
+            : c.donationAmountError;
+      }
+      if (!paymentError.hidden)
+        paymentError.textContent = c.donationPaymentSelectError;
+      renderProgress();
+      renderSummary();
+      renderOutcome();
+    }
+
+    contributionForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const amount = Number(amountInput.value);
+      const minimum = isShareDrink ? 500 : 1;
+      const valid =
+        Number.isSafeInteger(amount) &&
+        amount >= minimum &&
+        amountInput.value.trim() !== "";
+      amountError.hidden = valid;
+      amountError.textContent = valid
+        ? ""
+        : isShareDrink && amount < 500
+          ? copy[language].donationDrinkMinimumError
+          : copy[language].donationAmountError;
+      if (!valid) {
+        amountInput.focus();
+        return;
+      }
+      showStep(2, true);
+    });
+
+    detailsForm.addEventListener("change", (event) => {
+      if (event.target.name === "visibility") {
+        const named =
+          document.querySelector('input[name="visibility"]:checked').value ===
+          "named";
+        displayNameField.hidden = !named;
+        displayNameInput.required = named;
+        if (!named) displayNameInput.value = "";
+      }
+    });
+
+    detailsForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!detailsForm.reportValidity()) return;
+      showStep(3, true);
+    });
+
+    paymentMethods.forEach((input) => {
+      input.addEventListener("change", () => {
+        startSimulationButton.disabled = false;
+        paymentError.hidden = true;
+      });
+    });
+
+    paymentForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!paymentMethods.some((input) => input.checked)) {
+        paymentError.hidden = false;
+        paymentError.textContent = copy[language].donationPaymentSelectError;
+        paymentMethods[0].focus();
+        return;
+      }
+      paymentMethods.forEach((input) => {
+        input.disabled = true;
+      });
+      startSimulationButton.disabled = true;
+      outcomeChoices.hidden = false;
+      outcomeChoices.querySelector("h3").focus();
+    });
+
+    document.querySelectorAll("[data-simulated-outcome]").forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedOutcome = button.dataset.simulatedOutcome;
+        statusChecked = false;
+        showStep(4, true);
+      });
+    });
+
+    document.querySelectorAll("[data-donation-back]").forEach((button) => {
+      button.addEventListener("click", () => {
+        showStep(Number(button.dataset.donationBack), true);
+      });
+    });
+
+    statusCheckButton.addEventListener("click", () => {
+      statusChecked = true;
+      renderOutcome();
+      statusMessage.focus();
+    });
+
+    retryButton.addEventListener("click", () => {
+      selectedOutcome = "";
+      statusChecked = false;
+      outcomeChoices.hidden = true;
+      paymentMethods.forEach((input) => {
+        input.disabled = false;
+      });
+      startSimulationButton.disabled = !paymentMethods.some(
+        (input) => input.checked,
+      );
+      showStep(3, true);
+    });
+
+    refreshDonationWorkflow = refresh;
+    refresh();
+    if (isInvalidCampaign) {
+      workflow.hidden = true;
+      unavailable.hidden = false;
+    }
+  }
+
+  if (languageButton) languageButton.addEventListener("click", toggleLanguage);
+  if (footerLanguage) footerLanguage.addEventListener("click", toggleLanguage);
   const helpSearchInput = document.querySelector("#help-search-input");
   if (helpSearchInput)
     helpSearchInput.addEventListener("input", filterHelpResults);
 
-  menuButton.addEventListener("click", function () {
-    const open = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!open));
-    mobileMenu.classList.toggle("open", !open);
-    document.body.classList.toggle("menu-open", !open);
-  });
-
-  mobileMenu.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      menuButton.setAttribute("aria-expanded", "false");
-      mobileMenu.classList.remove("open");
-      document.body.classList.remove("menu-open");
+  if (menuButton && mobileMenu) {
+    menuButton.addEventListener("click", function () {
+      const open = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!open));
+      mobileMenu.classList.toggle("open", !open);
+      document.body.classList.toggle("menu-open", !open);
     });
-  });
+
+    mobileMenu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        menuButton.setAttribute("aria-expanded", "false");
+        mobileMenu.classList.remove("open");
+        document.body.classList.remove("menu-open");
+      });
+    });
+  }
 
   let lastScrollY = window.scrollY;
   let lastScrollDirection = 1;
@@ -1409,7 +2297,7 @@
     function () {
       lastScrollDirection = window.scrollY >= lastScrollY ? 1 : -1;
       lastScrollY = window.scrollY;
-      header.classList.toggle("scrolled", window.scrollY > 48);
+      if (header) header.classList.toggle("scrolled", window.scrollY > 48);
     },
     { passive: true },
   );
@@ -1872,6 +2760,9 @@
     const narrativePageLabel = document.querySelector(
       "#mission-narrative-page-label",
     );
+    const narrativeProgressBar = document.querySelector(
+      "#mission-narrative-progressbar",
+    );
     const narrativePageButtons = document.querySelector(
       "#mission-narrative-page-buttons",
     );
@@ -1884,6 +2775,9 @@
     const stageImage = document.querySelector("#mission-stage-image");
     const stageNavigation = document.querySelector("#mission-stage-navigation");
     const stageContent = document.querySelector("#mission-stage-content");
+    const stageProgressBar = document.querySelector(
+      "#mission-stage-progressbar",
+    );
     const stageSnapPoints = document.querySelectorAll(
       ".mission-journey-snap-point",
     );
@@ -1894,6 +2788,29 @@
     const planDescription = document.querySelector("#mission-plan-description");
     const planPriorities = document.querySelector("#mission-plan-priorities");
     const planNote = document.querySelector("#mission-plan-note");
+    const planProgressBar = document.querySelector("#mission-plan-progressbar");
+
+    function updateProgressBar(progressBar, current, total, valueText) {
+      const progress = Math.round((current / Math.max(total, 1)) * 100);
+      progressBar.setAttribute("aria-valuenow", String(progress));
+      progressBar.setAttribute("aria-valuetext", valueText);
+      progressBar.style.setProperty("--mission-progress", `${progress}%`);
+    }
+
+    function animatePanel(panel) {
+      if (
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        typeof panel.animate !== "function"
+      )
+        return;
+      panel.animate(
+        [
+          { opacity: 0.68, transform: "translateY(12px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: 480, easing: "cubic-bezier(0.2, 0, 0, 1)" },
+      );
+    }
 
     function renderNarrative() {
       const selectedNarrative = narratives[language][activeNarrative];
@@ -1909,10 +2826,18 @@
         element.textContent = paragraph;
         narrativeText.appendChild(element);
       });
+      const pageNumber = activeNarrativePage + 1;
+      const pageCount = selectedNarrative.pages.length;
       narrativePageLabel.textContent =
         language === "fr"
-          ? `Page ${activeNarrativePage + 1} sur ${selectedNarrative.pages.length}`
-          : `Page ${activeNarrativePage + 1} of ${selectedNarrative.pages.length}`;
+          ? `Page ${pageNumber} sur ${pageCount}`
+          : `Page ${pageNumber} of ${pageCount}`;
+      updateProgressBar(
+        narrativeProgressBar,
+        pageNumber,
+        pageCount,
+        narrativePageLabel.textContent,
+      );
       previousNarrativeButton.disabled = activeNarrativePage === 0;
       nextNarrativeButton.disabled =
         activeNarrativePage === selectedNarrative.pages.length - 1;
@@ -1934,6 +2859,7 @@
         button.addEventListener("click", function () {
           activeNarrativePage = index;
           renderNarrative();
+          animatePanel(document.querySelector(".mission-narrative-panel"));
           narrativePageButtons.querySelectorAll("button")[index].focus();
         });
         narrativePageButtons.appendChild(button);
@@ -1949,12 +2875,21 @@
 
     function updateStageSelection() {
       const stage = stages[language][activeStage];
+      const stageCount = stages[language].length;
       const desktopScrollytelling = window.matchMedia(
         "(min-width: 1024px) and (min-height: 700px)",
       ).matches;
       stageImage.classList.add("is-changing");
       stageImage.src = stage.image;
       stageImage.alt = stage.alt;
+      updateProgressBar(
+        stageProgressBar,
+        activeStage + 1,
+        stageCount,
+        language === "fr"
+          ? `Étape ${activeStage + 1} sur ${stageCount} : ${stage.title}`
+          : `Stage ${activeStage + 1} of ${stageCount}: ${stage.title}`,
+      );
       window.requestAnimationFrame(function () {
         stageImage.classList.remove("is-changing");
       });
@@ -2043,6 +2978,14 @@
       planTheme.textContent = selectedPlan.theme;
       planDescription.textContent = selectedPlan.description;
       planNote.textContent = selectedPlan.note;
+      updateProgressBar(
+        planProgressBar,
+        activePlan + 1,
+        plans[language].length,
+        language === "fr"
+          ? `Année ${2026 + activePlan}, étape ${activePlan + 1} sur ${plans[language].length}`
+          : `Year ${2026 + activePlan}, step ${activePlan + 1} of ${plans[language].length}`,
+      );
       planPriorities.replaceChildren();
       selectedPlan.priorities.forEach(function (priority) {
         const item = document.createElement("li");
@@ -2063,12 +3006,14 @@
         activeNarrative = Number(button.dataset.narrative);
         activeNarrativePage = 0;
         renderNarrative();
+        animatePanel(document.querySelector(".mission-narrative-panel"));
       });
     });
     previousNarrativeButton.addEventListener("click", function () {
       if (activeNarrativePage > 0) {
         activeNarrativePage--;
         renderNarrative();
+        animatePanel(document.querySelector(".mission-narrative-panel"));
       }
     });
     nextNarrativeButton.addEventListener("click", function () {
@@ -2076,12 +3021,14 @@
       if (activeNarrativePage < pageCount - 1) {
         activeNarrativePage++;
         renderNarrative();
+        animatePanel(document.querySelector(".mission-narrative-panel"));
       }
     });
     document.querySelectorAll("[data-year]").forEach(function (button) {
       button.addEventListener("click", function () {
         activePlan = Number(button.dataset.year);
         renderPlan();
+        animatePanel(document.querySelector(".mission-plan-panel"));
       });
     });
 
@@ -2167,5 +3114,7 @@
 
   initCampaignListing();
   initMissionPage();
+  initFundraisingInteractions();
+  initDonationWorkflow();
   applyLanguage();
 })();

@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17AD9F" />
+    <title data-i18n="donationTitle">Faire un don · JoyFund</title>
+    <meta
+      name="description"
+      content="Parcourez une maquette du parcours de don JoyFund. Aucun paiement réel n’est traité."
+      data-i18n-content="donationDescription"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="donation-page">
+    <a class="skip-link" href="#main" data-i18n="skipToContent"
+      >Aller au contenu</a
+    >
+    <header class="donation-header" id="site-header">
+      <a
+        class="donation-brand"
+        href="../index.html"
+        aria-label="JoyFund"
+        data-i18n-aria-label="navHome"
+      >
+        <img
+          src="../joyfund-design-system/14-assets/logos/joyfund-logo.png"
+          alt="JoyFund"
+        />
+      </a>
+      <a
+        class="donation-back-link"
+        id="donation-back-link"
+        href="../index.html"
+        data-i18n="donationBack"
+      >
+        Retour à JoyFund
+      </a>
+      <button
+        class="language-button"
+        id="language-button"
+        type="button"
+        aria-label="Passer à l'anglais"
+        data-i18n-aria-label="languageSwitch"
+      >
+        FR
+      </button>
+    </header>
+
+    <main class="donation-main" id="main">
+      <section class="donation-workflow" id="donation-workflow">
+        <div class="donation-intro">
+          <p class="section-kicker" data-i18n="donationKicker">
+            Parcours de don · Prototype
+          </p>
+          <h1 data-i18n="donationHeading">Votre geste, en quatre étapes.</h1>
+          <p data-i18n="donationIntro">
+            Aucun compte n’est requis. Cette maquette ne collecte aucune
+            information et n’exécute aucun paiement.
+          </p>
+        </div>
+
+        <div class="donation-context" aria-live="polite">
+          <p data-i18n="donationContextLabel">Votre destination</p>
+          <strong id="donation-context-name"></strong>
+          <span id="donation-context-detail"></span>
+        </div>
+
+        <nav
+          class="donation-progress"
+          aria-label="Étapes du don"
+          data-i18n-aria-label="donationProgressLabel"
+        >
+          <ol id="donation-progress-list">
+            <li data-progress-step="1" aria-current="step">
+              <span>01</span><strong data-i18n="donationStep1">Contribution</strong>
+            </li>
+            <li data-progress-step="2">
+              <span>02</span><strong data-i18n="donationStep2">Informations</strong>
+            </li>
+            <li data-progress-step="3">
+              <span>03</span><strong data-i18n="donationStep3">Paiement</strong>
+            </li>
+            <li data-progress-step="4">
+              <span>04</span><strong data-i18n="donationStep4">État</strong>
+            </li>
+          </ol>
+          <p id="donation-step-counter" aria-live="polite">
+            Étape 1 sur 4
+          </p>
+        </nav>
+
+        <section
+          class="donation-step"
+          data-donation-step="1"
+          aria-labelledby="donation-step-one-title"
+        >
+          <h2 id="donation-step-one-title" tabindex="-1" data-i18n="donationStep1">
+            Contribution
+          </h2>
+          <form id="donation-contribution-form" novalidate>
+            <label for="donation-amount" data-i18n="donationAmountLabel">
+              Montant du don
+            </label>
+            <div class="donation-amount-input">
+              <input
+                id="donation-amount"
+                name="amount"
+                type="number"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                required
+                aria-describedby="donation-amount-help donation-amount-error"
+              />
+              <span aria-hidden="true">XAF</span>
+            </div>
+            <p id="donation-amount-help" data-i18n="donationAmountHelp">
+              Saisissez un montant en XAF. Aucun montant ne sera débité.
+            </p>
+            <p
+              class="donation-error"
+              id="donation-amount-error"
+              role="alert"
+              hidden
+            ></p>
+
+            <fieldset class="donation-frequency">
+              <legend data-i18n="donationFrequencyLegend">
+                Type de contribution
+              </legend>
+              <label>
+                <input
+                  type="radio"
+                  name="frequency"
+                  value="one-time"
+                  checked
+                />
+                <span data-i18n="donationOneTime">Don ponctuel</span>
+              </label>
+              <label id="donation-weekly-option">
+                <input type="radio" name="frequency" value="weekly" />
+                <span data-i18n="donationWeekly">
+                  Récurrent chaque semaine · démonstration
+                </span>
+              </label>
+            </fieldset>
+            <p class="donation-note" id="donation-frequency-note">
+              Les paiements récurrents ne sont pas configurés. Ce choix
+              illustre uniquement l’interface : aucun prélèvement futur ne sera
+              planifié.
+            </p>
+            <p class="donation-note" data-i18n="donationNoAccount">
+              Aucune création de compte, aucun profil ni donnée personnelle
+              n’est enregistré.
+            </p>
+            <div class="donation-actions">
+              <button
+                class="button button-primary"
+                type="submit"
+                data-i18n="donationContinue"
+              >
+                Continuer
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section
+          class="donation-step"
+          data-donation-step="2"
+          aria-labelledby="donation-step-two-title"
+          hidden
+        >
+          <h2 id="donation-step-two-title" tabindex="-1" data-i18n="donationDonorHeading">
+            Comment souhaitez-vous être associé(e) ?
+          </h2>
+          <p class="donation-step-intro" data-i18n="donationDonorIntro">
+            Votre affiliation communautaire et votre choix d’affichage sont
+            indépendants. Vous pouvez sélectionner plusieurs communautés.
+          </p>
+          <form id="donation-details-form">
+            <fieldset class="donation-community-options">
+              <legend data-i18n="donationCommunityLegend">
+                Communauté(s) à associer
+              </legend>
+              <label for="community-individual">
+                <input
+                  id="community-individual"
+                  type="checkbox"
+                  name="community"
+                  value="individual"
+                />
+                <span data-i18n="donationCommunityIndividual">À titre individuel</span>
+              </label>
+              <label for="community-diaspora">
+                <input
+                  id="community-diaspora"
+                  type="checkbox"
+                  name="community"
+                  value="diaspora"
+                />
+                <span data-i18n="donationCommunityDiaspora">Diaspora</span>
+              </label>
+              <label for="community-faith">
+                <input
+                  id="community-faith"
+                  type="checkbox"
+                  name="community"
+                  value="faith"
+                />
+                <span data-i18n="donationCommunityFaith">Communauté confessionnelle</span>
+              </label>
+              <label for="community-corporate">
+                <input
+                  id="community-corporate"
+                  type="checkbox"
+                  name="community"
+                  value="corporate"
+                />
+                <span data-i18n="donationCommunityCorporate">Communauté d’entreprise</span>
+              </label>
+              <label for="community-alumni">
+                <input
+                  id="community-alumni"
+                  type="checkbox"
+                  name="community"
+                  value="alumni"
+                />
+                <span data-i18n="donationCommunityAlumni">Communauté d’anciens élèves</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="donation-visibility-options">
+              <legend data-i18n="donationVisibilityLegend">
+                Visibilité publique du nom
+              </legend>
+              <label for="visibility-anonymous">
+                <input
+                  id="visibility-anonymous"
+                  type="radio"
+                  name="visibility"
+                  value="anonymous"
+                  checked
+                />
+                <span data-i18n="donationAnonymous">Rester anonyme</span>
+              </label>
+              <label for="visibility-named">
+                <input
+                  id="visibility-named"
+                  type="radio"
+                  name="visibility"
+                  value="named"
+                />
+                <span data-i18n="donationNamed">Afficher mon nom</span>
+              </label>
+              <label
+                class="donation-display-name"
+                id="donation-display-name-field"
+                for="donation-display-name"
+                hidden
+              >
+                <span data-i18n="donationDisplayName">Nom à afficher</span>
+                <input
+                  id="donation-display-name"
+                  name="display-name"
+                  type="text"
+                  maxlength="80"
+                  autocomplete="name"
+                  data-i18n-placeholder="donationDisplayNamePlaceholder"
+                  placeholder="Votre nom"
+                />
+              </label>
+              <p class="donation-note" data-i18n="donationDisplayNameHelp">
+                Ce choix de prototype ne publie rien. Un vrai affichage
+                nécessiterait votre consentement et une plateforme active.
+              </p>
+            </fieldset>
+            <p class="donation-note" data-i18n="donationPrivacyNote">
+              Les affiliations ne révèlent aucune religion ni information
+              sensible. Les choix ne sont pas enregistrés.
+            </p>
+            <div class="donation-actions">
+              <button
+                class="button button-secondary"
+                type="button"
+                data-donation-back="1"
+                data-i18n="donationBackStep"
+              >
+                Retour
+              </button>
+              <button
+                class="button button-primary"
+                type="submit"
+                data-i18n="donationContinue"
+              >
+                Continuer
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section
+          class="donation-step"
+          data-donation-step="3"
+          aria-labelledby="donation-step-three-title"
+          hidden
+        >
+          <h2 id="donation-step-three-title" tabindex="-1" data-i18n="donationPaymentHeading">
+            Choisir un moyen de paiement de démonstration
+          </h2>
+          <p class="donation-step-intro" data-i18n="donationPaymentIntro">
+            Ces options servent uniquement à explorer la maquette. Elles ne
+            confirment pas la disponibilité chez CamPay.
+          </p>
+          <form id="donation-payment-form">
+            <fieldset class="donation-method-options">
+              <legend data-i18n="donationPaymentMethodLegend">
+                Moyen de paiement
+              </legend>
+              <label for="method-mtn">
+                <input
+                  id="method-mtn"
+                  type="radio"
+                  name="payment-method"
+                  value="mtn"
+                  required
+                />
+                <span data-i18n="donationMethodMtn">MTN Mobile Money · exemple</span>
+              </label>
+              <label for="method-orange">
+                <input
+                  id="method-orange"
+                  type="radio"
+                  name="payment-method"
+                  value="orange"
+                />
+                <span data-i18n="donationMethodOrange">Orange Money · exemple</span>
+              </label>
+              <label for="method-card">
+                <input
+                  id="method-card"
+                  type="radio"
+                  name="payment-method"
+                  value="card"
+                />
+                <span data-i18n="donationMethodCard">Carte bancaire · exemple</span>
+              </label>
+            </fieldset>
+            <p
+              class="donation-error"
+              id="donation-payment-error"
+              role="alert"
+              hidden
+            ></p>
+            <p class="donation-note" data-i18n="donationProviderNote">
+              Aucun moyen de paiement n’est connecté. Ne saisissez pas de numéro
+              de téléphone, de carte ou de code secret.
+            </p>
+            <div class="donation-summary" aria-labelledby="donation-summary-title">
+              <h3 id="donation-summary-title" data-i18n="donationSummaryHeading">
+                Récapitulatif
+              </h3>
+              <dl>
+                <div>
+                  <dt data-i18n="donationSummaryAmount">Montant</dt>
+                  <dd id="donation-summary-amount"></dd>
+                </div>
+                <div>
+                  <dt data-i18n="donationSummaryFrequency">Fréquence</dt>
+                  <dd id="donation-summary-frequency"></dd>
+                </div>
+                <div>
+                  <dt data-i18n="donationSummaryCommunity">Communauté(s)</dt>
+                  <dd id="donation-summary-community"></dd>
+                </div>
+                <div>
+                  <dt data-i18n="donationSummaryVisibility">Affichage</dt>
+                  <dd id="donation-summary-visibility"></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="donation-actions">
+              <button
+                class="button button-secondary"
+                type="button"
+                data-donation-back="2"
+                data-i18n="donationBackStep"
+              >
+                Retour
+              </button>
+              <button
+                class="button button-primary"
+                id="donation-start-simulation"
+                type="submit"
+                disabled
+                data-i18n="donationStartSimulation"
+              >
+                Lancer la simulation
+              </button>
+            </div>
+            <p class="donation-note" data-i18n="donationSimulationLabel">
+              Simulation uniquement · aucun paiement ne sera exécuté.
+            </p>
+          </form>
+          <div
+            class="donation-outcome-choices"
+            id="donation-outcome-choices"
+            hidden
+            aria-live="polite"
+          >
+            <h3 tabindex="-1" data-i18n="donationOutcomeHeading">
+              Choisir une réponse fictive du prestataire
+            </h3>
+            <p data-i18n="donationOutcomeIntro">
+              Cette étape ne contacte aucun prestataire. Choisissez un état pour
+              explorer les écrans de la maquette.
+            </p>
+            <div>
+              <button type="button" data-simulated-outcome="success" data-i18n="donationOutcomeSuccess">
+                Simuler une réponse « réussie »
+              </button>
+              <button type="button" data-simulated-outcome="pending" data-i18n="donationOutcomePending">
+                Simuler une réponse « en attente »
+              </button>
+              <button type="button" data-simulated-outcome="failure" data-i18n="donationOutcomeFailure">
+                Simuler une réponse « échouée »
+              </button>
+              <button type="button" data-simulated-outcome="cancelled" data-i18n="donationOutcomeCancelled">
+                Simuler une réponse « annulée »
+              </button>
+              <button type="button" data-simulated-outcome="uncertain" data-i18n="donationOutcomeUncertain">
+                Simuler un résultat incertain
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="donation-step"
+          data-donation-step="4"
+          aria-labelledby="donation-step-four-title"
+          hidden
+        >
+          <h2 id="donation-step-four-title" tabindex="-1" data-i18n="donationResultHeading">
+            État simulé · aucun paiement réel
+          </h2>
+          <p class="donation-result-message" id="donation-result-message" role="status" aria-live="polite"></p>
+          <button
+            class="button button-secondary"
+            id="donation-status-check"
+            type="button"
+            hidden
+            data-i18n="donationCheckStatus"
+          >
+            Simuler une nouvelle vérification
+          </button>
+          <p
+            class="donation-note"
+            id="donation-status-message"
+            role="status"
+            aria-live="polite"
+            tabindex="-1"
+            hidden
+          ></p>
+          <button
+            class="button button-secondary"
+            id="donation-retry-simulation"
+            type="button"
+            hidden
+            data-i18n="donationRetrySimulation"
+          >
+            Recommencer la démonstration
+          </button>
+          <div class="donation-actions">
+            <a
+              class="button button-primary"
+              id="donation-result-return"
+              href="../index.html"
+              data-i18n="donationReturn"
+            >
+              Retour à JoyFund
+            </a>
+            <a
+              class="donation-result-campaigns"
+              href="../campaigns/index.html"
+              data-i18n="donationBrowseCampaigns"
+            >
+              Voir les campagnes illustratives
+            </a>
+          </div>
+        </section>
+      </section>
+
+      <section class="donation-unavailable" id="donation-unavailable" hidden>
+        <p class="section-kicker" data-i18n="donationKicker">
+          Parcours de don · Prototype
+        </p>
+        <h1 id="donation-unavailable-title" data-i18n="donationUnavailableHeading">
+          Cette campagne n’est pas disponible.
+        </h1>
+        <p id="donation-unavailable-message" data-i18n="donationUnavailableBody">
+          L’identifiant de campagne est inconnu ou la campagne n’est pas ouverte
+          dans cette maquette. Aucun don ne peut être simulé dans ce contexte.
+        </p>
+        <a
+          class="button button-primary"
+          href="../campaigns/index.html"
+          data-i18n="donationBrowseCampaigns"
+        >
+          Voir les campagnes illustratives
+        </a>
+      </section>
+    </main>
+
+    <footer class="donation-footer">
+      <p data-i18n="prototypeNotice">
+        Prototype · Les campagnes et états de paiement sont illustratifs.
+      </p>
+      <a href="../index.html#footer" data-i18n="donationFooterInformation">
+        Informations et confidentialité
+      </a>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>
