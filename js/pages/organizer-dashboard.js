@@ -16,6 +16,12 @@ import { escapeHTML, readImageFile } from "../core/experience-utils.js";
 import { experienceText } from "../i18n/experience-translations.js";
 
 const VIEWS = new Set(["overview", "campaigns", "contributions", "settings"]);
+const NAV_ITEMS = [
+  ["overview", "organizerNavOverview"],
+  ["campaigns", "organizerNavCampaigns"],
+  ["contributions", "organizerNavContributions"],
+  ["settings", "organizerNavSettings"],
+];
 
 function localizeShell() {
   document.querySelectorAll("[data-exp-key]").forEach((element) => {
@@ -105,11 +111,12 @@ export function initOrganizerDashboard() {
       <aside class="workspace-sidebar" aria-label="${escapeHTML(experienceText("organizerTitle"))}">
         <p class="workspace-eyebrow">${escapeHTML(experienceText("prototypeLabel"))}</p>
         <h1 class="workspace-sidebar-title">${escapeHTML(experienceText("organizerTitle"))}</h1>
+        <label class="sr-only" for="organizer-mobile-nav">${escapeHTML(experienceText("organizerTitle"))}</label>
+        <select class="workspace-mobile-destination" id="organizer-mobile-nav" aria-label="${escapeHTML(experienceText("organizerTitle"))}">
+          ${NAV_ITEMS.map(([view, key]) => `<option value="${view}" ${state.view === view ? "selected" : ""}>${escapeHTML(experienceText(key))}</option>`).join("")}
+        </select>
         <nav class="workspace-nav" aria-label="${escapeHTML(experienceText("organizerTitle"))}">
-          ${navLink("overview", "organizerNavOverview")}
-          ${navLink("campaigns", "organizerNavCampaigns")}
-          ${navLink("contributions", "organizerNavContributions")}
-          ${navLink("settings", "organizerNavSettings")}
+          ${NAV_ITEMS.map(([view, key]) => navLink(view, key)).join("")}
         </nav>
         <button class="workspace-logout" type="button" id="organizer-logout">${escapeHTML(experienceText("logout"))}</button>
       </aside>
@@ -252,6 +259,9 @@ export function initOrganizerDashboard() {
   }
 
   function bindCommon() {
+    root.querySelector("#organizer-mobile-nav")?.addEventListener("change", (event) => {
+      navigate(event.target.value);
+    });
     root.querySelectorAll("[data-view]").forEach((button) => {
       button.addEventListener("click", () => navigate(button.dataset.view));
     });

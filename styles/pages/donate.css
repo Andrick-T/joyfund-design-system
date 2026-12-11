@@ -203,7 +203,9 @@
   display: flex;
   align-items: center;
   border: 1px solid var(--field-border);
+  border-radius: var(--jf-radius-interactive);
   background: var(--white);
+  overflow: hidden;
 }
 
 .donation-amount-input input {
@@ -299,8 +301,14 @@
   min-height: 48px;
   padding: 10px 12px;
   border: 1px solid var(--field-border);
+  border-radius: var(--jf-radius-interactive);
   background: var(--white);
   color: var(--ink);
+}
+
+.donation-display-name input:hover:not(:disabled),
+.donation-payment-fields input:hover:not(:disabled) {
+  border-color: var(--jf-border-strong);
 }
 
 .donation-actions {
@@ -410,6 +418,7 @@
   min-height: 44px;
   padding: 9px 12px;
   border: 1px solid var(--primary-700);
+  border-radius: var(--jf-radius-interactive);
   background: var(--white);
   color: var(--ink);
   cursor: pointer;

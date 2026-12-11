@@ -9,15 +9,40 @@
     <link rel="stylesheet" href="../../styles/base.css" />
     <link rel="stylesheet" href="../../styles/shared.css" />
     <link rel="stylesheet" href="../../styles/pages/workspaces.css" />
+    <link rel="stylesheet" href="../../styles/pages/auth.css" />
   </head>
   <body data-page="auth" data-auth-page="reset-password">
     <a class="skip-link" href="#main">Aller au contenu</a>
-    <header class="experience-header product-header">
-      <a class="experience-brand" href="../../index.html" aria-label="JoyFund">
-        <img src="../../joyfund-design-system/14-assets/logos/joyfund-logo.png" alt="JoyFund" />
-      </a>
-      <span class="prototype-pill" data-exp-key="prototypeLabel">Aperçu du prototype</span>
-      <button class="language-button experience-language" id="language-button" type="button" aria-label="Passer à l'anglais">FR</button>
+    <header class="site-header public-header auth-site-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../../index.html" aria-label="JoyFund, accueil" data-i18n-aria-label="navHome">
+          <img src="../../joyfund-design-system/14-assets/logos/joyfund-logo.png" alt="JoyFund" />
+        </a>
+        <nav class="primary-nav" aria-label="Navigation principale">
+          <a href="../../mission/index.html" data-i18n="navMission">Notre mission</a>
+          <a href="../../campaigns/index.html" data-i18n="navCampaigns">Campagnes</a>
+          <a href="../../stories/index.html" data-i18n="navStories">Histoires</a>
+          <a href="../../journal/index.html" data-i18n="navJournal">Le journal</a>
+        </nav>
+        <div class="header-actions">
+          <button class="language-button" id="language-button" type="button" aria-label="Passer à l'anglais" data-i18n-aria-label="languageSwitch">FR</button>
+          <a class="header-cta" href="../../campaigns/index.html" data-i18n="supportMother">Soutenir une mère</a>
+          <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu" data-i18n-aria-label="menuOpen">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation mobile" data-i18n-aria-label="navPrimaryLabel">
+        <a href="../../index.html" data-i18n="navHome">Accueil</a>
+        <a href="../../mission/index.html" data-i18n="navMission">Notre mission</a>
+        <a href="../../campaigns/index.html" data-i18n="navCampaigns">Campagnes</a>
+        <a href="../../stories/index.html" data-i18n="navStories">Histoires</a>
+        <a href="../../about/index.html" data-i18n="navAbout">À propos</a>
+        <a href="../../help/index.html" data-i18n="navHelp">Centre d’aide</a>
+        <a href="../../journal/index.html" data-i18n="navJournal">Le journal</a>
+        <a href="../../index.html#faq" data-i18n="navFaq">Questions</a>
+        <a class="button button-primary" href="../../campaigns/index.html" data-i18n="supportMother">Soutenir une mère</a>
+      </nav>
     </header>
     <main class="auth-main" id="main"><div id="auth-root"></div></main>
     <footer class="experience-footer">

@@ -1,4 +1,5 @@
 import { getLanguage, onLanguageChange } from "../core/i18n.js";
+import { refreshReveal } from "../core/reveal.js";
 import { escapeHTML } from "../core/experience-utils.js";
 import { experienceText } from "../i18n/experience-translations.js";
 
@@ -129,6 +130,7 @@ export function initStartJoyfund() {
         <p>${t("startFinalText")}</p>
         <a class="button button-primary" href="../campaign-creation/index.html">${t("startCta")}</a>
       </section>`;
+    refreshReveal(content);
   }
 
   onLanguageChange(render);

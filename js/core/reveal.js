@@ -1,78 +1,106 @@
 import { getLastScrollDirection } from "./navigation.js";
 
 let initialized = false;
+let revealObserver = null;
+let sectionObserver = null;
 
-export function initReveal() {
-  if (initialized) return;
-  initialized = true;
-  const observer =
-    "IntersectionObserver" in window
-      ? new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                entry.target.classList.remove("exit-up", "exit-down");
-              } else {
-                entry.target.classList.remove("visible");
-                entry.target.classList.add(
-                  getLastScrollDirection() >= 0 ? "exit-down" : "exit-up",
-                );
-              }
-            });
-          },
-          { threshold: 0.08 },
-        )
-      : null;
+const revealSelectors = [
+  ".journey-stage",
+  ".campaign-feature",
+  ".campaign-tile",
+  ".create-steps li",
+  ".community-note",
+  ".trust-list article",
+  ".impact-model article",
+  ".story-featured",
+  ".story-row",
+  ".featured-article",
+  ".aside-item",
+  ".faq-list details",
+  ".start-editorial-copy",
+  ".start-editorial-image",
+  ".start-section-heading",
+  ".start-stat-grid",
+  ".start-video-figure",
+  ".start-collective-image",
+  ".start-collective-copy",
+  ".start-audience-list",
+  ".start-process-list",
+  ".start-process-cta",
+  ".start-trust-section > figure",
+  ".start-trust-section > div",
+  ".start-final-section",
+  ".auth-form-panel",
+  ".auth-form-content .form-feedback",
+  ".auth-story-panel",
+];
 
-  const sectionObserver =
-    "IntersectionObserver" in window
-      ? new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              entry.target.classList.toggle("in-view", entry.isIntersecting);
-            });
-          },
-          { threshold: 0.18 },
-        )
-      : null;
-
-  document.querySelectorAll("main > section").forEach(function (section) {
-    if (sectionObserver) sectionObserver.observe(section);
-  });
-
-  const canvasElements = [
-    ".journey-stage",
-    ".campaign-feature",
-    ".campaign-tile",
-    ".create-steps li",
-    ".community-note",
-    ".trust-list article",
-    ".impact-model article",
-    ".story-featured",
-    ".story-row",
-    ".featured-article",
-    ".aside-item",
-    ".faq-list details",
-  ];
-  canvasElements.forEach(function (selector) {
-    document.querySelectorAll(selector).forEach(function (el) {
-      el.classList.add("reveal");
+function observeContent(root) {
+  revealSelectors.forEach((selector) => {
+    root.querySelectorAll(selector).forEach((element) => {
+      element.classList.add("reveal");
     });
   });
 
-  document.querySelectorAll(".reveal").forEach(function (el, index) {
-    el.classList.add(index % 2 === 0 ? "from-left" : "from-right");
-    const siblings = el.parentElement
-      ? Array.from(el.parentElement.children).filter((child) =>
+  root.querySelectorAll(".reveal").forEach((element, index) => {
+    if (element.classList.contains("visible")) return;
+    element.classList.add(index % 2 === 0 ? "from-left" : "from-right");
+    const siblings = element.parentElement
+      ? Array.from(element.parentElement.children).filter((child) =>
           child.classList.contains("reveal"),
         )
       : [];
-    const siblingIndex = siblings.indexOf(el);
-    el.style.transitionDelay =
+    const siblingIndex = siblings.indexOf(element);
+    element.style.transitionDelay =
       siblingIndex >= 0 ? `${(siblingIndex % 5) * 70}ms` : "0ms";
-    if (observer) observer.observe(el);
-    else el.classList.add("visible");
+    if (revealObserver) revealObserver.observe(element);
+    else element.classList.add("visible");
   });
+}
 
+export function initReveal() {
+  if (!initialized) {
+    initialized = true;
+    const reducedMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              entry.target.classList.remove("exit-up", "exit-down");
+            } else {
+              entry.target.classList.remove("visible");
+              entry.target.classList.add(
+                getLastScrollDirection() >= 0 ? "exit-down" : "exit-up",
+              );
+            }
+          });
+        },
+        { threshold: 0.08 },
+      );
+      sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle("in-view", entry.isIntersecting);
+          });
+        },
+        { threshold: 0.18 },
+      );
+    }
+
+    document.querySelectorAll("main > section").forEach((section) => {
+      if (sectionObserver) sectionObserver.observe(section);
+      else section.classList.add("in-view");
+    });
+  }
+
+  observeContent(document);
+}
+
+export function refreshReveal(root) {
+  if (!initialized) initReveal();
+  if (root) observeContent(root);
 }

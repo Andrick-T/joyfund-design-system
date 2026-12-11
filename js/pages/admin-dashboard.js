@@ -18,6 +18,12 @@ import { experienceText } from "../i18n/experience-translations.js";
 
 const ADMIN_VIEWS = new Set(["overview", "campaigns", "platform", "account"]);
 const PLATFORM_SECTIONS = new Set(["information", "settings", "records"]);
+const ADMIN_NAV_ITEMS = [
+  ["overview", "adminNavOverview"],
+  ["campaigns", "adminNavCampaigns"],
+  ["platform", "adminNavPlatform"],
+  ["account", "adminNavAccount"],
+];
 const ADMIN_PREFERENCES_PREFIX = "joyfundPrototypeAdminPreferences:";
 const ADMIN_PHOTO_PREFIX = "joyfundPrototypeAdminPhoto:";
 
@@ -187,11 +193,12 @@ export function initAdminDashboard() {
       <aside class="workspace-sidebar" aria-label="${escapeHTML(experienceText("adminTitle"))}">
         <p class="workspace-eyebrow">${escapeHTML(experienceText("prototypeLabel"))}</p>
         <h1 class="workspace-sidebar-title">${escapeHTML(experienceText("adminTitle"))}</h1>
+        <label class="sr-only" for="admin-mobile-nav">${escapeHTML(experienceText("adminTitle"))}</label>
+        <select class="workspace-mobile-destination" id="admin-mobile-nav" aria-label="${escapeHTML(experienceText("adminTitle"))}">
+          ${ADMIN_NAV_ITEMS.map(([view, key]) => `<option value="${view}" ${state.view === view ? "selected" : ""}>${escapeHTML(experienceText(key))}</option>`).join("")}
+        </select>
         <nav class="workspace-nav" aria-label="${escapeHTML(experienceText("adminTitle"))}">
-          ${navButton("overview", "adminNavOverview")}
-          ${navButton("campaigns", "adminNavCampaigns")}
-          ${navButton("platform", "adminNavPlatform")}
-          ${navButton("account", "adminNavAccount")}
+          ${ADMIN_NAV_ITEMS.map(([view, key]) => navButton(view, key)).join("")}
         </nav>
         <button class="workspace-logout" type="button" id="admin-logout">${escapeHTML(experienceText("logout"))}</button>
       </aside>
@@ -409,6 +416,9 @@ export function initAdminDashboard() {
   }
 
   function bindCommon() {
+    root.querySelector("#admin-mobile-nav")?.addEventListener("change", (event) => {
+      goTo(event.target.value);
+    });
     root.querySelectorAll("[data-view]").forEach((button) => {
       button.addEventListener("click", () => goTo(button.dataset.view));
     });

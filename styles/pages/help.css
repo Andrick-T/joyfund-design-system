@@ -18,7 +18,7 @@
   min-height: 50px;
   padding: 11px 14px;
   border: 1px solid var(--field-border);
-  border-radius: 0;
+  border-radius: var(--jf-radius-interactive);
   background: var(--white);
   color: var(--ink);
 }
@@ -26,6 +26,10 @@
 .help-search input:focus-visible {
   outline: 3px solid var(--primary-600);
   outline-offset: 2px;
+}
+
+.help-search input:hover:not(:disabled) {
+  border-color: var(--jf-border-strong);
 }
 
 .help-page-intro {

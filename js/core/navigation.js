@@ -1,3 +1,5 @@
+import { getTranslations } from "./i18n.js";
+
 let lastScrollDirection = 1;
 let initialized = false;
 
@@ -14,18 +16,29 @@ export function initNavigation() {
   if (menuButton && mobileMenu) {
     menuButton.addEventListener("click", function () {
       const open = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!open));
-      mobileMenu.classList.toggle("open", !open);
-      document.body.classList.toggle("menu-open", !open);
+      setMobileMenuOpen(!open, false);
     });
 
     mobileMenu.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
-        menuButton.setAttribute("aria-expanded", "false");
-        mobileMenu.classList.remove("open");
-        document.body.classList.remove("menu-open");
+        setMobileMenuOpen(false, false);
       });
     });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        event.preventDefault();
+        setMobileMenuOpen(false, true);
+      }
+    });
+
+    function setMobileMenuOpen(open, restoreFocus) {
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", getTranslations()[open ? "menuClose" : "menuOpen"]);
+      mobileMenu.classList.toggle("open", open);
+      document.body.classList.toggle("menu-open", open);
+      if (restoreFocus) menuButton.focus();
+    }
   }
 
   let lastScrollY = window.scrollY;

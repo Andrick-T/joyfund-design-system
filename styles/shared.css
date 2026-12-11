@@ -151,6 +151,7 @@ main > section.in-view {
   background: transparent;
   color: inherit;
   padding: 8px 4px;
+  border-radius: var(--jf-radius-interactive);
   font-size: 13px;
   font-weight: 700;
 }
@@ -160,6 +161,7 @@ main > section.in-view {
   display: inline-flex;
   align-items: center;
   padding: 10px 16px;
+  border-radius: var(--jf-radius-interactive);
   background: var(--white);
   color: var(--deep-green);
   font-size: 13px;
@@ -176,6 +178,7 @@ main > section.in-view {
   width: 44px;
   height: 44px;
   border: 0;
+  border-radius: var(--jf-radius-interactive);
   background: transparent;
   padding: 12px 9px;
   color: inherit;
@@ -199,7 +202,7 @@ main > section.in-view {
   justify-content: center;
   gap: 10px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--jf-radius-interactive);
   padding: 13px 20px;
   font-size: 14px;
   font-weight: 730;
@@ -213,6 +216,17 @@ main > section.in-view {
 
 .button:hover {
   transform: translateY(-1px);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.62;
+  transform: none;
 }
 
 .button-primary {
@@ -498,6 +512,12 @@ svg {
 
 @media (prefers-reduced-motion: reduce) {
 .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+main > section {
     opacity: 1;
     transform: none;
     transition: none;

@@ -60,6 +60,10 @@ export function applyLanguage() {
     const key = el.dataset.i18nAriaLabel;
     if (c[key]) el.setAttribute("aria-label", c[key]);
   });
+  const menuButton = document.querySelector("#menu-button");
+  if (menuButton?.getAttribute("aria-expanded") === "true") {
+    menuButton.setAttribute("aria-label", c.menuClose);
+  }
   document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
     const key = el.dataset.i18nAlt;
     if (c[key]) el.setAttribute("alt", c[key]);

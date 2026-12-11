@@ -37,7 +37,7 @@
   min-height: 50px;
   padding: 11px 14px;
   border: 1px solid var(--field-border);
-  border-radius: 0;
+  border-radius: var(--jf-radius-interactive);
   background: var(--white);
   color: var(--ink);
 }
@@ -46,6 +46,11 @@
 .campaign-sort select:focus-visible {
   outline: 3px solid var(--primary-600);
   outline-offset: 2px;
+}
+
+.campaign-search input:hover:not(:disabled),
+.campaign-sort select:hover:not(:disabled) {
+  border-color: var(--jf-border-strong);
 }
 
 .campaign-search .button {
@@ -78,6 +83,7 @@
   min-height: 42px;
   padding: 8px 13px;
   border: 1px solid var(--line);
+  border-radius: var(--jf-radius-interactive);
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -254,6 +260,7 @@
   min-width: 44px;
   min-height: 44px;
   border: 1px solid var(--line);
+  border-radius: var(--jf-radius-interactive);
   background: var(--white);
   cursor: pointer;
 }

@@ -358,6 +358,7 @@ const copy = {
     navPrimaryLabel: "Navigation principale",
     languageSwitch: "Passer à l’anglais",
     menuOpen: "Ouvrir le menu",
+    menuClose: "Fermer le menu",
     campaignPageKicker: "Découvrir",
     campaignPageTitle: "Des besoins de soins, des réponses collectives.",
     campaignPageIntro:
@@ -735,6 +736,7 @@ const copy = {
     navPrimaryLabel: "Primary navigation",
     languageSwitch: "Switch to French",
     menuOpen: "Open menu",
+    menuClose: "Close menu",
     campaignPageKicker: "Discover",
     campaignPageTitle: "Care needs. Community responses.",
     campaignPageIntro:

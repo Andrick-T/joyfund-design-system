@@ -1,4 +1,5 @@
 import { getLanguage, onLanguageChange } from "../core/i18n.js";
+import { refreshReveal } from "../core/reveal.js";
 import {
   createPrototypeSession,
   findPrototypeProfile,
@@ -76,6 +77,7 @@ export function initAuth() {
     resetComplete: false,
     pending: false,
   };
+  let renderedOnce = false;
 
   if (params.get("expired") === "1") {
     state.feedback = { key: "sessionExpired", type: "error" };
@@ -189,11 +191,18 @@ export function initAuth() {
     }
 
     root.innerHTML = `<div class="auth-layout">
-      <section class="auth-form-panel" aria-label="${escapeHTML(t("login"))}">
+      <section class="auth-form-panel reveal from-left" aria-label="${escapeHTML(t("login"))}">
         <div class="auth-form-content">${formContent}</div>
       </section>
       ${authPanel()}
     </div>`;
+    if (renderedOnce) {
+      root.querySelectorAll(".auth-form-panel, .auth-story-panel").forEach((panel) => {
+        panel.classList.add("reveal", "visible");
+      });
+    }
+    refreshReveal(root);
+    renderedOnce = true;
     bindInteractions();
   }
 

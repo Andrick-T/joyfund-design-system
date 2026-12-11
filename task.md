@@ -1,28 +1,207 @@
-## correction on landing page, donation page and additional pages inserted
+# JoyFund — Visual & UX Correction Pass
 
-the landing page's hero should be an auto slider, timed to 5 secs autoslide, 3 slides. Each slider has: image background, h1 text, p text as accompagning the h1 text, two action buttons (the first being the buttons specific to that slider and the second being the 'eplore campaigns buttons all sliders wil have)
+## Objective
 
-- slide 1: `Start a joyfind slider, btn specific to this slider 'start a joyfund'. H1 text, p text and image should be gotten from inspiration via https://joy-fund.com/fr/about#why-joyfund-matters.`
-- slide 2: `Share a drink slider, btn specific to this slider 'share a drink'. H1: 'Share a dink with a pregnant woman today.' p: 'You don't have to be wealthy, 500 FCFA today can change a life' | 'One person sharing the value of one drink may seem small. Thousands of us sharing one can become something powerful.'`
-- slide 3: `The current hero with same content. Only change is on the button value`
+Improve the visual quality, consistency, usability, and responsive behaviour of the existing JoyFund implementation.
 
-Each page specific btn will lead to a page dedicated for these. We'll thus have to set up the share a drink campaig so it has a campagin details page and the btn on slider 2 will lead here.
+The current result feels like a collection of generic, AI-generated content pages rather than a cohesive, professionally designed website and application. The goal is to correct that impression and bring the implementation in line with the visual direction and UX decisions already established.
 
-# 1 For slider 1, the btn will lead the users to a presentation page where they have all information about starting a campaign, both images, videos, stats of impact created and throughout the pae, at least 3 btns to prompt them to start their own joyfund then and there. If the user already has an account and is logged in, he is taken directly to the campaign creation page. Else, he is taken to the login page. If he has no account, he is prompted to creat one.
+This is a **visual and UX refinement task**, not a new product-design exercise.
 
-# 2 For slide 3, the user is taken to the donation page. We'll twitch the donation worflow in such a way that, there should be but one button, 'Submit donation'. All the 4 donation steps should happen in a single screen no next or previous btn. The steps are handled by a flow or progress bar, that connects the step numbers (1)-----(2)-----(3)------(4) the bar turning green truquoise as well as the step number as the user progresses, with the content of the current step appearing on screen automatically when user gets there. The simulation for this prototype must be deep as in simulate a real transaction, so ask all inputs necessary depending on the payment medium for instance(if by mtn mobile money, ask phon number, if by credit card, ask relevant credit card details etc).
+## 1. Work within the approved specifications
 
-\*\*\* I am wondering if the donation should indeed be a seperate page or a modal that opens on the current page. If we are to go for a modal, it can be screen centered (my preference) or sidebar type.
+The existing approved product, UX, information architecture, screen inventory, visual identity, design tokens, and page specifications are authoritative.
 
-for the payment simulation, it should be seamless as behave as though it were a real payment. no mention of simulation or not real or anything of the sort should feature. even though there is no backend or api to really make a payment, there should be a json that stores all possible outcomes of a payment attempt and the simulation will randomly select a case on payment click and act accordingly, with a success or failure or any other case message toast, loading states etc.
+- Preserve all previously approved page structures, content requirements, navigation destinations, user journeys, and functional behaviours.
+- Do not redesign the product architecture or invent new features.
+- Do not remove existing functionality to simplify the implementation.
+- Do not reinterpret approved specifications based on personal preference.
+- Make low-level artistic and implementation decisions where necessary, while respecting the established design direction.
+- Do not modify the design-system documentation or introduce a competing design system.
 
-## start a joyfund flow.
+Before changing anything, inspect the existing implementation and relevant design-system files. Understand the available tokens, components, styles, assets, and animations. Reuse them wherever appropriate.
 
-When on the 'start a joyfund' page, he reads all information and then can chose to click the button. Onlcick, the system automatically detects if it is a logged in user or not (perhaps through sessions). If logged in, he is directly taken to the campagin creation page where he can create a campaign. (If this page hasn't been build yet, we'll design it together). If not logged it, he is taken to the log in page where he is by default prompted to put in his log in credentials or log in with google. If not signed up user, he is prompted to sign up first then taken back to log in page upon completion of signup process.
-once user is logged in, his session is recovered and he is taken to the campaign creation page.
+## 2. Authentication pages
 
-To do here:
+The authentication experience must follow the previously approved desktop and mobile layouts.
 
-- verify all concerned pages exists, if not exist, create:
-- concerned pages here include : auth/(login, signup, forgot password), campaign creation page, user dashboard (if deemed really necessary), admin dashboard to see and manage all activites on the app and have all stats.
-- 'Start a joyfund' page must also be modified so that it contains an explanatory video, or a few such videos. It should be rich in content for the user to have all he needs to understand the idea behind joyfund, truly get inspiration from the original website. For prototype, we can take a random video(s) (only its url perhaps from youtube and display it neatly on the webpage). Page layout is extremely important here. We should have a video on Joyfund, why neonatal care matters, etc etc with images, text, statistics etc. About 3 start a joyfund button displayed throughout the screen so that at any time, the user can decide to start a joyfund.
+**Desktop**
+
+Use the approved two-zone composition:
+
+- A clear, well-prioritized form area.
+- An editorial image and mission area that communicates JoyFund's identity and purpose.
+- A balanced composition in which the form remains the primary interaction area.
+- Proper spacing, typography, alignment, and visual hierarchy.
+
+This must not become a generic centered form inside an oversized floating card.
+
+**Mobile**
+
+Follow the approved mobile adaptation:
+
+- Prioritize the authentication form.
+- Reduce the image and secondary editorial content without eliminating JoyFund's identity.
+- Ensure comfortable full-width fields and actions.
+- Avoid wasting valuable vertical space.
+
+Apply the same visual language to Login, Signup, Forgot Password, Reset Password, and their associated success or confirmation states.
+
+Additional corrections:
+
+- Every authentication page must provide an obvious way to return to the public website, with access to relevant public navigation.
+- Use appropriate JoyFund photography rather than generic decorative imagery.
+- Keep the logo proportionate. It must never dominate the top section, regardless of screen size.
+- Maintain consistency between all authentication screens.
+
+## 3. Public navigation and Start a JoyFund
+
+The Start a JoyFund page must have the complete public header and navigation previously agreed upon.
+
+The existing header, which exposes only a limited number of links, is insufficient.
+
+Implement the established public navigation consistently, including:
+
+- The JoyFund brand and logo.
+- The agreed public navigation destinations.
+- Language selection.
+- The relevant primary action.
+- A functional mobile navigation pattern.
+
+The mobile navigation must be usable, not merely a compressed desktop navigation.
+
+The header should remain visually balanced: the logo must identify the platform without taking disproportionate space.
+
+## 4. Start a JoyFund — visual composition
+
+Preserve the eight approved sections and their existing content requirements. Do not turn the page into a generic article with eight consecutive text blocks.
+
+Improve its visual storytelling and overall rhythm.
+
+In particular:
+
+- Make the boundaries between major sections perceptible through deliberate spacing, background variations, dividers, or borders where appropriate.
+- Give each section a visual composition suited to its purpose.
+- Use meaningful photography, existing JoyFund media, and the already identified videos.
+- Introduce appropriate variation in layouts, image placement, typography, and content density.
+- Use asymmetry and editorial composition where they improve the experience.
+- Make important messages and calls to action visually distinguishable.
+- Avoid repeating the same section layout throughout the page.
+- Avoid unnecessary cards, decorative containers, and excessive rounded surfaces.
+
+The page should feel like a complete public-facing website experience, not a sequence of documentation sections.
+
+## 5. Dashboards and responsive navigation
+
+Apply the approved dashboard navigation behaviour consistently to both Organizer and Admin dashboards.
+
+**Desktop**
+
+- Maintain a persistent vertical sidebar.
+- Keep the active destination clearly identifiable.
+- Preserve the content area's available space and visual hierarchy.
+
+**Mobile**
+
+- Replace the current wrapping navigation links with a compact dropdown-style destination selector.
+- Display the currently selected destination as the selector's label, for example: `Overview ▾`.
+- On interaction, reveal the available destinations.
+- After selection, close the menu and update the active destination label.
+- Ensure the control is accessible and comfortable to use on touch screens.
+
+Do not display all dashboard navigation destinations as a long list above the page content on mobile.
+
+Keep the existing dashboard destinations, permissions, data, and behaviours intact.
+
+## 6. Form controls, buttons, and interaction states
+
+Use a consistent **10px border radius** for inputs, selects, textareas, and buttons across the application.
+
+The shared button styling already uses this radius. Align the form controls with it rather than introducing another visual convention.
+
+Inspect all relevant form styles, including campaign creation, campaign editing, account settings, administration forms, and authentication.
+
+Also ensure that controls have coherent:
+
+- Default states.
+- Hover states.
+- Focus-visible states.
+- Disabled states.
+- Validation and error states.
+- Loading states.
+
+Do not solve consistency by applying a superficial global CSS override that breaks existing components. Correct the underlying styles and component rules where necessary.
+
+## 7. Existing animations and motion
+
+The project already contains a reveal-animation system and associated motion styles.
+
+Inspect and reuse the existing implementation, including the shared reveal classes and the existing reveal behaviour.
+
+Apply motion selectively to improve the experience:
+
+- Section entrances.
+- Relevant image and content reveals.
+- Appropriate transitions between interactive states.
+- Navigation and dropdown interactions where useful.
+
+Do not animate every paragraph or every element independently. Motion should reinforce hierarchy and guide attention, not become a distraction.
+
+Respect the existing reduced-motion accessibility support. Do not introduce a separate animation framework or duplicate the existing system.
+
+## 8. Additional visual and UX problems
+
+Do not limit the correction to the explicitly listed issues.
+
+Inspect the implementation for other problems that undermine the quality of the experience, including:
+
+- Inconsistent headers and navigation between public and authentication pages.
+- Missing or weak visual hierarchy.
+- Inconsistent spacing, alignment, typography, and section proportions.
+- Repetitive layouts and unnecessary card-based compositions.
+- Poor use of available viewport space.
+- Oversized logos, headings, or decorative elements.
+- Weak image selection, cropping, or placement.
+- Mobile overflow, cramped controls, and awkward responsive transitions.
+- Inconsistent form feedback and interaction states.
+- Unclear distinction between primary and secondary actions.
+- Missing visual separation between unrelated content areas.
+- Accessibility issues affecting keyboard navigation, focus, contrast, and touch interaction.
+
+Fix issues that are genuinely present in the implementation. Do not invent problems or make unnecessary changes simply to increase the scope of the task.
+
+## 9. Implementation constraints
+
+- Preserve the current project architecture and technology choices.
+- Reuse existing design tokens, shared styles, components, and assets.
+- Do not introduce arbitrary colors, typography, radii, shadows, or spacing values when an approved token already exists.
+- Do not add dependencies for visual effects that can be achieved with the existing stack.
+- Keep the implementation responsive across desktop, tablet, and mobile.
+- Preserve French and English support, including layout behaviour for both languages.
+- Do not replace meaningful content with placeholder text.
+- Do not use generic stock imagery when appropriate JoyFund assets or existing project media are available.
+- Do not break existing routes, authentication flows, dashboard actions, or application state.
+- Avoid broad rewrites where targeted corrections are sufficient.
+
+## 10. Verification and delivery
+
+After implementation:
+
+1. Review all corrected pages on desktop and mobile viewports.
+2. Verify the authentication layouts and navigation back to public pages.
+3. Verify the public header and mobile navigation on Start a JoyFund.
+4. Verify the dashboard sidebar on desktop and dropdown navigation on mobile, for both Organizer and Admin.
+5. Check form-control consistency and interaction states.
+6. Verify that existing animations work and respect reduced-motion preferences.
+7. Check that no approved content, route, or functionality has been unintentionally removed.
+8. Check for responsive overflow, broken layouts, console errors, and obvious accessibility regressions.
+
+Provide a concise implementation report containing:
+
+- The visual and UX issues identified.
+- The corrections made, grouped by page or shared component.
+- The principal files changed.
+- Any issues that could not be resolved and why.
+- The verification performed and its results.
+
+**Do not commit, push, or publish changes to GitHub.** Leave all modifications in the local working tree for review.
