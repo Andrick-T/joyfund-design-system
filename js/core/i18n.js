@@ -78,7 +78,15 @@ export function applyLanguage() {
 }
 
 function toggleLanguage() {
-  language = language === "fr" ? "en" : "fr";
+  setLanguage(language === "fr" ? "en" : "fr");
+}
+
+export function setLanguage(nextLanguage) {
+  if (nextLanguage !== "fr" && nextLanguage !== "en") {
+    throw new TypeError("Unsupported JoyFund language.");
+  }
+  if (language === nextLanguage) return;
+  language = nextLanguage;
   localStorage.setItem("joyfund-language", language);
   applyLanguage();
 }

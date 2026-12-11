@@ -15,3 +15,14 @@ Each page specific btn will lead to a page dedicated for these. We'll thus have 
 \*\*\* I am wondering if the donation should indeed be a seperate page or a modal that opens on the current page. If we are to go for a modal, it can be screen centered (my preference) or sidebar type.
 
 for the payment simulation, it should be seamless as behave as though it were a real payment. no mention of simulation or not real or anything of the sort should feature. even though there is no backend or api to really make a payment, there should be a json that stores all possible outcomes of a payment attempt and the simulation will randomly select a case on payment click and act accordingly, with a success or failure or any other case message toast, loading states etc.
+
+## start a joyfund flow.
+
+When on the 'start a joyfund' page, he reads all information and then can chose to click the button. Onlcick, the system automatically detects if it is a logged in user or not (perhaps through sessions). If logged in, he is directly taken to the campagin creation page where he can create a campaign. (If this page hasn't been build yet, we'll design it together). If not logged it, he is taken to the log in page where he is by default prompted to put in his log in credentials or log in with google. If not signed up user, he is prompted to sign up first then taken back to log in page upon completion of signup process.
+once user is logged in, his session is recovered and he is taken to the campaign creation page.
+
+To do here:
+
+- verify all concerned pages exists, if not exist, create:
+- concerned pages here include : auth/(login, signup, forgot password), campaign creation page, user dashboard (if deemed really necessary), admin dashboard to see and manage all activites on the app and have all stats.
+- 'Start a joyfund' page must also be modified so that it contains an explanatory video, or a few such videos. It should be rich in content for the user to have all he needs to understand the idea behind joyfund, truly get inspiration from the original website. For prototype, we can take a random video(s) (only its url perhaps from youtube and display it neatly on the webpage). Page layout is extremely important here. We should have a video on Joyfund, why neonatal care matters, etc etc with images, text, statistics etc. About 3 start a joyfund button displayed throughout the screen so that at any time, the user can decide to start a joyfund.

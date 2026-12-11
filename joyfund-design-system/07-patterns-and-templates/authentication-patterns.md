@@ -413,3 +413,17 @@ It does not define:
 - Payment-provider authentication behavior.
 
 Security implementation and authorization rules must be defined and enforced by the appropriate backend and security specifications.
+
+## 19. Static Prototype Authentication Boundaries
+
+The JoyFund static prototype may demonstrate authentication navigation and workspace states, but it does not authenticate identities or authorize access to real platform data.
+
+- A local account profile may be saved in the current browser to demonstrate registration and organizer setup. Passwords and recovery values must never be stored.
+- A prototype sign-in may create a temporary local session for a previously registered local profile. The interface must disclose that credentials are not verified by a server.
+- The System Administrator preview entry must be explicit and visibly identified as a prototype-only role preview. It must not be presented as an administrative credential or a production access method.
+- Google sign-in may show an explanatory prototype state only. It must not imply that OAuth is connected.
+- Password recovery may demonstrate the requested steps, but must not claim that an email was sent or that a real password was changed.
+- Local session flags and frontend route guards exist only to demonstrate navigation. They are user-editable and must never be treated as authentication or authorization controls.
+- Prototype account and campaign data remain in the current browser and are not sent to JoyFund.
+
+Any production implementation must replace these demonstrations with server-backed identity verification, authorization, secure session management, recovery delivery, and audit behavior. Public campaign access and guest donation must remain independent of mandatory registration.

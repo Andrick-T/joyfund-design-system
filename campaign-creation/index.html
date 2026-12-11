@@ -4,43 +4,29 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#17AD9F" />
-    <title data-i18n="startEntryTitle">Votre idée de campagne commence ici · JoyFund</title>
+    <title>Créer un JoyFund · JoyFund</title>
     <link rel="stylesheet" href="../styles/tokens.css" />
     <link rel="stylesheet" href="../styles/base.css" />
     <link rel="stylesheet" href="../styles/shared.css" />
     <link rel="stylesheet" href="../styles/pages/experiences.css" />
+    <link rel="stylesheet" href="../styles/pages/workspaces.css" />
   </head>
   <body data-page="campaignCreation">
     <a class="skip-link" href="#main" data-i18n="skipMain">Aller au contenu</a>
-    <header class="experience-header">
+    <header class="experience-header product-header">
       <a class="experience-brand" href="../index.html" aria-label="JoyFund" data-i18n-aria-label="navHome">
         <img src="../joyfund-design-system/14-assets/logos/joyfund-logo.png" alt="JoyFund" />
       </a>
-      <a href="../start-a-joyfund/index.html" data-i18n="startPageKicker">Créer un JoyFund</a>
+      <a href="../start-a-joyfund/index.html" data-exp-key="startJoyfund">Créer un JoyFund</a>
       <button class="language-button experience-language" id="language-button" type="button" aria-label="Passer à l'anglais" data-i18n-aria-label="languageSwitch">FR</button>
     </header>
-    <main class="creation-entry-main" id="main">
-      <section class="creation-entry-content">
-        <p class="section-kicker" data-i18n="startPageKicker">Créer un JoyFund</p>
-        <h1 data-i18n="startEntryTitle">Une idée de campagne commence ici.</h1>
-        <p class="experience-lede" data-i18n="startEntryIntro">Le parcours cible commence par une connexion ou la création facultative d’un compte, puis mène à la création de campagne.</p>
-        <form id="creation-entry-form">
-          <fieldset>
-            <legend data-i18n="creationEntryButtonLabel">Choisir le parcours de création de campagne</legend>
-            <label><input type="radio" name="entry-path" value="sign-in" /><span data-i18n="startEntryExisting">J’ai déjà un compte</span></label>
-            <label><input type="radio" name="entry-path" value="register" /><span data-i18n="startEntryNew">Je souhaite créer un compte</span></label>
-          </fieldset>
-          <p class="creation-entry-feedback" id="creation-entry-feedback" role="status" aria-live="polite" data-i18n="startEntryNoSelection">Choisissez une option pour voir le parcours prévu.</p>
-          <button class="button button-primary" type="submit" data-i18n="startEntryContinue">Continuer</button>
-        </form>
-        <p class="prototype-note" data-i18n="startEntryPrototype">Aucune donnée n’est envoyée ou enregistrée.</p>
-        <a class="text-arrow" href="../start-a-joyfund/index.html" data-i18n="startPageKicker">Créer un JoyFund</a>
-      </section>
+    <main class="creation-workspace-main" id="main">
+      <div id="campaign-creation-root"></div>
     </main>
     <footer class="experience-footer">
-      <a href="../index.html" data-i18n="navHome">Accueil</a>
-      <a href="../campaigns/index.html" data-i18n="navCampaigns">Campagnes</a>
-      <span data-i18n="prototypeNotice">Interface prototype · Campagnes et paiements illustratifs.</span>
+      <a href="../index.html" data-exp-key="home">Accueil</a>
+      <a href="../campaigns/index.html" data-exp-key="campaignListing">Campagnes</a>
+      <span data-exp-key="prototypeLabel">Aperçu du prototype</span>
     </footer>
     <script type="module" src="../app.js"></script>
   </body>
