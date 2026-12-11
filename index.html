@@ -10,9 +10,12 @@
       content="JoyFund mobilise la solidarité locale pour l'accès aux soins maternels et néonataux essentiels au Cameroun."
       data-i18n-content="descriptionHome"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/shared.css" />
+    <link rel="stylesheet" href="./styles/pages/home.css" />
   </head>
-  <body>
+  <body data-page="home">
     <a class="skip-link" href="#main">Aller au contenu</a>
     <header class="site-header" id="site-header">
       <div class="header-inner">
@@ -91,54 +94,64 @@
     </header>
 
     <main id="main">
-      <section class="hero" id="top">
-        <img
-          class="hero-photo"
-          src="./joyfund-design-system/14-assets/images/campaign-covers/istockphoto-2156120258-612x612.jpg"
-          alt="Photographie illustrative d’une mère avec son nouveau-né"
-        />
-        <div class="hero-wash"></div>
-        <div class="hero-frame">
-          <div class="hero-content">
-            <h1 data-i18n="heroTitle">
-              No mother should face childbirth alone.
-            </h1>
-            <p class="hero-lede" data-i18n="heroLede">
-              Together, we can help mothers overcome the financial and access
-              barriers that stand between them and essential care.
-            </p>
-            <div class="hero-actions">
-              <a
-                class="button button-primary"
-                href="./donate/index.html?initiative=general&source=home"
-                data-i18n="heroDonationCta"
-                >Donate</a
-              >
-              <a
-                class="hero-secondary"
-                href="./campaigns/index.html"
-                data-i18n="heroCampaignCta"
-                >Explore campaigns</a
-              >
+      <section class="hero joyfund-slider" id="top" aria-roledescription="carousel" aria-label="JoyFund">
+        <div class="hero-slides" aria-live="off">
+          <article class="hero-slide is-active" data-slide="0">
+            <img class="hero-photo" src="./joyfund-prototype-assets/images/community-support/team-community-planning.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
+            <div class="hero-wash"></div>
+            <div class="hero-frame">
+              <div class="hero-content">
+                <p class="hero-kicker" data-i18n="startSlideKicker">Moments that bring us together</p>
+                <h1 data-i18n="startSlideTitle">Start a JoyFund</h1>
+                <p class="hero-lede" data-i18n="startSlideText">Turn a celebration, milestone or shared initiative into a way to bring people together around maternal and newborn healthcare.</p>
+                <div class="hero-actions">
+                  <a class="button button-primary" href="./start-a-joyfund/index.html" data-i18n="startSlideCta">Start a JoyFund</a>
+                  <a class="hero-secondary" href="./campaigns/index.html" data-i18n="exploreCampaigns">Explore Campaigns</a>
+                </div>
+              </div>
+              <div class="hero-signature"><span data-i18n="signature">Your Joy Saves Lives.</span></div>
             </div>
+          </article>
+          <article class="hero-slide" data-slide="1" aria-hidden="true" inert>
+            <img class="hero-photo" data-src="./joyfund-prototype-assets/images/community-support/neighbors-solidarity.jpg" alt="" aria-hidden="true" decoding="async" />
+            <div class="hero-wash"></div>
+            <div class="hero-frame">
+              <div class="hero-content">
+                <p class="hero-kicker" data-i18n="drinkSlideKicker">A simple gesture, freely chosen</p>
+                <h1 data-i18n="drinkSlideTitle">Share a drink with a pregnant woman today.</h1>
+                <p class="hero-lede hero-drink-lede"><strong data-i18n="drinkSlideAmount">You don't have to be wealthy. 500 FCFA today can change a life.</strong><span data-i18n="drinkSlideCollective">One person sharing the value of one drink may seem small. Thousands of us sharing one can become something powerful.</span></p>
+                <div class="hero-actions">
+                  <a class="button button-primary" href="./campaigns/share-a-drink/index.html" data-i18n="drinkSlideCta">Share a drink</a>
+                  <a class="hero-secondary" href="./campaigns/index.html" data-i18n="exploreCampaigns">Explore Campaigns</a>
+                </div>
+              </div>
+              <div class="hero-signature"><span data-i18n="signature">Your Joy Saves Lives.</span></div>
+            </div>
+          </article>
+          <article class="hero-slide" data-slide="2" aria-hidden="true" inert>
+            <img class="hero-photo" data-src="./joyfund-design-system/14-assets/images/campaign-covers/istockphoto-2156120258-612x612.jpg" alt="" aria-hidden="true" decoding="async" />
+            <div class="hero-wash"></div>
+            <div class="hero-frame">
+              <div class="hero-content">
+                <p class="hero-kicker" data-i18n="heroKicker">Maternal & newborn health · Cameroon</p>
+                <h1 data-i18n="heroTitle">No mother should face childbirth alone.</h1>
+                <p class="hero-lede" data-i18n="heroLede">Together, we can help mothers overcome the financial and access barriers that stand between them and essential care.</p>
+                <div class="hero-actions">
+                  <a class="button button-primary" href="./campaigns/index.html" data-i18n="heroDonateNow">Donate Now</a>
+                  <a class="hero-secondary" href="./campaigns/index.html" data-i18n="exploreCampaigns">Explore Campaigns</a>
+                </div>
+              </div>
+              <div class="hero-signature"><span data-i18n="signature">Your Joy Saves Lives.</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="hero-controls">
+          <button type="button" class="hero-pause" data-slider-pause aria-pressed="false" data-i18n="sliderPause">Pause slides</button>
+          <div class="hero-indicators" role="group" aria-label="Choose a slide" data-i18n-aria-label="sliderIndicators">
+            <button type="button" data-slider-to="0" aria-label="Slide 1 of 3" data-i18n-aria-label="slideOneLabel" aria-current="true"></button>
+            <button type="button" data-slider-to="1" aria-label="Slide 2 of 3" data-i18n-aria-label="slideTwoLabel"></button>
+            <button type="button" data-slider-to="2" aria-label="Slide 3 of 3" data-i18n-aria-label="slideThreeLabel"></button>
           </div>
-          <div class="hero-signature">
-            <span data-i18n="signature">Your Joy Saves Lives.</span>
-          </div>
-          <!--<div class="hero-note">
-            <span class="hero-note-mark"
-              ><img
-                src="./joyfund-prototype-assets/icons/operations/shield-check.svg"
-                alt=""
-                aria-hidden="true"
-            /></span>
-            <p>
-              <strong data-i18n="verifiedSupport">Verified support</strong
-              ><br /><span data-i18n="verifiedDetail"
-                >Needs confirmed with partner facilities</span
-              >
-            </p> 
-          </div>-->
         </div>
       </section>
 
@@ -147,6 +160,8 @@
           <img
             src="./joyfund-prototype-assets/images/campaign-covers/1505340206836-black-women-pregnancy-deaths.webp"
             alt="Professionnelle de santé au chevet d'une patiente"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div class="mission-copy reveal">
@@ -249,6 +264,8 @@
             <img
               src="./joyfund-prototype-assets/images/healthcare/hospital-team.jpg"
               alt="Équipe médicale dans un établissement de santé"
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <div class="campaign-feature-copy">
@@ -288,6 +305,8 @@
             <img
               src="./joyfund-prototype-assets/images/campaign-covers/antenatal_care"
               alt=""
+              loading="lazy"
+              decoding="async"
             />
             <div>
               <p data-i18n="campaignTile1Location">
@@ -302,6 +321,8 @@
             <img
               src="./joyfund-prototype-assets/images/healthcare/elder-healthcare-support.jpg"
               alt=""
+              loading="lazy"
+              decoding="async"
             />
             <div>
               <p data-i18n="campaignTile2Location">Douala · Last-mile access</p>
@@ -358,6 +379,8 @@
             src="./joyfund-prototype-assets/images/community-support/community-youth-support.jpg"
             alt="Photographie illustrative de personnes réunies en communauté"
             data-i18n-alt="celebrationPhotoAlt"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div class="create-copy reveal">
@@ -540,10 +563,10 @@
           </p>
           <a
             class="button button-primary"
-            href="./donate/index.html?initiative=share-a-drink&source=home"
+            href="./campaigns/share-a-drink/index.html"
             data-i18n="shareDrinkCta"
           >
-            Make a one-time Share a Drink contribution
+            Discover Share a Drink
           </a>
         </div>
         <div class="share-drink-scenario">
@@ -612,6 +635,8 @@
             class="community-main"
             src="./joyfund-prototype-assets/images/community-support/volunteer-hands-together.jpg"
             alt="Communauté participant à une action collective"
+            loading="lazy"
+            decoding="async"
           />
           <article class="community-note community-note-one reveal">
             <span data-i18n="communityRole1">Donors</span>
@@ -659,6 +684,8 @@
           <img
             src="./joyfund-prototype-assets/images/campaign-covers/istockphoto-2156120287-612x612.jpg"
             alt="Équipement médical utilisé dans un cadre de soins"
+            loading="lazy"
+            decoding="async"
           />
           <blockquote data-i18n="trustQuote">
             The point is not simply to collect support. It is to make the
@@ -727,6 +754,8 @@
             <img
               src="./joyfund-prototype-assets/images/healthcare/doctor-clinic-consultation.jpg"
               alt="Illustration prototype d'une consultation médicale"
+              loading="lazy"
+              decoding="async"
             />
             <div>
               <p data-i18n="story1Meta">Illustrative story · Access to care</p>
@@ -742,6 +771,8 @@
             <img
               src="./joyfund-prototype-assets/images/community-support/team-community-planning.jpg"
               alt=""
+              loading="lazy"
+              decoding="async"
             />
             <div>
               <p data-i18n="story2Meta">Illustrative story · Community</p>
@@ -765,6 +796,8 @@
             <img
               src="./joyfund-prototype-assets/images/education/children-learning-classroom.jpg"
               alt="Enfants dans un environnement scolaire"
+              loading="lazy"
+              decoding="async"
             />
             <div class="article-body">
               <p class="article-meta" data-i18n="articleMeta">
@@ -892,6 +925,8 @@
         <img
           src="./joyfund-prototype-assets/images/campaign-covers/young-pregnant-black-woman-touching-her-belly-african-people_926199-4304142.avif"
           alt="Illustration d'une relation humaine de soutien"
+          loading="lazy"
+          decoding="async"
         />
         <div class="final-wash"></div>
         <div class="final-copy reveal">
@@ -908,7 +943,7 @@
           <div class="final-actions">
             <a
               class="button button-accent"
-              href="./donate/index.html?initiative=general&source=home"
+              href="./campaigns/index.html"
               data-i18n="heroDonationCta"
               >Donate</a
             >
@@ -932,6 +967,8 @@
           <img
             src="./joyfund-design-system/14-assets/logos/joyfund-logo.png"
             alt="JoyFund"
+            loading="lazy"
+            decoding="async"
           />
           <p data-i18n="footerTagline">
             Community-powered support for maternal and newborn health in
@@ -988,6 +1025,6 @@
       </div>
     </footer>
 
-    <script src="./app.js"></script>
+    <script type="module" src="./app.js"></script>
   </body>
 </html>

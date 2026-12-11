@@ -1,0 +1,132 @@
+.about-identity h2,
+.about-model h2,
+.about-ecosystem h2 {
+  margin: 0;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.about-model-list h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.about-model-list p {
+  max-width: 620px;
+  margin: 9px 0 0;
+  color: var(--secondary);
+}
+
+.about-page-intro {
+  padding-block: clamp(68px, 8vw, 112px);
+  background: var(--blue-pale);
+}
+
+.about-intro-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(32px, 7vw, 96px);
+  align-items: end;
+}
+
+.about-intro-grid .page-lede {
+  margin-top: 0;
+}
+
+.about-identity {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 7vw, 96px);
+  padding-block: clamp(64px, 8vw, 112px);
+}
+
+.about-identity-copy p {
+  margin-top: 0;
+  color: var(--secondary);
+}
+
+.about-identity-copy p + p {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.about-model {
+  padding-block: clamp(64px, 8vw, 104px);
+  background: var(--warm);
+}
+
+.about-model-heading {
+  max-width: 760px;
+}
+
+.about-model-list {
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+}
+
+.about-model-list article {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-model-list article > span {
+  color: var(--blue-800);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.about-ecosystem {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 7vw, 96px);
+  padding-block: clamp(64px, 8vw, 112px);
+}
+
+.about-ecosystem-heading > p:last-child {
+  color: var(--secondary);
+}
+
+.about-role-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.about-role-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-role-list span {
+  color: var(--secondary);
+  font-size: 14px;
+}
+
+@media (max-width: 820px) {
+.about-intro-grid,
+.about-identity,
+.about-ecosystem {
+    grid-template-columns: 1fr;
+  }
+
+.about-intro-grid {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+.about-identity h2,
+.about-model h2,
+.about-ecosystem h2 {
+    font-size: 36px;
+  }
+}

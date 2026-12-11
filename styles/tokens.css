@@ -1,0 +1,60 @@
+:root {
+  /* Prototype brand override; the design-system source tokens remain unchanged. */
+  --jf-green-50:#E8F7F5; --jf-green-100:#D0F0EC; --jf-green-200:#A8E4DE;
+  --jf-green-300:#7DD5CB; --jf-green-400:#45C3B5; --jf-green-500:#17AD9F;
+  --jf-green-600:#108F84; --jf-green-700:#0D756C; --jf-green-800:#095E56; --jf-green-900:#06443F;
+  --jf-blue-50:#E8F7F5; --jf-blue-100:#D0F0EC; --jf-blue-200:#A8E4DE;
+  --jf-blue-300:#7DD5CB; --jf-blue-400:#45C3B5; --jf-blue-500:#17AD9F;
+  --jf-blue-600:#108F84; --jf-blue-700:#0D756C; --jf-blue-800:#095E56; --jf-blue-900:#06443F;
+  --jf-neutral-0:#FFFFFF; --jf-neutral-100:#F0F1EC; --jf-neutral-300:#DCE2DC;
+  --jf-neutral-400:#AEBBB2; --jf-neutral-500:#8A948E; --jf-neutral-600:#68736D;
+  --jf-neutral-700:#5D6964; --jf-neutral-800:#3D4943; --jf-neutral-950:#1F2926;
+  --jf-neutral-0-rgb: 255, 255, 255;
+  --jf-page-rgb: 247, 246, 241;
+  --jf-text-primary-rgb: 31, 41, 38;
+  --jf-green-900-rgb: 6, 68, 63;
+  --jf-neutral-dark-rgb: 36, 51, 44;
+  --jf-page:#F7F6F1; --jf-accent:#E5A93D; --jf-accent-subtle:#FFF4DD;
+  --jf-warm-surface:#FBF7EF; --jf-warm-highlight:#E8B85C; --jf-neutral-dark:#24332C;
+  --jf-success:#237A50; --jf-warning:#98600C; --jf-error:#B33A3A; --jf-info:#28658A;
+  --jf-surface-primary:#FFFFFF; --jf-surface-secondary:#F0F1EC;
+  --jf-surface-brand:#E8F7F5; --jf-surface-brand-blue:#E8F7F5;
+  --jf-text-primary:#1F2926; --jf-text-secondary:#5D6964; --jf-text-muted:#68736D;
+  --jf-border-default:#DCE2DC; --jf-border-strong:#AEBBB2; --jf-border-focus:#108F84;
+
+  --jf-font-interface: "Inter", Arial, sans-serif;
+  --jf-font-editorial: "Source Serif 4", Georgia, serif;
+
+  --primary: var(--jf-green-500);
+  --primary-600: var(--jf-green-600);
+  --primary-700: var(--jf-green-700);
+  --green: var(--jf-green-500);
+  --green-600: var(--jf-green-600);
+  --green-700: var(--jf-green-700);
+  --deep-green: var(--jf-green-900);
+  --blue: var(--jf-blue-500);
+  --blue-800: var(--jf-blue-800);
+  --ivory: var(--jf-page);
+  --warm: var(--jf-warm-surface);
+  --amber: var(--jf-accent);
+  --ink: var(--jf-text-primary);
+  --secondary: var(--jf-text-secondary);
+  --muted: var(--jf-text-muted);
+  --line: var(--jf-border-default);
+  --white: var(--jf-neutral-0);
+  --green-pale: var(--jf-surface-brand);
+  --blue-pale: var(--jf-surface-brand-blue);
+  --container: 1240px;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-editorial: "Source Serif 4", Georgia, serif;
+
+  --amber-hover: #f0bd67;
+  --green-on-dark: #dcefe2;
+  --line-soft: #c9d1c9;
+  --green-highlight: #b9dec7;
+  --green-text-highlight: #c9e4d2;
+  --footer-background: #17251f;
+  --blue-highlight: #b9d7ea;
+  --field-border: #a8b3b7;
+  --danger-text: #a12622;
+}

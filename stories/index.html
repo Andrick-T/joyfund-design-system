@@ -6,9 +6,12 @@
     <meta name="theme-color" content="#17AD9F" />
     <title data-i18n="titleStories">JoyFund — Histoires</title>
     <meta name="description" content="Histoires et thèmes éditoriaux autour de l’accès aux soins maternels et néonataux." data-i18n-content="descriptionStories" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="../styles/base.css" />
+    <link rel="stylesheet" href="../styles/shared.css" />
+    <link rel="stylesheet" href="../styles/pages/stories.css" />
   </head>
-  <body>
+  <body data-page="stories">
     <a class="skip-link" href="#main" data-i18n="skipMain">Aller au contenu</a>
     <header class="site-header public-header" id="site-header">
       <div class="header-inner">
@@ -50,7 +53,7 @@
 
       <section class="stories-page-feature page-container" id="story-access">
         <div class="stories-page-image">
-          <img src="../joyfund-prototype-assets/images/general/supportive-human-connection.jpg" alt="Photographie illustrative d’un moment de soutien humain" data-i18n-alt="storiesImageAlt" />
+          <img src="../joyfund-prototype-assets/images/general/supportive-human-connection.jpg" alt="Photographie illustrative d’un moment de soutien humain" data-i18n-alt="storiesImageAlt" fetchpriority="high" decoding="async" />
           <p class="image-caption" data-i18n="illustrativePhoto">Photographie illustrative pour le prototype</p>
         </div>
         <article class="stories-feature-copy">
@@ -104,6 +107,6 @@
       </div>
       <div class="footer-bottom"><p>© 2026 JoyFund</p><p data-i18n="footerRights">Tous droits réservés · Prototype</p></div>
     </footer>
-    <script src="../app.js"></script>
+    <script type="module" src="../app.js"></script>
   </body>
 </html>

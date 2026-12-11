@@ -10,9 +10,12 @@
       content="Découvrez les campagnes publiques de JoyFund."
       data-i18n-content="descriptionCampaigns"
     />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="../styles/base.css" />
+    <link rel="stylesheet" href="../styles/shared.css" />
+    <link rel="stylesheet" href="../styles/pages/campaigns.css" />
   </head>
-  <body>
+  <body data-page="campaigns">
     <a class="skip-link" href="#main" data-i18n="skipMain">Aller au contenu</a>
     <header class="site-header public-header" id="site-header">
       <div class="header-inner">
@@ -94,7 +97,6 @@
             <button class="button button-primary" type="button" data-campaign-reset data-i18n="campaignClearFilters">Effacer les filtres</button>
           </section>
           <nav class="campaign-pagination" id="campaign-pagination" aria-label="Pagination des campagnes" data-i18n-aria-label="campaignPaginationLabel" hidden></nav>
-          <p class="campaign-detail-note" id="campaign-detail-placeholder" data-i18n="campaignDetailPlaceholder">Les pages de détail et le parcours de contribution ne font pas partie de ce prototype. Aucun paiement n’est effectué depuis cette page.</p>
         </div>
       </section>
     </main>
@@ -139,6 +141,6 @@
         <p data-i18n="footerRights">Tous droits réservés · Prototype</p>
       </div>
     </footer>
-    <script src="../app.js"></script>
+    <script type="module" src="../app.js"></script>
   </body>
 </html>

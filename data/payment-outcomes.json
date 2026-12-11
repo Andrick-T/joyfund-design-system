@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "outcomes": [
+    {
+      "id": "success",
+      "weight": 70,
+      "titleKey": "donationResultSuccessTitle",
+      "messageKey": "donationResultSuccessMessage",
+      "status": "success",
+      "nextAction": "finish"
+    },
+    {
+      "id": "pending",
+      "weight": 7,
+      "titleKey": "donationResultPendingTitle",
+      "messageKey": "donationResultPendingMessage",
+      "status": "pending",
+      "nextAction": "wait"
+    },
+    {
+      "id": "delayed",
+      "weight": 5,
+      "titleKey": "donationResultDelayedTitle",
+      "messageKey": "donationResultDelayedMessage",
+      "status": "pending",
+      "nextAction": "wait"
+    },
+    {
+      "id": "declined",
+      "weight": 4,
+      "titleKey": "donationResultDeclinedTitle",
+      "messageKey": "donationResultDeclinedMessage",
+      "status": "failure",
+      "nextAction": "review-payment"
+    },
+    {
+      "id": "insufficient-balance",
+      "weight": 3,
+      "titleKey": "donationResultInsufficientTitle",
+      "messageKey": "donationResultInsufficientMessage",
+      "status": "failure",
+      "nextAction": "review-payment"
+    },
+    {
+      "id": "invalid-expired",
+      "weight": 3,
+      "titleKey": "donationResultInvalidTitle",
+      "messageKey": "donationResultInvalidMessage",
+      "status": "failure",
+      "nextAction": "review-payment"
+    },
+    {
+      "id": "user-cancelled",
+      "weight": 2,
+      "titleKey": "donationResultCancelledTitle",
+      "messageKey": "donationResultCancelledMessage",
+      "status": "failure",
+      "nextAction": "review-payment"
+    },
+    {
+      "id": "provider-error",
+      "weight": 2,
+      "titleKey": "donationResultProviderErrorTitle",
+      "messageKey": "donationResultProviderErrorMessage",
+      "status": "failure",
+      "nextAction": "review-payment"
+    },
+    {
+      "id": "service-unavailable",
+      "weight": 2,
+      "titleKey": "donationResultUnavailableTitle",
+      "messageKey": "donationResultUnavailableMessage",
+      "status": "failure",
+      "nextAction": "review-payment"
+    },
+    {
+      "id": "unknown",
+      "weight": 2,
+      "titleKey": "donationResultUnknownTitle",
+      "messageKey": "donationResultUnknownMessage",
+      "status": "unknown",
+      "nextAction": "verify-before-retry"
+    }
+  ]
+}

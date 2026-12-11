@@ -14,10 +14,5 @@
   font-display: swap;
 }
 
-:root {
-  /* Proposed typography foundation; binaries are bundled for prototype use. */
-  --jf-font-interface: "Inter", Arial, sans-serif;
-  --jf-font-editorial: "Source Serif 4", Georgia, serif;
-}
 body { font-family: var(--jf-font-interface); }
 .jf-editorial { font-family: var(--jf-font-editorial); }

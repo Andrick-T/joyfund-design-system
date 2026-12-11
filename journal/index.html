@@ -6,9 +6,12 @@
     <meta name="theme-color" content="#17AD9F" />
     <title data-i18n="titleJournal">JoyFund — Le journal</title>
     <meta name="description" content="Articles et perspectives éditoriales de JoyFund sur l’accès aux soins maternels et néonataux." data-i18n-content="descriptionJournal" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="../styles/base.css" />
+    <link rel="stylesheet" href="../styles/shared.css" />
+    <link rel="stylesheet" href="../styles/pages/journal.css" />
   </head>
-  <body>
+  <body data-page="journal">
     <a class="skip-link" href="#main" data-i18n="skipMain">Aller au contenu</a>
     <header class="site-header public-header" id="site-header">
       <div class="header-inner">
@@ -50,7 +53,7 @@
         <h2 class="visually-hidden" id="journal-archive-heading" data-i18n="journalArchiveHeading">Articles et perspectives</h2>
         <p class="journal-publication-note" data-i18n="journalNotPublished">Ces sujets sont des concepts de prototype. Aucun article n’est actuellement présenté comme publié.</p>
         <article class="journal-feature" id="article-access">
-          <img src="../joyfund-prototype-assets/images/healthcare/doctor-clinic-consultation.jpg" alt="Photographie illustrative d’une consultation médicale" data-i18n-alt="journalImageAlt" />
+          <img src="../joyfund-prototype-assets/images/healthcare/doctor-clinic-consultation.jpg" alt="Photographie illustrative d’une consultation médicale" data-i18n-alt="journalImageAlt" fetchpriority="high" decoding="async" />
           <div class="journal-feature-copy">
             <p class="journal-meta" data-i18n="journalConceptLabel">Concept éditorial illustratif · Santé maternelle</p>
             <h2 data-i18n="journalConceptTitle">Pourquoi l’accès aux soins dépend aussi du coût, de la distance et de la confiance</h2>
@@ -95,6 +98,6 @@
       </div>
       <div class="footer-bottom"><p>© 2026 JoyFund</p><p data-i18n="footerRights">Tous droits réservés · Prototype</p></div>
     </footer>
-    <script src="../app.js"></script>
+    <script type="module" src="../app.js"></script>
   </body>
 </html>

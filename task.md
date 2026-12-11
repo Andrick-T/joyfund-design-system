@@ -1,31 +1,17 @@
-let's do a little twitch on the landing page, to insert the joyfund core models.
+## correction on landing page, donation page and additional pages inserted
 
-## highlight 1
+the landing page's hero should be an auto slider, timed to 5 secs autoslide, 3 slides. Each slider has: image background, h1 text, p text as accompagning the h1 text, two action buttons (the first being the buttons specific to that slider and the second being the 'eplore campaigns buttons all sliders wil have)
 
-Joyfund is structured on 3 core models of donation to raise funds for pregnant and vulnerable women:
+- slide 1: `Start a joyfind slider, btn specific to this slider 'start a joyfund'. H1 text, p text and image should be gotten from inspiration via https://joy-fund.com/fr/about#why-joyfund-matters.`
+- slide 2: `Share a drink slider, btn specific to this slider 'share a drink'. H1: 'Share a dink with a pregnant woman today.' p: 'You don't have to be wealthy, 500 FCFA today can change a life' | 'One person sharing the value of one drink may seem small. Thousands of us sharing one can become something powerful.'`
+- slide 3: `The current hero with same content. Only change is on the button value`
 
-- impact celebration `Here, users create a campaign on a marquee event for them to raise funds for vulnerable pregnant women as a way of celebrating. Such could include: a birthday, an aniversary, a promotion, a wedding etc`
-- impact sports `This regroups all sporting events joyfund intends to organize in a bit to raise awareness on the problem that warrants its existence and its mission statement. Such include: padle for health; a global cycling event that would take place once a year and is currently scheduled to start on june 03 2027 and run for 3 - 5 days. Durring this event, cyclist around the world in at least 60 countries will complete varying distances both in doors and outdoors, with the sole purporse of raising funds for joyfund's mission. We intend to partner with various cyclying organizations and groups to support the initiative. it won't be just something limited to cameroun but a global event.We also plan on a running event, much like the cyclying, though this one concerns amateur runners (marathon). Running clubs both local and international shall be reached out to to support the iinitiative and run to raise funds for joyfund's initiatives.`
-- Share a drink `This initiative is centered around the concept of sharing a drink with friends and relatives which we often do for virtually any reason or no reason at all. We here intend to have people commit to sharing a drink in a sense, ie sending the money that could have bought a drink or sacrificing an extra drink, to help vulnerable pregnant women and infants. With as little as 500 cfa per month an individual could make a huge impact if say we have 1000, 5000, 10000, 50000 contributors to this campaign`
+Each page specific btn will lead to a page dedicated for these. We'll thus have to set up the share a drink campaig so it has a campagin details page and the btn on slider 2 will lead here.
 
-## higlight 2
+# 1 For slider 1, the btn will lead the users to a presentation page where they have all information about starting a campaign, both images, videos, stats of impact created and throughout the pae, at least 3 btns to prompt them to start their own joyfund then and there. If the user already has an account and is logged in, he is taken directly to the campaign creation page. Else, he is taken to the login page. If he has no account, he is prompted to creat one.
 
-Joyfund also has a well curated donation stream so that all groups can feel included:
+# 2 For slide 3, the user is taken to the donation page. We'll twitch the donation worflow in such a way that, there should be but one button, 'Submit donation'. All the 4 donation steps should happen in a single screen no next or previous btn. The steps are handled by a flow or progress bar, that connects the step numbers (1)-----(2)-----(3)------(4) the bar turning green truquoise as well as the step number as the user progresses, with the content of the current step appearing on screen automatically when user gets there. The simulation for this prototype must be deep as in simulate a real transaction, so ask all inputs necessary depending on the payment medium for instance(if by mtn mobile money, ask phon number, if by credit card, ask relevant credit card details etc).
 
-- diaspora groups
-- faith based donations: per religious affiliations
-- corporate giving
-- alumni groups
-- anonymous giving
+\*\*\* I am wondering if the donation should indeed be a seperate page or a modal that opens on the current page. If we are to go for a modal, it can be screen centered (my preference) or sidebar type.
 
-it is important for joyfund that all donations can be traced or grouped into either of these groups in highlight 2, so that analysis can be properly made.
-
-highlight 1 should be featured on a public page besides donation landing page. I think it would go very well on the landing page.
-
-## highlight 3
-
-the donation entire workflow could be treated as a standalone ecosystem such that if a user accesses the web app just via QR code or donation link, he in completely immersed into the donation workflow and nothing else. the design here too could be a little different [could, not should].
-
-## highlight 4
-
-the design system already has a well established donation workflow and screen interaction so the ide agent should use them and not invent one. the donation workflow must be sure to support multiple states, several views on a single screen like modals, sidebars etc. check the current up to date repo and give me your thoughts on all this before we proceed.
+for the payment simulation, it should be seamless as behave as though it were a real payment. no mention of simulation or not real or anything of the sort should feature. even though there is no backend or api to really make a payment, there should be a json that stores all possible outcomes of a payment attempt and the simulation will randomly select a case on payment click and act accordingly, with a success or failure or any other case message toast, loading states etc.

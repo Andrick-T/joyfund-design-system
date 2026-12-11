@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17AD9F" />
+    <title data-i18n="campaignDetailsTitle">Campagne · JoyFund</title>
+    <link rel="stylesheet" href="../../styles/tokens.css" />
+    <link rel="stylesheet" href="../../styles/base.css" />
+    <link rel="stylesheet" href="../../styles/shared.css" />
+    <link rel="stylesheet" href="../../styles/pages/campaign-details.css" />
+  </head>
+  <body data-page="campaignDetails">
+    <a class="skip-link" href="#main" data-i18n="skipMain">Aller au contenu</a>
+    <header class="site-header public-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../../index.html" aria-label="JoyFund, accueil" data-i18n-aria-label="navHome">
+          <img src="../../joyfund-design-system/14-assets/logos/joyfund-logo.png" alt="JoyFund" />
+        </a>
+        <nav class="primary-nav" aria-label="Navigation principale" data-i18n-aria-label="navPrimaryLabel">
+          <a href="../../mission/index.html" data-i18n="navMission">Notre mission</a>
+          <a href="../../campaigns/index.html" aria-current="page" data-i18n="navCampaigns">Campagnes</a>
+          <a href="../../stories/index.html" data-i18n="navStories">Histoires</a>
+          <a href="../../journal/index.html" data-i18n="navJournal">Le journal</a>
+        </nav>
+        <div class="header-actions">
+          <button class="language-button" id="language-button" type="button" aria-label="Passer à l'anglais" data-i18n-aria-label="languageSwitch">FR</button>
+          <a class="header-cta" href="../../campaigns/index.html" data-i18n="supportMother">Soutenir une mère</a>
+          <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu" data-i18n-aria-label="menuOpen">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation mobile" data-i18n-aria-label="navPrimaryLabel">
+        <a href="../../index.html" data-i18n="navHome">Accueil</a>
+        <a href="../../mission/index.html" data-i18n="navMission">Notre mission</a>
+        <a href="../../campaigns/index.html" aria-current="page" data-i18n="navCampaigns">Campagnes</a>
+        <a href="../../stories/index.html" data-i18n="navStories">Histoires</a>
+        <a href="../../journal/index.html" data-i18n="navJournal">Le journal</a>
+      </nav>
+    </header>
+
+    <main class="public-main campaign-details-main" id="main">
+      <section class="campaign-detail-loading" id="campaign-detail-loading" aria-live="polite">
+        <p data-i18n="campaignLoading">Chargement de la campagne…</p>
+      </section>
+
+      <section class="campaign-unavailable" id="campaign-unavailable" hidden aria-labelledby="campaign-unavailable-title">
+        <p class="section-kicker" data-i18n="campaignUnavailableKicker">Campagne indisponible</p>
+        <h1 id="campaign-unavailable-title" data-i18n="campaignUnavailableTitle">Cette campagne est introuvable.</h1>
+        <p data-i18n="campaignUnavailableText">Le lien est peut-être incomplet ou la campagne n’est plus publiée.</p>
+        <a class="button button-primary" href="../index.html" data-i18n="campaignBackToListing">Retour aux campagnes</a>
+      </section>
+
+      <article class="campaign-detail" id="campaign-detail" hidden>
+        <nav class="campaign-breadcrumb" aria-label="Fil d'Ariane" data-i18n-aria-label="campaignBreadcrumbLabel">
+          <a href="../../index.html" data-i18n="navHome">Accueil</a>
+          <span aria-hidden="true">/</span>
+          <a id="campaign-breadcrumb-listing" href="../index.html" data-i18n="navCampaigns">Campagnes</a>
+          <span aria-hidden="true">/</span>
+          <span id="campaign-breadcrumb-current" aria-current="page"></span>
+        </nav>
+        <a class="campaign-mobile-back" id="campaign-mobile-back" href="../index.html" data-i18n="campaignBackToListing">Retour aux campagnes</a>
+
+        <header class="campaign-detail-header">
+          <div class="campaign-detail-heading">
+            <div class="campaign-detail-kicker">
+              <span id="campaign-category"></span>
+              <span class="campaign-status" id="campaign-status"></span>
+            </div>
+            <h1 id="campaign-title"></h1>
+            <p class="campaign-intro" id="campaign-intro"></p>
+            <button class="campaign-share" id="campaign-share" type="button">
+              <span aria-hidden="true">↗</span>
+              <span data-i18n="campaignShare">Partager</span>
+            </button>
+          </div>
+          <figure class="campaign-primary-media">
+            <img id="campaign-primary-image" src="" alt="" fetchpriority="high" decoding="async" />
+          </figure>
+        </header>
+
+        <div class="campaign-detail-layout">
+          <div class="campaign-detail-story">
+            <section class="campaign-summary" aria-labelledby="campaign-summary-heading">
+              <p class="section-kicker" data-i18n="campaignSummaryKicker">Pourquoi cette campagne</p>
+              <h2 id="campaign-summary-heading" data-i18n="campaignSummaryHeading">En bref</h2>
+              <p id="campaign-summary"></p>
+            </section>
+
+            <section class="campaign-narrative" aria-labelledby="campaign-story-heading">
+              <h2 id="campaign-story-heading" data-i18n="campaignStoryHeading">L’histoire de la campagne</h2>
+              <p id="campaign-story"></p>
+            </section>
+
+            <section class="campaign-beneficiary" aria-labelledby="campaign-beneficiary-heading">
+              <h2 id="campaign-beneficiary-heading" data-i18n="campaignBeneficiaryHeading">Qui bénéficie de l’appui</h2>
+              <p id="campaign-beneficiary"></p>
+            </section>
+
+            <section class="campaign-use" aria-labelledby="campaign-use-heading">
+              <h2 id="campaign-use-heading" data-i18n="campaignUseHeading">À quoi serviront les contributions</h2>
+              <p id="campaign-use"></p>
+            </section>
+          </div>
+
+          <aside class="campaign-funding-panel" id="campaign-funding-panel" aria-labelledby="campaign-funding-heading">
+            <h2 id="campaign-funding-heading" data-i18n="campaignFundingHeading">Objectif de mobilisation</h2>
+            <div class="campaign-funding-values" id="campaign-funding-values"></div>
+            <div class="campaign-detail-progress" id="campaign-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="campaign-progress-fill"></span>
+            </div>
+            <p class="campaign-progress-text" id="campaign-progress-text"></p>
+            <p class="campaign-remain" id="campaign-remain"></p>
+            <p class="campaign-notice" data-i18n="campaignPrototypeNotice">Campagnes, montants, statuts et progression illustratifs — aucune campagne en direct.</p>
+            <a class="button button-primary campaign-donate" id="campaign-donate" href="../../donate/index.html" data-i18n="campaignDonate">Faire un don</a>
+            <p class="campaign-donation-note" id="campaign-donation-note" hidden></p>
+            <p class="campaign-share-feedback" id="campaign-share-feedback" role="status" aria-live="polite"></p>
+          </aside>
+        </div>
+
+        <section class="campaign-information" aria-labelledby="campaign-information-heading">
+          <h2 id="campaign-information-heading" data-i18n="campaignInformationHeading">Informations sur la campagne</h2>
+          <div class="campaign-information-panel">
+            <dl id="campaign-information-list"></dl>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="footer" id="footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img src="../../joyfund-design-system/14-assets/logos/joyfund-logo.png" alt="JoyFund" />
+          <p data-i18n="footerTagline">La solidarité communautaire au service de la santé maternelle et néonatale au Cameroun.</p>
+          <p class="footer-prototype" data-i18n="prototypeNotice">Interface prototype · Campagnes et paiements illustratifs.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 JoyFund</p>
+        <p data-i18n="footerRights">Tous droits réservés · Prototype</p>
+      </div>
+    </footer>
+    <script type="module" src="../../app.js"></script>
+  </body>
+</html>

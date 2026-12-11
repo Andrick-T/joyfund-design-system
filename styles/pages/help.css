@@ -1,0 +1,144 @@
+.help-contact h2 {
+  margin: 0;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.help-search label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.help-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 11px 14px;
+  border: 1px solid var(--field-border);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.help-search input:focus-visible {
+  outline: 3px solid var(--primary-600);
+  outline-offset: 2px;
+}
+
+.help-page-intro {
+  padding-block: clamp(64px, 7vw, 96px);
+  background: var(--blue-pale);
+}
+
+.help-page-intro h1 {
+  max-width: 820px;
+}
+
+.help-search {
+  max-width: 720px;
+  margin-top: 28px;
+}
+
+.help-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: clamp(48px, 7vw, 88px);
+}
+
+.help-category + .help-category {
+  margin-top: 36px;
+}
+
+.help-category h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+.help-item {
+  border-top: 1px solid var(--line);
+}
+
+.help-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.help-item summary {
+  position: relative;
+  padding: 18px 44px 18px 0;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  list-style: none;
+}
+
+.help-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.help-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 8px;
+  top: 15px;
+  color: var(--blue);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.help-item[open] summary::after {
+  content: "−";
+}
+
+.help-item summary:focus-visible {
+  outline-offset: 0;
+}
+
+.help-item p {
+  max-width: 760px;
+  margin: 0;
+  padding: 0 42px 22px 0;
+  color: var(--secondary);
+}
+
+.help-no-results {
+  margin: 0;
+  padding: 24px;
+  border-left: 3px solid var(--blue);
+  background: var(--blue-pale);
+}
+
+.help-contact {
+  padding-block: clamp(56px, 7vw, 88px);
+  background: var(--warm);
+}
+
+.help-contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 7vw, 96px);
+  align-items: center;
+}
+
+.help-contact-inner > p {
+  margin: 0;
+  color: var(--secondary);
+}
+
+@media (max-width: 820px) {
+.help-contact-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+.help-contact h2 {
+    font-size: 36px;
+  }
+
+.help-item summary {
+    padding-right: 36px;
+  }
+}
