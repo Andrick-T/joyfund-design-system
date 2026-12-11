@@ -14,6 +14,7 @@ import {
   updatePrototypeProfile,
 } from "../core/prototype-auth.js";
 import { escapeHTML, readImageFile } from "../core/experience-utils.js";
+import { refreshReveal } from "../core/reveal.js";
 import { experienceText } from "../i18n/experience-translations.js";
 
 const ADMIN_VIEWS = new Set(["overview", "campaigns", "platform", "account"]);
@@ -211,6 +212,7 @@ export function initAdminDashboard() {
     </div>`;
     bindCommon();
     bindView();
+    refreshReveal(root);
   }
 
   function renderView() {

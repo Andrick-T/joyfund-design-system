@@ -33,6 +33,12 @@ const revealSelectors = [
   ".auth-form-panel",
   ".auth-form-content .form-feedback",
   ".auth-story-panel",
+  ".workspace-sidebar",
+  ".workspace-page-heading",
+  ".workspace-metrics",
+  ".workspace-section",
+  ".admin-metrics",
+  ".admin-table-wrap",
 ];
 
 function observeContent(root) {

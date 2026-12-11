@@ -13,6 +13,7 @@ import {
   updatePrototypeProfile,
 } from "../core/prototype-auth.js";
 import { escapeHTML, readImageFile } from "../core/experience-utils.js";
+import { refreshReveal } from "../core/reveal.js";
 import { experienceText } from "../i18n/experience-translations.js";
 
 const VIEWS = new Set(["overview", "campaigns", "contributions", "settings"]);
@@ -132,6 +133,7 @@ export function initOrganizerDashboard() {
     </div>`;
     bindCommon();
     bindCurrentView();
+    refreshReveal(root);
   }
 
   function renderView() {

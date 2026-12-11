@@ -80,12 +80,21 @@
 .workspace-nav-link {
   padding: 10px 8px;
   border-bottom: 1px solid var(--line);
+  transition:
+    color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
 }
 
 .workspace-nav-link.is-current {
   color: var(--primary-700);
   box-shadow: inset 3px 0 0 var(--primary);
   padding-left: 14px;
+}
+
+.workspace-nav-link:hover {
+  background: var(--jf-surface-brand);
+  color: var(--primary-700);
 }
 
 .workspace-mobile-destination {
@@ -1115,7 +1124,8 @@
 
   .workspace-sidebar-title {
     max-width: none;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
+    font-size: clamp(24px, 7vw, 32px);
   }
 
   .workspace-nav {
@@ -1373,7 +1383,7 @@
   .workspace-main *::before,
   .workspace-main *::after {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
